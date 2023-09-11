@@ -18,7 +18,7 @@
               <param name="master_bin">"${master_bin}"</param>
             </hardware>
             <joint name="${prefix}node_1">
-                <param name="node_id">2</param>
+                <param name="node_id">23</param>
             </joint>
 <!--            <joint name="${prefix}node_2">-->
 <!--                <param name="node_id">3</param>-->

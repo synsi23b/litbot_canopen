@@ -1,15 +1,15 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>canopen_tests</name>
+  <name>litbot_canopen</name>
   <version>0.2.7</version>
-  <description>Package with tests for ros2_canopen</description>
-  <maintainer email="cmh@ipa.fraunhofer.de">Christoph Hellmann Santos</maintainer>
+  <description>CANopen bus description and bringup for litbot</description>
+  <maintainer email="mail@himitsu.dev">Johannes Voelker</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <build_depend>lely_core_libraries</build_depend>
+  <!--build_depend>lely_core_libraries</build_depend-->
 
   <exec_depend>canopen_402_driver</exec_depend>
   <exec_depend>canopen_core</exec_depend>
