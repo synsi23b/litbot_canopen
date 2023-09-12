@@ -94,7 +94,7 @@ def generate_launch_description():
     slave_node_1 = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(slave_launch),
         launch_arguments={
-            "node_id": "2",
+            "node_id": "23",
             "node_name": "slave_node_1",
             "slave_config": slave_config,
         }.items(),
@@ -118,7 +118,7 @@ def generate_launch_description():
         forward_position_controller_spawner,
         robot_state_publisher_node,
         slave_node_1,
-        slave_node_2,
+        #slave_node_2,
         rviz_node
     ]
 

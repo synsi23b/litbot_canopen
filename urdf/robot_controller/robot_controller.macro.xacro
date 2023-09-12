@@ -35,9 +35,17 @@
     </link>
     <link name="${prefix}link4">
         <visual>
-            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <origin xyz="0 0 0.25" rpy="0 0 0"/>
             <geometry>
                 <cylinder radius="0.2" length="0.5"/>
+            </geometry>
+        </visual>
+    </link>
+    <link name="${prefix}link5">
+        <visual>
+            <origin xyz="0 0 1" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.1" length="2.0"/>
             </geometry>
         </visual>
     </link>
@@ -53,16 +61,35 @@
         <axis xyz="0 1 0" />
         <limit lower="${-2*pi}" upper="${2*pi}" effort="10.0" velocity="0.5"/>
     </joint>
-    <joint name="${prefix}joint2" type="revolute">
+    <joint name="${prefix}joint2" type="fixed">
+        <parent link="${prefix}link2"/>
+        <child link="${prefix}link3"/>
+        <origin xyz="0 0 0.7" rpy="0 0 0"/>
+        <axis xyz="0 1 0" />
+    </joint>
+    <!-- <joint name="${prefix}joint2" type="revolute">
         <parent link="${prefix}link2"/>
         <child link="${prefix}link3"/>
         <origin xyz="0 0 0.7" rpy="0 0 0"/>
         <axis xyz="0 1 0" />
         <limit lower="${-2*pi}" upper="${2*pi}" effort="10.0" velocity="0.5"/>
-    </joint>
+    </joint> -->
     <joint name="${prefix}joint3" type="fixed">
         <parent link="${prefix}link3"/>
         <child link="${prefix}link4"/>
+        <origin xyz="0 0 0.5" rpy="0 0 0"/>
+        <axis xyz="0 1 0" />
+    </joint>
+    <!--joint name="${prefix}joint3" type="revolute">
+        <parent link="${prefix}link3"/>
+        <child link="${prefix}link4"/>
+        <origin xyz="0 0 0.5" rpy="0 0 0"/>
+        <axis xyz="0 1 0" />
+        <limit lower="${-2*pi}" upper="${2*pi}" effort="10.0" velocity="0.5"/>
+    </joint> -->
+    <joint name="${prefix}joint4" type="fixed">
+        <parent link="${prefix}link4"/>
+        <child link="${prefix}link5"/>
         <origin xyz="0 0 0.5" rpy="0 0 0"/>
         <axis xyz="0 1 0" />
     </joint>

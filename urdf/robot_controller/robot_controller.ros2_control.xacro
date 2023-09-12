@@ -20,10 +20,23 @@
                 <param name="device_name">joint_1</param>
                 <state_interface name="position" />
             </joint>
-            <joint name="${prefix}joint2">
+            <!-- <joint name="${prefix}joint2">
                 <param name="device_name">joint_2</param>
                 <state_interface name="position" />
-            </joint>
+            </joint> -->
         </ros2_control>
+        <!-- <ros2_control name="litstepper_system" type="system">
+            <hardware>
+              <plugin>canopen_ros2_control/RobotSystem</plugin>
+              <param name="bus_config">${bus_config}</param>
+              <param name="master_config">${master_config}</param>
+              <param name="can_interface_name">can0</param>
+              <param name="master_bin">"${master_bin}"</param>
+            </hardware>
+            <joint name="${prefix}joint3">
+                <param name="device_name">joint_3</param>
+                <state_interface name="position" />
+            </joint>
+        </ros2_control> -->
     </xacro:macro>
 </robot>
