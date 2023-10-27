@@ -58,12 +58,6 @@ def generate_launch_description():
         arguments=["joint_state_broadcaster", "--controller-manager", "/controller_manager"],
     )
 
-    robot_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["robot_controller", "--controller-manager", "/controller_manager"],
-    )
-
     forward_position_controller_spawner = Node(
         package="controller_manager",
         executable="spawner",
@@ -84,41 +78,11 @@ def generate_launch_description():
         arguments=["-d", rviz_config_file],
     )
 
-    slave_config = PathJoinSubstitution(
-        [FindPackageShare("litbot_canopen"), "config/litbot_control", "cia402_slave.eds"]
-    )
-
-    slave_launch = PathJoinSubstitution(
-        [FindPackageShare("canopen_fake_slaves"), "launch", "cia402_slave.launch.py"]
-    )
-    slave_node_1 = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(slave_launch),
-        launch_arguments={
-            "node_id": "23",
-            "node_name": "slave_node_1",
-            "slave_config": slave_config,
-        }.items(),
-    )
-
-    slave_node_2 = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(slave_launch),
-        launch_arguments={
-            "node_id": "3",
-            "node_name": "slave_node_2",
-            "slave_config": slave_config,
-        }.items(),
-    )
-
     nodes_to_start = [
-        # slave_node_2,
-        # slave_node_1,
         control_node,
         joint_state_broadcaster_spawner,
-        # robot_controller_spawner,
         forward_position_controller_spawner,
         robot_state_publisher_node,
-        #slave_node_1,
-        #slave_node_2,
         rviz_node
     ]
 

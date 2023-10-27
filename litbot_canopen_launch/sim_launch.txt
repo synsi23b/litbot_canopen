@@ -1,0 +1,126 @@
+[INFO] [launch]: All log files can be found below /home/synsi/.ros/log/2023-09-18-00-29-32-935817-kuburos2-39942
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ros2_control_node-1]: process started with pid [39955]
+[INFO] [spawner-2]: process started with pid [39957]
+[INFO] [spawner-3]: process started with pid [39959]
+[INFO] [robot_state_publisher-4]: process started with pid [39961]
+[INFO] [cia402_slave_node-5]: process started with pid [39963]
+[INFO] [rviz2-6]: process started with pid [39965]
+
+[robot_state_publisher-4] [INFO] [1694964573.511352912] [robot_state_publisher]: got segment link1
+[robot_state_publisher-4] [INFO] [1694964573.511603477] [robot_state_publisher]: got segment link2
+[robot_state_publisher-4] [INFO] [1694964573.511621556] [robot_state_publisher]: got segment link3
+[robot_state_publisher-4] [INFO] [1694964573.511633904] [robot_state_publisher]: got segment link4
+[robot_state_publisher-4] [INFO] [1694964573.511646127] [robot_state_publisher]: got segment world
+
+[ros2_control_node-1] [INFO] [1694964573.542772786] [resource_manager]: Loading hardware 'test_robot'
+[ros2_control_node-1] [INFO] [1694964573.556963056] [resource_manager]: Initialize hardware 'test_robot'
+[ros2_control_node-1] [INFO] [1694964573.557212938] [test_robot_interface]: Registering hardware interface 'test_robot'
+[ros2_control_node-1] [INFO] [1694964573.557265764] [test_robot_interface]: 'test_robot' has bus config: '/home/synsi/canopen2/install/canopen_tests/share/canopen_tests/config/robot_control/bus.yml'
+[ros2_control_node-1] [INFO] [1694964573.557276573] [test_robot_interface]: 'test_robot' has master config: '/home/synsi/canopen2/install/canopen_tests/share/canopen_tests/config/robot_control/master.dcf'
+[ros2_control_node-1] [INFO] [1694964573.557291519] [test_robot_interface]: 'test_robot' has master bin: ''
+[ros2_control_node-1] [INFO] [1694964573.557301042] [test_robot_interface]: 'test_robot' has can interface: 'vcan0'
+
+[ros2_control_node-1] [ERROR] [1694964573.558920741] [joint1]: Node id for 'joint1' is '2'
+[ros2_control_node-1] [INFO] [1694964573.558993824] [joint1]: Registered position_mode '1' for 'joint1'
+[ros2_control_node-1] [INFO] [1694964573.559274388] [resource_manager]: Successful initialization of hardware 'test_robot'
+
+[ros2_control_node-1] [INFO] [1694964573.559434644] [resource_manager]: 'configure' hardware 'test_robot'
+[ros2_control_node-1] [INFO] [1694964573.578902620] [device_container]: Starting Device Container with:
+[ros2_control_node-1] [INFO] [1694964573.578982725] [device_container]:          can_interface_name vcan0
+[ros2_control_node-1] [INFO] [1694964573.578997984] [device_container]:          master_config /home/synsi/canopen2/install/canopen_tests/share/canopen_tests/config/robot_control/master.dcf
+[ros2_control_node-1] [INFO] [1694964573.579011916] [device_container]:          bus_config /home/synsi/canopen2/install/canopen_tests/share/canopen_tests/config/robot_control/bus.yml
+
+[ros2_control_node-1] [INFO] [1694964573.579708127] [device_container]: Loading Master Configuration.
+[ros2_control_node-1] [INFO] [1694964573.580400872] [device_container]: Load Library: /home/synsi/canopen2/install/canopen_master_driver/lib/libmaster_driver.so
+[ros2_control_node-1] [INFO] [1694964573.583329980] [device_container]: Found class: rclcpp_components::NodeFactoryTemplate<ros2_canopen::MasterDriver>
+[ros2_control_node-1] [INFO] [1694964573.583404834] [device_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<ros2_canopen::MasterDriver>
+[ros2_control_node-1] [INFO] [1694964573.591645235] [master]: NodeCanopenBasicMaster
+[ros2_control_node-1] [INFO] [1694964573.591816208] [device_container]: Load master component.
+[ros2_control_node-1] [INFO] [1694964573.592120623] [device_container]: Added /master to executor
+[ros2_control_node-1] [INFO] [1694964573.616370018] [device_container]: Loading Driver Configuration.
+[ros2_control_node-1] [INFO] [1694964573.616482836] [device_container]: Found device joint_1 with driver ros2_canopen::Cia402Driver
+[ros2_control_node-1] [INFO] [1694964573.617025015] [device_container]: Load Library: /home/synsi/canopen2/install/canopen_402_driver/lib/libcia402_driver.so
+[ros2_control_node-1] [INFO] [1694964573.618369738] [device_container]: Found class: rclcpp_components::NodeFactoryTemplate<ros2_canopen::Cia402Driver>
+[ros2_control_node-1] [INFO] [1694964573.618420545] [device_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<ros2_canopen::Cia402Driver>
+[ros2_control_node-1] [INFO] [1694964573.627721421] [device_container]: Load driver component.
+[ros2_control_node-1] [INFO] [1694964573.627927265] [device_container]: Added /joint_1 to executor
+
+[ros2_control_node-1] [ERROR] [1694964573.649158119] [joint_1]: Could not polling from config, setting to true.
+[ros2_control_node-1] [ERROR] [1694964573.649356268] [joint_1]: Could not read enable diagnostics from config, setting to false.
+[ros2_control_node-1] [INFO] [1694964573.649624065] [joint_1]: scale_pos_to_dev_ 1000.000000
+[ros2_control_node-1] scale_pos_from_dev_ 0.001000
+[ros2_control_node-1] scale_vel_to_dev_ 1000.000000
+[ros2_control_node-1] scale_vel_from_dev_ 0.001000
+[ros2_control_node-1]
+[ros2_control_node-1] [INFO] [1694964573.652865792] [joint_1]: eds file /home/synsi/canopen2/install/canopen_tests/share/canopen_tests/config/robot_control/cia402_slave.eds
+[ros2_control_node-1] [INFO] [1694964573.652922917] [joint_1]: bin file /home/synsi/canopen2/install/canopen_tests/share/canopen_tests/config/robot_control/joint_1.bin
+[ros2_control_node-1] Found rpdo mapped object: index=6040 subindex=0
+[ros2_control_node-1] Found rpdo mapped object: index=6060 subindex=0
+[ros2_control_node-1] Found rpdo mapped object: index=607a subindex=0
+[ros2_control_node-1] Found rpdo mapped object: index=6060 subindex=0
+[ros2_control_node-1] Found rpdo mapped object: index=6040 subindex=0
+[ros2_control_node-1] Found rpdo mapped object: index=607a subindex=0
+[ros2_control_node-1] Found rpdo mapped object: index=6040 subindex=0
+[ros2_control_node-1] Found rpdo mapped object: index=60ff subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=6041 subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=6061 subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=6064 subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=606c subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=6041 subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=6064 subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=6041 subindex=0
+[ros2_control_node-1] Found tpdo mapped object: index=606c subindex=0
+
+[ros2_control_node-1] [WARN] [1694964573.662240577] [joint_1]: Wait for device to boot.
+[cia402_slave_node-5] [INFO] [1694964573.728191463] [slave_node_1]: Reaching inactive state.
+[INFO] [launch.user]: node 'basic_slave_node' reached the 'inactive' state, 'activating'.
+[cia402_slave_node-5] [INFO] [1694964573.731153431] [slave_node_1]: Reaching active state.
+[cia402_slave_node-5] [INFO] [1694964573.735110374] [slave_node_1]: Created cia402 slave for node_id 2.
+[ros2_control_node-1] [INFO] [1694964573.740726774] [joint_1]: Driver booted and ready.
+[ros2_control_node-1] [INFO] [1694964573.741164793] [joint_1]: Starting with polling mode.
+[ros2_control_node-1] [INFO] [1694964573.742003028] [device_container]: Initialisation successful.
+[ros2_control_node-1] [INFO] [1694964573.742228238] [resource_manager]: Successful 'configure' of hardware 'test_robot'
+[ros2_control_node-1] [INFO] [1694964573.742244815] [resource_manager]: 'activate' hardware 'test_robot'
+
+[ros2_control_node-1] [INFO] [1694964573.743432829] [canopen_402_driver]: Init: Read State
+[ros2_control_node-1] [INFO] [1694964573.743618354] [canopen_402_driver]: Init: Enable
+[ros2_control_node-1] [INFO] [1694964573.751726388] [canopen_402_driver]: Fault reset
+
+[cia402_slave_node-5] [INFO] [1694964573.752465706] [cia402_slave]: Switch_On_Disabled
+[cia402_slave_node-5] [INFO] [1694964573.781828401] [cia402_slave]: Received Shutdown.
+[cia402_slave_node-5] [INFO] [1694964573.781854467] [cia402_slave]: Ready_To_Switch_On
+[cia402_slave_node-5] [INFO] [1694964573.811724497] [cia402_slave]: Received Switch On.
+[cia402_slave_node-5] [INFO] [1694964573.811749180] [cia402_slave]: Switched_On
+[cia402_slave_node-5] [INFO] [1694964573.845418932] [cia402_slave]: Received Enable Operation.
+[cia402_slave_node-5] [INFO] [1694964573.845465587] [cia402_slave]: Operation_Enable
+
+[ros2_control_node-1] [INFO] [1694964573.864363087] [canopen_402_driver]: Init: Switch to homing
+[ros2_control_node-1] [INFO] [1694964573.891963981] [canopen_402_driver]: Init: Execute homing
+[ros2_control_node-1] [INFO] [1694964573.892856083] [canopen_402_driver]: Init: Switch no mode
+
+[ros2_control_node-1] [INFO] [1694964573.892948869] [resource_manager]: Successful 'activate' of hardware 'test_robot'
+[ros2_control_node-1] [INFO] [1694964573.902055290] [controller_manager]: update rate is 100 Hz
+[ros2_control_node-1] [INFO] [1694964573.902245785] [controller_manager]: RT kernel is recommended for better performance
+[ros2_control_node-1] [INFO] [1694964574.021377312] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-2] [INFO] [1694964574.043158828] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-1] [INFO] [1694964574.084765505] [controller_manager]: Loading controller 'forward_position_controller'
+[spawner-3] [INFO] [1694964574.104002334] [spawner_forward_position_controller]: Loaded forward_position_controller
+[ros2_control_node-1] [INFO] [1694964574.105870436] [controller_manager]: Configuring controller 'forward_position_controller'
+[ros2_control_node-1] [INFO] [1694964574.106973618] [forward_position_controller]: configure successful
+[ros2_control_node-1] [INFO] [1694964574.112431110] [joint1]: Switching to 'joint1/position' command mode with CIA402 operation mode '1'
+
+
+[cia402_slave_node-5] [INFO] [1694964574.122118030] [cia402_slave]: run_profiled_position_mode
+[cia402_slave_node-5] [INFO] [1694964574.122174034] [cia402_slave]: Profile_Speed 1.000000, Profile Acceleration: 2.000000
+
+[rviz2-6] [INFO] [1694964574.134158281] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-6] [INFO] [1694964574.134321910] [rviz2]: OpenGl version: 4.3 (GLSL 4.3)
+[ros2_control_node-1] [INFO] [1694964574.142043134] [forward_position_controller]: activate successful
+[ros2_control_node-1] [INFO] [1694964574.143103864] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[ros2_control_node-1] [INFO] [1694964574.143193340] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-3] [INFO] [1694964574.144102073] [spawner_forward_position_controller]: Configured and activated forward_position_controller
+[spawner-2] [INFO] [1694964574.163830870] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[rviz2-6] [INFO] [1694964574.191203909] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [spawner-3]: process has finished cleanly [pid 39959]
+[INFO] [spawner-2]: process has finished cleanly [pid 39957]
