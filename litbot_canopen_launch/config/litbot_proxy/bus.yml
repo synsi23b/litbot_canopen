@@ -10,8 +10,8 @@ master:
 proxy_device_22:
   node_id: 22
   dcf: "litstepper_eds.eds"
-  driver: "ros2_canopen::ProxyDriver"
-  package: "canopen_proxy_driver"
+  driver: "litbot_canopen::StepperDriver"
+  package: "litbot_stepper_driver"
   polling: false
   # diagnostics:
   #   enable: true
@@ -86,8 +86,8 @@ proxy_device_22:
 proxy_device_23:
   node_id: 23
   dcf: "litstepper_eds.eds"
-  driver: "ros2_canopen::ProxyDriver"
-  package: "canopen_proxy_driver"
+  driver: "litbot_canopen::StepperDriver"
+  package: "litbot_stepper_driver"
   polling: false
   # diagnostics:
   #   enable: true

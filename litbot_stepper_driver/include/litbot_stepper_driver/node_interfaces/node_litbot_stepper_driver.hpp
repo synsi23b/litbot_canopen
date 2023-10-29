@@ -4,8 +4,13 @@
 
 
 #include "canopen_proxy_driver/node_interfaces/node_canopen_proxy_driver.hpp"
-//#include "sensor_msgs/msg/joint_state.hpp"
+#include "sensor_msgs/msg/joint_state.hpp"
 #include "litbot_stepper_driver/motor.hpp"
+// #include "canopen_interfaces/srv/co_target_double.hpp"
+// #include "canopen_interfaces/msg/co_data.hpp"
+// #include "canopen_interfaces/srv/co_read.hpp"
+// #include "canopen_interfaces/srv/co_write.hpp"
+
 #include <vector>
 
 

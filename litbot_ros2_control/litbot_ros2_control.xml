@@ -1,0 +1,9 @@
+<library path="litbot_ros2_control">
+  <class name="litbot_ros2_control/StepperSystem"
+         type="litbot_ros2_control::StepperSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      ros2_control hardware interface.
+    </description>
+  </class>
+</library>

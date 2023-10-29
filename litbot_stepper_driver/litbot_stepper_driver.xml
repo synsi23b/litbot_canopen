@@ -1,6 +1,6 @@
 <library path="litbot_stepper_driver">
-  <class name="litbot_stepper_driver/ProxyAdapter"
-         type="litbot_stepper_driver::ProxyAdapter"
+  <class name="litbot_stepper_driver/StepperDriver"
+         type="litbot_canopen::StepperDriver"
          base_class_type="hardware_interface::SystemInterface">
     <description>
       ros2_control hardware interface proxy for custom litstepper board.
