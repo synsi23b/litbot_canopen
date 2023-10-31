@@ -4,8 +4,8 @@ controller_manager:
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
-    proxy_device_controller:
-      type: canopen_ros2_controllers/CanopenProxyController
+    #proxy_device_controller:
+    #  type: canopen_ros2_controllers/CanopenProxyController
 
     forward_position_controller:
       type: forward_command_controller/ForwardCommandController
@@ -24,7 +24,7 @@ forward_position_controller:
     joints:
       - joint1
       - joint2
-      - joint3
+      #- joint3
     interface_name: position
 
 # joint_trajectory_controller:

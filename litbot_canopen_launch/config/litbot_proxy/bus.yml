@@ -13,6 +13,9 @@ proxy_device_22:
   driver: "litbot_canopen::StepperDriver"
   package: "litbot_stepper_driver"
   polling: false
+  scale_pos_to_dev_1: 500
+  scale_pos_to_dev_2: 600
+  scale_pos_to_dev_3: 700
   # diagnostics:
   #   enable: true
   #   period: 1000 # in milliseconds

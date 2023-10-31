@@ -36,17 +36,17 @@ std_srvs
 )
 
 # Functionality library
-add_library(litbot_stepper_driver
+add_library(node_litbot_stepper_driver
 src/node_interfaces/node_litbot_stepper_driver.cpp
 )
-target_compile_features(litbot_stepper_driver PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
-target_compile_options(litbot_stepper_driver PUBLIC -Wl,--no-undefined)
-target_include_directories(litbot_stepper_driver PUBLIC
+target_compile_features(node_litbot_stepper_driver PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
+target_compile_options(node_litbot_stepper_driver PUBLIC -Wl,--no-undefined)
+target_include_directories(node_litbot_stepper_driver PUBLIC
 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 $<INSTALL_INTERFACE:include>)
 
 ament_target_dependencies(
-litbot_stepper_driver
+node_litbot_stepper_driver
 ${dependencies}
 )
 
@@ -61,7 +61,7 @@ $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 $<INSTALL_INTERFACE:include>)
 
 target_link_libraries(lifecycle_stepper_driver
-litbot_stepper_driver
+node_litbot_stepper_driver
 )
 ament_target_dependencies(
 lifecycle_stepper_driver
@@ -69,10 +69,10 @@ ${dependencies}
 )
 # Causes the visibility macros to use dllexport rather than dllimport,
 # which is appropriate when building the dll but not consuming it.
-target_compile_definitions(lifecycle_stepper_driver PRIVATE "CANOPEN_XXX_DRIVER_BUILDING_LIBRARY")
+target_compile_definitions(lifecycle_stepper_driver PRIVATE "CANOPEN_STEPPER_DRIVER_BUILDING_LIBRARY")
 
-rclcpp_components_register_nodes(lifecycle_stepper_driver "ros2_canopen::LifecycleXXXDriver")
-set(node_plugins "${node_plugins}ros2_canopen::LifecycleXXXDriver;$<TARGET_FILE:lifecycle_stepper_driver >\n")
+rclcpp_components_register_nodes(lifecycle_stepper_driver "litbot_canopen::LifecycleStepperDriver")
+set(node_plugins "${node_plugins}litbot_canopen::LifecycleStepperDriver;$<TARGET_FILE:lifecycle_stepper_driver >\n")
 
 
 # Non lifecycle driver
@@ -85,7 +85,7 @@ target_include_directories(stepper_driver PUBLIC
 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 $<INSTALL_INTERFACE:include>)
 target_link_libraries(stepper_driver
-litbot_stepper_driver
+node_litbot_stepper_driver
 )
 
 ament_target_dependencies(
@@ -95,10 +95,10 @@ ${dependencies}
 
 # Causes the visibility macros to use dllexport rather than dllimport,
 # which is appropriate when building the dll but not consuming it.
-target_compile_definitions(stepper_driver PRIVATE "CANOPEN_XXX_DRIVER_BUILDING_LIBRARY")
+target_compile_definitions(stepper_driver PRIVATE "CANOPEN_STEPPER_DRIVER_BUILDING_LIBRARY")
 
-rclcpp_components_register_nodes(stepper_driver "ros2_canopen::XXXDriver")
-set(node_plugins "${node_plugins}ros2_canopen::XXXDriver;$<TARGET_FILE:stepper_driver >\n")
+rclcpp_components_register_nodes(stepper_driver "litbot_canopen::StepperDriver")
+set(node_plugins "${node_plugins}litbot_canopen::StepperDriver;$<TARGET_FILE:stepper_driver >\n")
 
 install(
 DIRECTORY include/
@@ -106,7 +106,7 @@ DESTINATION include
 )
 
 install(
-TARGETS lifecycle_stepper_driver stepper_driver litbot_stepper_driver
+TARGETS lifecycle_stepper_driver stepper_driver node_litbot_stepper_driver
 EXPORT export_${PROJECT_NAME}
 ARCHIVE DESTINATION lib
 LIBRARY DESTINATION lib
@@ -122,7 +122,7 @@ include
 ament_export_libraries(
 lifecycle_stepper_driver
 stepper_driver
-litbot_stepper_driver
+node_litbot_stepper_driver
 )
 ament_export_targets(
 export_${PROJECT_NAME}

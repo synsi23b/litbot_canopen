@@ -25,12 +25,10 @@ struct MotorTriggerCommand
 
 struct MotorTarget : public MotorTriggerCommand
 {
-  double position_value;
-  double velocity_value;
-  double torque_value;
+  double value;
 };
 
-struct MotorNodeData
+struct MotorData
 {
   // feedback
   double actual_position;
@@ -44,13 +42,18 @@ struct MotorNodeData
   // mode control
   MotorTriggerCommand position_mode;
   MotorTriggerCommand velocity_mode;
-  MotorTriggerCommand cyclic_velocity_mode;
-  MotorTriggerCommand cyclic_position_mode;
-  MotorTriggerCommand torque_mode;
-  MotorTriggerCommand interpolated_position_mode;
+  // MotorTriggerCommand cyclic_velocity_mode;
+  // MotorTriggerCommand cyclic_position_mode;
+  // MotorTriggerCommand torque_mode;
+  // MotorTriggerCommand interpolated_position_mode;
 
   // setpoint
   MotorTarget target;
+};
+
+struct MotorNodeData
+{
+  MotorData motors[3];
 };
 
 namespace litbot_ros2_control {

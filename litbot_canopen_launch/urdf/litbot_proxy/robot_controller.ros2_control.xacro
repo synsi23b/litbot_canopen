@@ -16,35 +16,31 @@
               <param name="can_interface_name">${can_interface_name}</param>
               <param name="master_bin">"${master_bin}"</param>
             </hardware>
-            <joint name="${prefix}joint1">
-                <!--param name="device_name">joint_1</param-->
-                <param name="node_id">23</param>
-            </joint>
-            <joint name="${prefix}joint2">
-                <!--param name="device_name">joint_1</param-->
+            <joint name="${prefix}joint_1">
                 <param name="node_id">22</param>
+                <param name="motor_num">1</param>
             </joint>
-            <!--joint name="${prefix}joint3">
-                <param name="device_name">joint_1</param>
+            <joint name="${prefix}joint_2">
+                <param name="node_id">22</param>
+                <param name="motor_num">2</param>
+                <state_interface name="position" />
+            </joint>
+            <joint name="${prefix}joint_3">
+                <param name="node_id">22</param>
+                <param name="motor_num">3</param>
+            </joint>
+            <joint name="${prefix}joint_4">
                 <param name="node_id">23</param>
-            </joint-->
-            <!-- <joint name="${prefix}joint2">
-                <param name="device_name">joint_2</param>
-                <state_interface name="position" />
-            </joint> -->
-        </ros2_control>
-        <!-- <ros2_control name="litstepper_system" type="system">
-            <hardware>
-              <plugin>canopen_ros2_control/RobotSystem</plugin>
-              <param name="bus_config">${bus_config}</param>
-              <param name="master_config">${master_config}</param>
-              <param name="can_interface_name">can0</param>
-              <param name="master_bin">"${master_bin}"</param>
-            </hardware>
-            <joint name="${prefix}joint3">
-                <param name="device_name">joint_3</param>
-                <state_interface name="position" />
+                <param name="motor_num">1</param>
             </joint>
-        </ros2_control> -->
+            <joint name="${prefix}joint_5">
+                <param name="node_id">23</param>
+                <param name="motor_num">2</param>
+            </joint>
+            <joint name="${prefix}joint_6">
+                <param name="node_id">23</param>
+                <param name="motor_num">3</param>
+            </joint>
+        </ros2_control>
     </xacro:macro>
 </robot>

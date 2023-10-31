@@ -30,6 +30,7 @@ namespace
 auto const kLogger = rclcpp::get_logger("litbot_StepperSystem");
 }
 
+const int MOTOR_SIZE = 3;
 
 litbot_ros2_control::StepperSystem::StepperSystem() : canopen_ros2_control::CanopenSystem() {}
 
@@ -50,8 +51,6 @@ void litbot_ros2_control::StepperSystem::initDeviceContainer()
                                  ? ""
                                  : info_.hardware_parameters["master_bin"];
 
-  RCLCPP_INFO(kLogger, "\nCall initDevContainer:\n");
-  
   device_container_->init(
     info_.hardware_parameters["can_interface_name"], info_.hardware_parameters["master_config"],
     info_.hardware_parameters["bus_config"], tmp_master_bin);
@@ -124,18 +123,32 @@ std::vector<hardware_interface::StateInterface> litbot_ros2_control::StepperSyst
     if (info_.joints[i].parameters.find("node_id") == info_.joints[i].parameters.end())
     {
       // skip adding motor canopen interfaces
+      RCLCPP_WARN(kLogger, "Joint %s did not specify param 'node_id' in urdf description", info_.joints[i].name.c_str());
+      continue;
+    }
+    if (info_.joints[i].parameters.find("motor_num") == info_.joints[i].parameters.end())
+    {
+      // skip adding motor canopen interfaces
+      RCLCPP_WARN(kLogger, "Joint %s did not specify param 'motor_num' index (1 .. %d) in urdf description", info_.joints[i].name.c_str(), MOTOR_SIZE);
       continue;
     }
     const uint8_t node_id = static_cast<uint8_t>(std::stoi(info_.joints[i].parameters["node_id"]));
+    const uint8_t motor_num = static_cast<uint8_t>(std::stoi(info_.joints[i].parameters["motor_num"]));
+    if(motor_num < 1 || motor_num > MOTOR_SIZE)
+    {
+      RCLCPP_WARN(kLogger, "Joint %s specified motor_num out of bounds index", info_.joints[i].name.c_str());
+      continue;
+    }
+    
 
     // actual position
     state_interfaces.emplace_back(hardware_interface::StateInterface(
       info_.joints[i].name, hardware_interface::HW_IF_POSITION,
-      &motor_data_[node_id].actual_position));
+      &motor_data_[node_id].motors[motor_num - 1].actual_position));
     // actual speed
     state_interfaces.emplace_back(hardware_interface::StateInterface(
       info_.joints[i].name, hardware_interface::HW_IF_VELOCITY,
-      &motor_data_[node_id].actual_speed));
+      &motor_data_[node_id].motors[motor_num - 1].actual_speed));
   }
 
   return state_interfaces;
@@ -159,16 +172,28 @@ std::vector<hardware_interface::CommandInterface> litbot_ros2_control::StepperSy
 
     if (info_.joints[i].parameters.find("node_id") == info_.joints[i].parameters.end())
     {
-      // skip adding canopen interfaces
+      // skip adding motor canopen interfaces
+      RCLCPP_WARN(kLogger, "Joint %s did not specify param 'node_id' in urdf description", info_.joints[i].name.c_str());
       continue;
     }
-
+    if (info_.joints[i].parameters.find("motor_num") == info_.joints[i].parameters.end())
+    {
+      // skip adding motor canopen interfaces
+      RCLCPP_WARN(kLogger, "Joint %s did not specify param 'motor_num' index (1 .. %d) in urdf description", info_.joints[i].name.c_str(), MOTOR_SIZE);
+      continue;
+    }
     const uint8_t node_id = static_cast<uint8_t>(std::stoi(info_.joints[i].parameters["node_id"]));
+    const uint8_t motor_num = static_cast<uint8_t>(std::stoi(info_.joints[i].parameters["motor_num"]));
+    if(motor_num < 1 || motor_num > MOTOR_SIZE)
+    {
+      RCLCPP_WARN(kLogger, "Joint %s specified motor_num out of bounds index", info_.joints[i].name.c_str());
+      continue;
+    }
 
     // target
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
       info_.joints[i].name, hardware_interface::HW_IF_POSITION,
-      &motor_data_[node_id].target.position_value));
+      &motor_data_[node_id].motors[motor_num - 1].target.value));
     // command_interfaces.emplace_back(hardware_interface::CommandInterface(
     //   info_.joints[i].name, hardware_interface::HW_IF_VELOCITY,
     //   &motor_data_[node_id].target.velocity_value));
@@ -177,33 +202,33 @@ std::vector<hardware_interface::CommandInterface> litbot_ros2_control::StepperSy
     //   &motor_data_[node_id].target.torque_value));
     // init
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "init_cmd", &motor_data_[node_id].init.ons_cmd));
+      info_.joints[i].name, "init_cmd", &motor_data_[node_id].motors[motor_num - 1].init.ons_cmd));
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "init_fbk", &motor_data_[node_id].init.resp));
+      info_.joints[i].name, "init_fbk", &motor_data_[node_id].motors[motor_num - 1].init.resp));
 
     // halt
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "halt_cmd", &motor_data_[node_id].halt.ons_cmd));
+      info_.joints[i].name, "halt_cmd", &motor_data_[node_id].motors[motor_num - 1].halt.ons_cmd));
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "halt_fbk", &motor_data_[node_id].halt.resp));
+      info_.joints[i].name, "halt_fbk", &motor_data_[node_id].motors[motor_num - 1].halt.resp));
 
     // recover
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "recover_cmd", &motor_data_[node_id].recover.ons_cmd));
+      info_.joints[i].name, "recover_cmd", &motor_data_[node_id].motors[motor_num - 1].recover.ons_cmd));
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "recover_fbk", &motor_data_[node_id].recover.resp));
+      info_.joints[i].name, "recover_fbk", &motor_data_[node_id].motors[motor_num - 1].recover.resp));
 
     // set position mode
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "position_mode_cmd", &motor_data_[node_id].position_mode.ons_cmd));
+      info_.joints[i].name, "position_mode_cmd", &motor_data_[node_id].motors[motor_num - 1].position_mode.ons_cmd));
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "position_mode_fbk", &motor_data_[node_id].position_mode.resp));
+      info_.joints[i].name, "position_mode_fbk", &motor_data_[node_id].motors[motor_num - 1].position_mode.resp));
 
     // set velocity mode
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "velocity_mode_cmd", &motor_data_[node_id].velocity_mode.ons_cmd));
+      info_.joints[i].name, "velocity_mode_cmd", &motor_data_[node_id].motors[motor_num - 1].velocity_mode.ons_cmd));
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "velocity_mode_fbk", &motor_data_[node_id].velocity_mode.resp));
+      info_.joints[i].name, "velocity_mode_fbk", &motor_data_[node_id].motors[motor_num - 1].velocity_mode.resp));
 
     // set cyclic velocity mode
     // command_interfaces.emplace_back(hardware_interface::CommandInterface(
@@ -256,10 +281,13 @@ hardware_interface::return_type litbot_ros2_control::StepperSystem::read(
   {
     auto motion_controller_driver =
       std::static_pointer_cast<litbot_canopen::StepperDriver>(drivers[it->first]);
-    // get position
-    motor_data_[it->first].actual_position = motion_controller_driver->get_position(0);
-    // get speed
-    motor_data_[it->first].actual_speed = motion_controller_driver->get_speed(0);
+    for(int i = 0; i < MOTOR_SIZE; ++i)
+    {
+      // get position
+      motor_data_[it->first].motors[i].actual_position = motion_controller_driver->get_position(i);
+      // get speed
+      motor_data_[it->first].motors[i].actual_speed = motion_controller_driver->get_speed(i);
+    }
   }
 
   return ret_val;
@@ -308,8 +336,8 @@ hardware_interface::return_type litbot_ros2_control::StepperSystem::write(
     switchModes(it->first, motion_controller_driver);
 
     //const uint16_t & mode = motion_controller_driver->get_mode();
-
-    motion_controller_driver->set_target(0, motor_data_[it->first].target.position_value);
+    for(int i = 0; i < MOTOR_SIZE; ++i)
+      motion_controller_driver->set_target(i, motor_data_[it->first].motors[i].target.value);
   }
 
   return hardware_interface::return_type::OK;
