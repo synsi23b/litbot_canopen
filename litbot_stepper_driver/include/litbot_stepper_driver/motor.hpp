@@ -146,7 +146,7 @@ public:
 
   double get_position() const
   {
-    return double(_get_speed()) * _scale_pos_from_dev;
+    return double(_get_position()) * _scale_pos_from_dev;
   }
 
   void update_local_status()
