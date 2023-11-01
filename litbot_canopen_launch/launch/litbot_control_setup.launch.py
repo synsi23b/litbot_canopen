@@ -30,7 +30,7 @@ def generate_launch_description():
             PathJoinSubstitution(
                 [
                     FindPackageShare("litbot_canopen"),
-                    "urdf/robot_controller",
+                    "urdf/litbot_control",
                     "robot_controller.urdf.xacro",
                 ]
             ),
@@ -77,6 +77,7 @@ def generate_launch_description():
         output="both",
         arguments=["-d", rviz_config_file],
     )
+
 
     nodes_to_start = [
         control_node,
