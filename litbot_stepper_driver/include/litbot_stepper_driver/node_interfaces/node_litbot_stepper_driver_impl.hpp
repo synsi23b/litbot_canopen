@@ -19,76 +19,38 @@ void NodeLitbotStepperDriver<rclcpp::Node>::init(bool called_from_base)
 //   publish_joint_state =
 //     this->node_->create_publisher<sensor_msgs::msg::JointState>("~/joint_states", 1);
 
-//   handle_init_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/init").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_init, this, std::placeholders::_1,
-//       std::placeholders::_2));
+  for(int i = 0; i < MOTOR_COUNT; ++i)
+  {
+    handle_init_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/init_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp::Node>::handle_init, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_halt_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/halt").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_halt, this, std::placeholders::_1,
-//       std::placeholders::_2));
+    handle_halt_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/halt_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp::Node>::handle_halt, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_recover_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/recover").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_recover, this, std::placeholders::_1,
-//       std::placeholders::_2));
+    handle_set_mode_position_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/position_mode_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp::Node>::handle_set_mode_position, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_set_mode_position_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/position_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_mode_position, this, std::placeholders::_1,
-//       std::placeholders::_2));
+    handle_set_mode_velocity_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/velocity_mode_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp::Node>::handle_set_mode_velocity, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_set_mode_velocity_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/velocity_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_mode_velocity, this, std::placeholders::_1,
-//       std::placeholders::_2));
-
-//   handle_set_mode_cyclic_velocity_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/cyclic_velocity_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_mode_cyclic_velocity, this,
-//       std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_mode_cyclic_position_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/cyclic_position_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_mode_cyclic_position, this,
-//       std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_mode_interpolated_position_service =
-//     this->node_->create_service<std_srvs::srv::Trigger>(
-//       std::string(this->node_->get_name()).append("/interpolated_position_mode").c_str(),
-//       std::bind(
-//         &NodeCanopen402Driver<rclcpp::Node>::handle_set_mode_interpolated_position, this,
-//         std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_mode_torque_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/torque_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_mode_torque, this, std::placeholders::_1,
-//       std::placeholders::_2));
-
-//   handle_set_target_service = this->node_->create_service<canopen_interfaces::srv::COTargetDouble>(
-//     std::string(this->node_->get_name()).append("/target_1").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_target_1, this, std::placeholders::_1,
-//       std::placeholders::_2));
-//   handle_set_target_service = this->node_->create_service<canopen_interfaces::srv::COTargetDouble>(
-//     std::string(this->node_->get_name()).append("/target_2").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_target_2, this, std::placeholders::_1,
-//       std::placeholders::_2));
-//   handle_set_target_service = this->node_->create_service<canopen_interfaces::srv::COTargetDouble>(
-//     std::string(this->node_->get_name()).append("/target_3").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp::Node>::handle_set_target_3, this, std::placeholders::_1,
-//       std::placeholders::_2));
+    handle_set_target_service[i] = this->node_->create_service<canopen_interfaces::srv::COTargetDouble>(
+      std::string(this->node_->get_name()).append("/target_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp::Node>::handle_set_target, this, i,
+        std::placeholders::_1, std::placeholders::_2));
+  }
 }
 
 template <>
@@ -98,66 +60,38 @@ void NodeLitbotStepperDriver<rclcpp_lifecycle::LifecycleNode>::init(bool called_
 //   publish_joint_state =
 //     this->node_->create_publisher<sensor_msgs::msg::JointState>("~/joint_states", 10);
 
-//   handle_init_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/init").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_init, this,
-//       std::placeholders::_1, std::placeholders::_2));
+  for(int i = 0; i < MOTOR_COUNT; ++i)
+  {
+    handle_init_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/init_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp_lifecycle::LifecycleNode>::handle_init, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_halt_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/halt").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_halt, this,
-//       std::placeholders::_1, std::placeholders::_2));
+    handle_halt_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/halt_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp_lifecycle::LifecycleNode>::handle_halt, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_recover_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/recover").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_recover, this,
-//       std::placeholders::_1, std::placeholders::_2));
+    handle_set_mode_position_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/position_mode_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_position, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_set_mode_position_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/position_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_position, this,
-//       std::placeholders::_1, std::placeholders::_2));
+    handle_set_mode_velocity_service[i] = this->node_->create_service<std_srvs::srv::Trigger>(
+      std::string(this->node_->get_name()).append("/velocity_mode_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_velocity, this, i,
+        std::placeholders::_1, std::placeholders::_2));
 
-//   handle_set_mode_velocity_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/velocity_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_velocity, this,
-//       std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_mode_cyclic_velocity_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/cyclic_velocity_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_cyclic_velocity, this,
-//       std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_mode_cyclic_position_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/cyclic_position_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_cyclic_position, this,
-//       std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_mode_interpolated_position_service = this->node_->create_service<
-//     std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/interpolated_position_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_interpolated_position,
-//       this, std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_mode_torque_service = this->node_->create_service<std_srvs::srv::Trigger>(
-//     std::string(this->node_->get_name()).append("/torque_mode").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_set_mode_torque, this,
-//       std::placeholders::_1, std::placeholders::_2));
-
-//   handle_set_target_service = this->node_->create_service<canopen_interfaces::srv::COTargetDouble>(
-//     std::string(this->node_->get_name()).append("/target").c_str(),
-//     std::bind(
-//       &NodeCanopen402Driver<rclcpp_lifecycle::LifecycleNode>::handle_set_target, this,
-//       std::placeholders::_1, std::placeholders::_2));
+    handle_set_target_service[i] = this->node_->create_service<canopen_interfaces::srv::COTargetDouble>(
+      std::string(this->node_->get_name()).append("/target_").append(std::to_string(i + 1)).c_str(),
+      std::bind(
+        &NodeLitbotStepperDriver<rclcpp_lifecycle::LifecycleNode>::handle_set_target, this, i,
+        std::placeholders::_1, std::placeholders::_2));
+  }
 }
 
 template <>
@@ -254,12 +188,8 @@ template <class NODETYPE>
 void NodeLitbotStepperDriver<NODETYPE>::activate(bool called_from_base)
 {
   NodeCanopenProxyDriver<NODETYPE>::activate(false);
-  for(int i = 0; i < 3; ++i)
-  {
-    _motors[i]->set_scaling(_scaling[i]);
-  }
-  //motor_->registerDefaultModes();
-  //motor_->set_diagnostic_status_msgs(this->diagnostic_collector_, this->diagnostic_enabled_);
+  //_motors.at(i)->registerDefaultModes();
+  //_motors.at(i)->set_diagnostic_status_msgs(this->diagnostic_collector_, this->diagnostic_enabled_);
 }
 
 template <class NODETYPE>
@@ -278,7 +208,91 @@ void NodeLitbotStepperDriver<NODETYPE>::add_to_master()
   _motors[0] = std::make_shared<Motor>(this->lely_driver_, 0);
   _motors[1] = std::make_shared<Motor>(this->lely_driver_, 1);
   _motors[2] = std::make_shared<Motor>(this->lely_driver_, 2);
+  for(int i = 0; i < 3; ++i)
+  {
+    _motors.at(i)->set_scaling(_scaling[i]);
+  }
 }
 
+template <class NODETYPE>
+void NodeLitbotStepperDriver<NODETYPE>::handle_init(int i,
+  const std_srvs::srv::Trigger::Request::SharedPtr request,
+  std_srvs::srv::Trigger::Response::SharedPtr response)
+{
+  response->success = init_motor(i);
+}
+
+template <class NODETYPE>
+void NodeLitbotStepperDriver<NODETYPE>::handle_halt(int i,
+  const std_srvs::srv::Trigger::Request::SharedPtr request,
+  std_srvs::srv::Trigger::Response::SharedPtr response)
+{
+  response->success = halt_motor(i);
+}
+
+template <class NODETYPE>
+void NodeLitbotStepperDriver<NODETYPE>::handle_set_mode_position(int i,
+  const std_srvs::srv::Trigger::Request::SharedPtr request,
+  std_srvs::srv::Trigger::Response::SharedPtr response)
+{
+  response->success = set_mode_position(i);
+}
+
+template <class NODETYPE>
+void NodeLitbotStepperDriver<NODETYPE>::handle_set_mode_velocity(int i,
+  const std_srvs::srv::Trigger::Request::SharedPtr request,
+  std_srvs::srv::Trigger::Response::SharedPtr response)
+{
+  response->success = set_mode_velocity(i);
+}
+
+template <class NODETYPE>
+void NodeLitbotStepperDriver<NODETYPE>::handle_set_target(int i,
+  const canopen_interfaces::srv::COTargetDouble::Request::SharedPtr request,
+  canopen_interfaces::srv::COTargetDouble::Response::SharedPtr response)
+{
+  response->success = set_target(i, request->target);
+}
+
+template <class NODETYPE>
+bool NodeLitbotStepperDriver<NODETYPE>::init_motor(int i)
+{
+  if (this->activated_.load())
+  {
+    return  _motors.at(i)->home_motor();
+  }
+  RCLCPP_INFO(this->node_->get_logger(), "Initialisation failed.");
+  return false;
+}
+
+template <class NODETYPE>
+bool NodeLitbotStepperDriver<NODETYPE>::halt_motor(int i)
+{
+  if (this->activated_.load())
+  {
+    return _motors.at(i)->set_enabled(false);
+  }
+  return false;
+}
+
+template <class NODETYPE>
+bool NodeLitbotStepperDriver<NODETYPE>::set_mode_position(int i)
+{
+  if (this->activated_.load())
+  {
+    return _motors.at(i)->set_mode_position();
+  }
+  return false;
+}
+
+template <class NODETYPE>
+bool NodeLitbotStepperDriver<NODETYPE>::set_mode_velocity(int i)
+{
+  if (this->activated_.load())
+  {
+    return _motors.at(i)->set_mode_velocity();
+  }
+  return false;
+}
 
 #endif

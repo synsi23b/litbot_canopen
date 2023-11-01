@@ -38,91 +38,57 @@
 // #include "rclcpp_lifecycle/state.hpp"
 #include "canopen_base_driver/lely_driver_bridge.hpp"
 
-// constexpr double kResponseOk = 1.0;
-// constexpr double kResponseFail = 0.0;
-
-// struct MotorTriggerCommand
-// {
-//   double ons_cmd{std::numeric_limits<double>::quiet_NaN()};
-//   double resp{std::numeric_limits<double>::quiet_NaN()};
-
-//   bool is_commanded()
-//   {
-//     bool tmp = !std::isnan(ons_cmd);
-//     ons_cmd = std::numeric_limits<double>::quiet_NaN();
-//     return tmp;
-//   }
-
-//   void set_response(bool response) { resp = response ? kResponseOk : kResponseFail; }
-// };
-
-// struct MotorTarget : public MotorTriggerCommand
-// {
-//   double position_value;
-//   //double velocity_value;
-//   //double torque_value;
-// };
-
-// struct MotorData
-// {
-//   // feedback
-//   double actual_position;
-//   double actual_speed;
-//   double voltage;
-
-//   // basic control
-//   MotorTriggerCommand init;
-//   MotorTriggerCommand halt;
-//   //MotorTriggerCommand recover;
-
-//   // mode control
-//   MotorTriggerCommand position_mode;
-//   //MotorTriggerCommand velocity_mode;
-//   //MotorTriggerCommand cyclic_velocity_mode;
-//   //MotorTriggerCommand cyclic_position_mode;
-//   //MotorTriggerCommand torque_mode;
-//   //MotorTriggerCommand interpolated_position_mode;
-
-//   // setpoint
-//   MotorTarget target;
-// };
-
-// struct NodeData
-// {
-//   MotorData _motors[3];
-
-//   //   tpdo_subscriber = this->node_->create_subscription<canopen_interfaces::msg::COData>(
-//   //   std::string(this->node_->get_name()).append("/tpdo").c_str(), 10,
-//   //   std::bind(&NodeCanopenProxyDriver<rclcpp::Node>::on_tpdo, this, std::placeholders::_1));
-
-//   // rpdo_publisher = this->node_->create_publisher<canopen_interfaces::msg::COData>(
-//   //   std::string(this->node_->get_name()).append("/rpdo").c_str(), 10);
-// };
 
 class Motor
 {
 public:
   enum Control {
     disabled = 0x0,
-    disabled_homing = 0x2,
-    disabled_position = 0x4,
-    disabled_velocity = 0x8,
     enabled = 0x1,
-    homing = 0x3,
-    position_control = 0x5,
-    velocity_control = 0x9
+    homing = 0x2,
+    position_control = 0x4,
+    velocity_control = 0x6
   };
   enum State {
     motor_enabled = 0x01,
     motor_homing = 0x02,
     motor_position_ctrl = 0x04,
-    motor_velocity_ctrl = 0x08,
-    target_reached = 0x10,
+    motor_velocity_ctrl = 0x06,
+    bit_target_reached = 0x10,
   };
   enum Error {
     i2c_com = 0x20,
     tmc_drv = 0x40
   };
+  enum Mode {
+    mode_homing = 0x02,
+    mode_position = 0x04,
+    mode_velocity = 0x06
+  };
+  // class ErrorMsg
+  // {
+  // public:
+  //   ErrorMsg(const char* msg)
+  //     : _no_error(msg == NULL)
+  //   {
+  //     if(msg == NULL)
+  //       return;
+  //     _msg = msg;
+  //   }
+
+  //   const char* c_str() const
+  //   {
+  //     return _msg.c_str();
+  //   }
+
+  //   bool operator()() const 
+  //   {
+  //     return _no_error;
+  //   }
+  // private:
+  //   std::string _msg;
+  //   bool _no_error;
+  // };
 
   Motor(std::shared_ptr<ros2_canopen::LelyDriverBridge> driver, uint16_t idx)
   {
@@ -164,9 +130,14 @@ public:
     return _status & uint8_t(State::motor_enabled);
   }
 
-  bool is_state(State s) const
+  Mode get_mode() const
   {
-    return _status & uint8_t(s);
+    return static_cast<Mode>(_status & 0xE);
+  }
+
+  bool target_reached() const
+  {
+    return _status & uint8_t(State::bit_target_reached);
   }
 
   double get_touch() const
@@ -177,12 +148,13 @@ public:
 
   bool set_target(double val)
   {
-    if(is_state(State::motor_position_ctrl))
+    Mode m = get_mode();
+    if(m == Mode::mode_position)
     {
       _set_target(val * _scale_pos_to_dev);
       return true;
     }
-    if(is_state(State::motor_velocity_ctrl))
+    if(m == Mode::mode_velocity)
     {
       _set_target(val * _scale_vel_to_dev);
       return true;
@@ -190,33 +162,59 @@ public:
     return false;
   }
 
-  void switch_on_off(bool state)
+  bool set_enabled(bool enabled)
   {
-    if(state)
+    if(enabled)
       _last_control |= uint8_t(Control::enabled);
     else
       _last_control &= ~(uint8_t(Control::enabled));
     _set_control(_last_control);
+    return true;
   }
 
-  void start_homing()
+  // enables the motor and starts homing routine
+  bool home_motor()
   {
     _last_control = uint8_t(Control::enabled);
-    _set_control(_last_control | uint8_t(Control::homing));
+    if(!_enter_mode(Control::homing))
+    {
+      return false;
+    }
+    // wait for homing finished
+    while(true)
+    {
+      update_local_status();
+      if(target_reached())
+      {
+        return true;
+      }
+      //sleep
+    }
+    return false;
   }
 
-  void set_mode_position()
+  bool homing_finished()
   {
-    _last_control = _last_control & uint8_t(Control::enabled);
-    _last_control = _last_control | uint8_t(Control::disabled_position);
-    _set_control(_last_control);
+    update_local_status();
+    return target_reached();
   }
 
-  void set_mode_velocity()
+  // sets control mode to position
+  bool set_mode_position()
   {
     _last_control = _last_control & uint8_t(Control::enabled);
-    _last_control = _last_control | uint8_t(Control::disabled_velocity);
+    _last_control = _last_control | uint8_t(Control::position_control);
     _set_control(_last_control);
+    return true;
+  }
+
+  // set control mode to velocity
+  bool set_mode_velocity()
+  {
+    _last_control = _last_control & uint8_t(Control::enabled);
+    _last_control = _last_control | uint8_t(Control::velocity_control);
+    _set_control(_last_control);
+    return true;
   }
 private:
   int16_t _get_speed() const 
@@ -246,6 +244,17 @@ private:
     _driver->universal_set_value<uint8_t>(_base_address+offs_control_byte, 0, val);
   }
 
+  bool _enter_mode(Control cont)
+  {
+    if(cont == Control::homing || cont == Control::position_control || cont == Control::velocity_control)
+    {
+      _last_control = _last_control & uint8_t(Control::enabled);
+      _last_control = _last_control | uint8_t(cont);
+      _set_control(_last_control);
+    }
+    return false;
+  }
+
   std::shared_ptr<ros2_canopen::LelyDriverBridge> _driver;
   uint16_t _base_address;
   uint16_t _touch_idx;
@@ -268,56 +277,5 @@ private:
   const uint16_t offs_control_byte = 0x17;
   const uint16_t offs_status_byte = 0x18;
 };
-
-// //using namespace ros2_canopen;
-
-// class LitbotStepperDriver : public hardware_interface::SystemInterface
-// {
-// public:
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   LitbotStepperDriver();
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   ~LitbotStepperDriver() = default;
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   hardware_interface::CallbackReturn on_init(const hardware_interface::HardwareInfo & info);
-
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   hardware_interface::CallbackReturn on_configure(const rclcpp_lifecycle::State & previous_state);
-
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   std::vector<hardware_interface::StateInterface> export_state_interfaces();
-
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   std::vector<hardware_interface::CommandInterface> export_command_interfaces();
-
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   hardware_interface::CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state);
-
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   hardware_interface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State & previous_state);
-
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   hardware_interface::return_type read(const rclcpp::Time & time, const rclcpp::Duration & period);
-
-//   LITBOT_STEPPER_DRIVER__VISIBILITY_PUBLIC
-//   hardware_interface::return_type write(const rclcpp::Time & time, const rclcpp::Duration & period);
-
-// protected:
-//   // can stuff
-//   std::map<std::string, NodeData> _node_data;
-
-
-
-// private:
-//   // void switchModes(uint id, const std::shared_ptr<ros2_canopen::Cia402Driver> & driver);
-
-//   // void handleInit(uint id, const std::shared_ptr<ros2_canopen::Cia402Driver> & driver);
-
-//   // void handleRecover(uint id, const std::shared_ptr<ros2_canopen::Cia402Driver> & driver);
-
-//   // void handleHalt(uint id, const std::shared_ptr<ros2_canopen::Cia402Driver> & driver);
-
-//   // void initDeviceContainer();
-// };
 
 #endif  // LITBOT_STEPPER_DRIVER__MOTOR_HPP_
