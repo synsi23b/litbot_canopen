@@ -7,38 +7,61 @@ master:
   package: "canopen_master_driver"
   sync_period: 100000
 
-proxy_device_22:
-  node_id: 22
+proxy_device_24:
+  node_id: 24
   dcf: "litstepper_eds.eds"
   driver: "litbot_canopen::StepperDriver"
   package: "litbot_stepper_driver"
   polling: false
-  scale_pos_to_dev_1: 500
-  scale_pos_to_dev_2: 600
-  scale_pos_to_dev_3: 700
   # diagnostics:
   #   enable: true
   #   period: 1000 # in milliseconds
-  #period: 10
-  #position_mode: 1
-  #revision_number: 0
-  #switching_state: 2
   # configuration done to the controller at the start
+  # the config register (0x2000 + 0x1000 * (motor_num - 1)) allows the bit values:
+  # enum Config {
+  #   motor_slot_enabled = 0x01, // required to enable the update of the motor at all, or skip it in the loop
+  #   motor_dir = 0x02,          // reverse the motor direction
+  #   sensor_dir = 0x04,         // reverse the sensor direction
+  #   homing_cw = 0x10,          // home the motor in clockwise direction
+  #   homing_ccw = 0x20          // home the motor in counter-clockwise direction
+  # };
+  # the config is loaded only when transitioning from disabled to enabled, after a call to init the motor from halt
+
   sdo:
+    # motor 1 configuration 
+    # set homing clockwise (0x10), enable motor slot(0x01)
+    - {index: 0x2000, sub_index: 0, value: 0x11}
+    # set absolute position after homing run
+    - {index: 0x2002, sub_index: 0, value: 1000}
+    # set max acceleration (not implemented yet)
+    #- {index: 0x4003, sub_index: 0, value: 1000}
+    # set max speed per second (in encoder steps 12 bit -> 4096) 8192 == 2 rev / second
+    - {index: 0x2004, sub_index: 0, value: 8192}
+
+    # motor 2 configuration 
+    # set homing clockwise (0x10), enable motor slot(0x01)
+    - {index: 0x3000, sub_index: 0, value: 0x11}
+    # set absolute position after homing run
+    - {index: 0x3002, sub_index: 0, value: 1000}
+    # set max acceleration (not implemented yet)
+    #- {index: 0x4003, sub_index: 0, value: 1000}
+    # set max speed per second (in encoder steps 12 bit -> 4096) 8192 == 2 rev / second
+    - {index: 0x3004, sub_index: 0, value: 8192}
+
     # motor 3 configuration 
-    # set homing clockwise (0x10), reverse motor(0x02), enable motor slot(0x01)
-    - {index: 0x4000, sub_index: 0, value: 0x13}
+    # set homing clockwise (0x10), enable motor slot(0x01)
+    - {index: 0x4000, sub_index: 0, value: 0x11}
     # set absolute position after homing run
     - {index: 0x4002, sub_index: 0, value: 1000}
-    # set max acceleration (not implemented)
+    # set max acceleration (not implemented yet)
     #- {index: 0x4003, sub_index: 0, value: 1000}
-    # set max speed per second (in encoder steps 12 bit -> 4096)
+    # set max speed per second (in encoder steps 12 bit -> 4096) 8192 == 2 rev / second
     - {index: 0x4004, sub_index: 0, value: 8192}
   # TPDO / RPDO section is set up during activation of the motor driver.
   # It defines the registers send / received by the driver on every sync cycle.
   # A PDO can contain up to 8 bytes, the contents have to be within that border
   tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
-    1: # motor status and motor mode status display
+    1: # motor 1 status, speed and position
       enabled: true
       cob_id: "auto"
       transmission: 0x01
@@ -47,7 +70,7 @@ proxy_device_22:
         - {index: 0x5000, sub_index: 1} # touch sense adc byte
         - {index: 0x2016, sub_index: 0} # actual speed (encoder clicks) per second
         - {index: 0x2015, sub_index: 0} # actual position (encoder clicks)
-    2: # motor current position and speed
+    2: # motor 2 status, speed and position
       enabled: true
       cob_id: "auto"
       transmission: 0x01
@@ -56,7 +79,7 @@ proxy_device_22:
         - {index: 0x5000, sub_index: 2} # touch sense adc byte
         - {index: 0x3016, sub_index: 0} # actual speed (encoder clicks) per second
         - {index: 0x3015, sub_index: 0} # actual position (encoder clicks)
-    3: # motor status and motor mode status display
+    3: # motor 3 status, speed and position
       enabled: true
       cob_id: "auto"
       transmission: 0x01
@@ -66,97 +89,21 @@ proxy_device_22:
         - {index: 0x4016, sub_index: 0} # actual speed (encoder clicks) per second
         - {index: 0x4015, sub_index: 0} # actual position (encoder clicks)
   rpdo: # RPDO needed controlword, target position, target velocity, mode of operation
-    1: # command to the motor: control (on/off/init etc) and operation mode (i.e. interpolated position)
+    1: # command to motor 1: control (on/off/init etc) and operation mode (i.e. interpolated position)
       enabled: true
       cob_id: "auto"
       mapping:
       - {index: 0x2017, sub_index: 0} # control byte
-      - {index: 0x2005, sub_index: 0} # target position
-    2: # command to the motor: control (on/off/init etc) and operation mode (i.e. interpolated position)
+      - {index: 0x2005, sub_index: 0} # target value (position or speed, depending on mode)
+    2: # command to motor 2: control (on/off/init etc) and operation mode (i.e. interpolated position)
       enabled: true
       cob_id: "auto"
       mapping:
       - {index: 0x3017, sub_index: 0} # control byte
-      - {index: 0x3005, sub_index: 0} # target position
-    3: # command to the motor: control (on/off/init etc) and operation mode (i.e. interpolated position)
+      - {index: 0x3005, sub_index: 0} # target value (position or speed, depending on mode)
+    3: # command to motor 3: control (on/off/init etc) and operation mode (i.e. interpolated position)
       enabled: true
       cob_id: "auto"
       mapping:
       - {index: 0x4017, sub_index: 0} # control byte
-      - {index: 0x4005, sub_index: 0} # target position
-
-
-proxy_device_23:
-  node_id: 23
-  dcf: "litstepper_eds.eds"
-  driver: "litbot_canopen::StepperDriver"
-  package: "litbot_stepper_driver"
-  polling: false
-  # diagnostics:
-  #   enable: true
-  #   period: 1000 # in milliseconds
-  #period: 10
-  #position_mode: 1
-  #revision_number: 0
-  #switching_state: 2
-  # configuration done to the controller at the start
-  sdo:
-    # motor 3 configuration 
-    # set homing clockwise (0x10), reverse motor(0x02), enable motor slot(0x01)
-    - {index: 0x4000, sub_index: 0, value: 0x13}
-    # set absolute position after homing run
-    - {index: 0x4002, sub_index: 0, value: 1000}
-    # set max acceleration (not implemented)
-    #- {index: 0x4003, sub_index: 0, value: 1000}
-    # set max speed per second (in encoder steps 12 bit -> 4096)
-    - {index: 0x4004, sub_index: 0, value: 8192}
-  # TPDO / RPDO section is set up during activation of the motor driver.
-  # It defines the registers send / received by the driver on every sync cycle.
-  # A PDO can contain up to 8 bytes, the contents have to be within that border
-  tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
-    1: # motor status and motor mode status display
-      enabled: true
-      cob_id: "auto"
-      transmission: 0x01
-      mapping:
-        - {index: 0x2018, sub_index: 0} # status byte
-        - {index: 0x5000, sub_index: 1} # touch sense adc byte
-        - {index: 0x2016, sub_index: 0} # actual speed (encoder clicks) per second
-        - {index: 0x2015, sub_index: 0} # actual position (encoder clicks)
-    2: # motor current position and speed
-      enabled: true
-      cob_id: "auto"
-      transmission: 0x01
-      mapping:
-        - {index: 0x3018, sub_index: 0} # status byte
-        - {index: 0x5000, sub_index: 2} # touch sense adc byte
-        - {index: 0x3016, sub_index: 0} # actual speed (encoder clicks) per second
-        - {index: 0x3015, sub_index: 0} # actual position (encoder clicks)
-    3: # motor status and motor mode status display
-      enabled: true
-      cob_id: "auto"
-      transmission: 0x01
-      mapping:
-        - {index: 0x4018, sub_index: 0} # status byte
-        - {index: 0x5000, sub_index: 3} # touch sense adc byte
-        - {index: 0x4016, sub_index: 0} # actual speed (encoder clicks) per second
-        - {index: 0x4015, sub_index: 0} # actual position (encoder clicks)
-  rpdo: # RPDO needed controlword, target position, target velocity, mode of operation
-    1: # command to the motor: control (on/off/init etc) and operation mode (i.e. interpolated position)
-      enabled: true
-      cob_id: "auto"
-      mapping:
-      - {index: 0x2017, sub_index: 0} # control byte
-      - {index: 0x2005, sub_index: 0} # target position
-    2: # command to the motor: control (on/off/init etc) and operation mode (i.e. interpolated position)
-      enabled: true
-      cob_id: "auto"
-      mapping:
-      - {index: 0x3017, sub_index: 0} # control byte
-      - {index: 0x3005, sub_index: 0} # target position
-    3: # command to the motor: control (on/off/init etc) and operation mode (i.e. interpolated position)
-      enabled: true
-      cob_id: "auto"
-      mapping:
-      - {index: 0x4017, sub_index: 0} # control byte
-      - {index: 0x4005, sub_index: 0} # target position
+      - {index: 0x4005, sub_index: 0} # target value (position or speed, depending on mode)
