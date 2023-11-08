@@ -27,6 +27,7 @@ class NodeLitbotStepperDriver : public ros2_canopen::node_interfaces::NodeCanope
 protected:
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr handle_init_service[MOTOR_COUNT];
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr handle_halt_service[MOTOR_COUNT];
+  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr handle_enable_service[MOTOR_COUNT];
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr handle_set_mode_position_service[MOTOR_COUNT];
   rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr handle_set_mode_velocity_service[MOTOR_COUNT];
   rclcpp::Service<canopen_interfaces::srv::COTargetDouble>::SharedPtr handle_set_target_service[MOTOR_COUNT];
@@ -59,6 +60,19 @@ public:
    * Indicates initialisation procedure result
    */
   bool init_motor(int i);
+
+    /**
+   * @brief Method to enable device
+   *
+   * Calls Motor402::handleInit function. Brings motor to enabled
+   * state.
+   *
+   * @param [in] void
+   *
+   * @return  bool
+   * Indicates initialisation procedure result
+   */
+  bool enable_motor(int i);
 
 
     /**
@@ -110,6 +124,19 @@ public:
    * @param [out] response
    */
   void handle_init(int i,
+    const std_srvs::srv::Trigger::Request::SharedPtr request,
+    std_srvs::srv::Trigger::Response::SharedPtr response);
+  
+  /**
+   * @brief Service Callback to enable device
+   *
+   * Calls Motor402::handleInit function. Brings motor to enabled
+   * state.
+   *
+   * @param [in] request
+   * @param [out] response
+   */
+  void handle_enable(int i,
     const std_srvs::srv::Trigger::Request::SharedPtr request,
     std_srvs::srv::Trigger::Response::SharedPtr response);
 

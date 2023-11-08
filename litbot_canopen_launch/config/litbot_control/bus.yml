@@ -29,8 +29,8 @@ proxy_device_24:
 
   sdo:
     # motor 1 configuration 
-    # set homing clockwise (0x10), enable motor slot(0x01)
-    - {index: 0x2000, sub_index: 0, value: 0x11}
+    # set homing clockwise (0x10) | reverse motor dir (0x02) | enable motor slot(0x01)
+    - {index: 0x2000, sub_index: 0, value: 0x10}
     # set absolute position after homing run
     - {index: 0x2002, sub_index: 0, value: 1000}
     # set max acceleration (not implemented yet)
@@ -39,8 +39,8 @@ proxy_device_24:
     - {index: 0x2004, sub_index: 0, value: 8192}
 
     # motor 2 configuration 
-    # set homing clockwise (0x10), enable motor slot(0x01)
-    - {index: 0x3000, sub_index: 0, value: 0x11}
+    # set homing clockwise (0x10) | reverse motor dir (0x02) | enable motor slot(0x01)
+    - {index: 0x3000, sub_index: 0, value: 0x13}
     # set absolute position after homing run
     - {index: 0x3002, sub_index: 0, value: 1000}
     # set max acceleration (not implemented yet)
@@ -49,8 +49,8 @@ proxy_device_24:
     - {index: 0x3004, sub_index: 0, value: 8192}
 
     # motor 3 configuration 
-    # set homing clockwise (0x10), enable motor slot(0x01)
-    - {index: 0x4000, sub_index: 0, value: 0x11}
+    # set homing clockwise (0x10) | reverse motor dir (0x02) | enable motor slot(0x01)
+    - {index: 0x4000, sub_index: 0, value: 0x10}
     # set absolute position after homing run
     - {index: 0x4002, sub_index: 0, value: 1000}
     # set max acceleration (not implemented yet)

@@ -64,6 +64,12 @@ def generate_launch_description():
         arguments=["forward_position_controller", "--controller-manager", "/controller_manager"],
     )
 
+    forward_velocity_controller_spawner = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["forward_velocity_controller", "--controller-manager", "/controller_manager"],
+    )
+
     robot_state_publisher_node = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
@@ -83,6 +89,7 @@ def generate_launch_description():
         control_node,
         joint_state_broadcaster_spawner,
         forward_position_controller_spawner,
+        forward_velocity_controller_spawner,
         robot_state_publisher_node,
         rviz_node
     ]

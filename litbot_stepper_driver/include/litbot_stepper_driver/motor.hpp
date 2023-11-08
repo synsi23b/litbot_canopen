@@ -65,30 +65,6 @@ public:
     mode_position = 0x04,
     mode_velocity = 0x06
   };
-  // class ErrorMsg
-  // {
-  // public:
-  //   ErrorMsg(const char* msg)
-  //     : _no_error(msg == NULL)
-  //   {
-  //     if(msg == NULL)
-  //       return;
-  //     _msg = msg;
-  //   }
-
-  //   const char* c_str() const
-  //   {
-  //     return _msg.c_str();
-  //   }
-
-  //   bool operator()() const 
-  //   {
-  //     return _no_error;
-  //   }
-  // private:
-  //   std::string _msg;
-  //   bool _no_error;
-  // };
 
   Motor(std::shared_ptr<ros2_canopen::LelyDriverBridge> driver, uint16_t idx)
   {
@@ -115,9 +91,10 @@ public:
     return double(_get_position()) * _scale_pos_from_dev;
   }
 
-  void update_local_status()
+  uint8_t update_local_status()
   {
     _status = _get_status();
+    return _status;
   }
 
   bool has_error() const
@@ -148,6 +125,7 @@ public:
 
   bool set_target(double val)
   {
+    update_local_status();
     Mode m = get_mode();
     if(m == Mode::mode_position)
     {
@@ -169,52 +147,32 @@ public:
     else
       _last_control &= ~(uint8_t(Control::enabled));
     _set_control(_last_control);
-    return true;
+    if(enabled)
+      return _wait_status_set(State::motor_enabled);
+    return _wait_status_clr(State::motor_enabled);
   }
 
   // enables the motor and starts homing routine
   bool home_motor()
   {
+    if(!_enter_mode(Control::disabled))
+      return false;
     _last_control = uint8_t(Control::enabled);
     if(!_enter_mode(Control::homing))
-    {
       return false;
-    }
-    // wait for homing finished
-    while(true)
-    {
-      update_local_status();
-      if(target_reached())
-      {
-        return true;
-      }
-      //sleep
-    }
-    return false;
-  }
-
-  bool homing_finished()
-  {
-    update_local_status();
-    return target_reached();
+    return _wait_status_set(State::bit_target_reached, 20 * 1000);
   }
 
   // sets control mode to position
   bool set_mode_position()
   {
-    _last_control = _last_control & uint8_t(Control::enabled);
-    _last_control = _last_control | uint8_t(Control::position_control);
-    _set_control(_last_control);
-    return true;
+    return _enter_mode(Control::position_control);
   }
 
   // set control mode to velocity
   bool set_mode_velocity()
   {
-    _last_control = _last_control & uint8_t(Control::enabled);
-    _last_control = _last_control | uint8_t(Control::velocity_control);
-    _set_control(_last_control);
-    return true;
+    return _enter_mode(Control::velocity_control);
   }
 private:
   int16_t _get_speed() const 
@@ -244,13 +202,56 @@ private:
     _driver->universal_set_value<uint8_t>(_base_address+offs_control_byte, 0, val);
   }
 
-  bool _enter_mode(Control cont)
+  bool _enter_mode(Control cont, int32_t timeout_ms = 1000)
   {
-    if(cont == Control::homing || cont == Control::position_control || cont == Control::velocity_control)
+    _last_control = _last_control & uint8_t(Control::enabled);
+    _last_control = _last_control | uint8_t(cont);
+    _set_control(_last_control);
+
+    while(true)
     {
-      _last_control = _last_control & uint8_t(Control::enabled);
-      _last_control = _last_control | uint8_t(cont);
-      _set_control(_last_control);
+      if((update_local_status() & _last_control) == _last_control)
+      {
+        return true;
+      }
+      timeout_ms -= 10;
+      if(timeout_ms <= 0)
+        break;
+      usleep(10 * 1000);
+    }
+    return false;
+  }
+
+  bool _wait_status_set(State st, int timeout_ms = 1000)
+  {
+    uint8_t mask = uint8_t(st);
+    while(true)
+    {
+      if(update_local_status() & mask)
+      {
+        return true;
+      }
+      timeout_ms -= 10;
+      if(timeout_ms <= 0)
+        break;
+      usleep(10 * 1000);
+    }
+    return false;
+  }
+
+  bool _wait_status_clr(State st, int timeout_ms = 1000)
+  {
+    uint8_t mask = uint8_t(st);
+    while(true)
+    {
+      if((update_local_status() & mask) == 0)
+      {
+        return true;
+      }
+      timeout_ms -= 10;
+      if(timeout_ms <= 0)
+        break;
+      usleep(10 * 1000);
     }
     return false;
   }
@@ -262,7 +263,6 @@ private:
   uint8_t _status;
   bool _enabled;
   bool _error;
-  State _state;
 
   double _scale_pos_to_dev;
   double _scale_pos_from_dev;
