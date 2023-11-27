@@ -50,6 +50,8 @@ public:
 
   double get_position(int i) { return _node_litbot_stepper_driver->get_position(i); }
 
+  uint8_t get_status(int i) { return _node_litbot_stepper_driver->get_status(i); }
+
   bool init_motor(int i) { return _node_litbot_stepper_driver->init_motor(i); }
 
   bool halt_motor(int i) { return _node_litbot_stepper_driver->halt_motor(i); }

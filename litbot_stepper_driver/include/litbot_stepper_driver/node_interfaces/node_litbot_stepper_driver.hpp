@@ -46,6 +46,8 @@ public:
 
   virtual double get_position(int i) { return _motors.at(i)->get_position(); }
 
+  virtual uint8_t get_status(int i) { return _motors.at(i)->update_local_status(); }
+
   virtual bool set_target(int i, double target) { return _motors.at(i)->set_target(target); }
 
     /**

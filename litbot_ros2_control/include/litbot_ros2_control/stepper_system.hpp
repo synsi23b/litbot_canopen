@@ -33,6 +33,7 @@ struct MotorData
   // feedback
   double actual_position;
   double actual_speed;
+  uint8_t status;
 
   // basic control
   MotorTriggerCommand init;

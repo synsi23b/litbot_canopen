@@ -283,10 +283,35 @@ hardware_interface::return_type litbot_ros2_control::StepperSystem::read(
       std::static_pointer_cast<litbot_canopen::StepperDriver>(drivers[it->first]);
     for(int i = 0; i < MOTOR_SIZE; ++i)
     {
+      auto* pmd = &(motor_data_[it->first].motors[i]);
+      int id = it->first;
+      int mot = i + 1;
       // get position
-      motor_data_[it->first].motors[i].actual_position = motion_controller_driver->get_position(i);
+      pmd->actual_position = motion_controller_driver->get_position(i);
       // get speed
-      motor_data_[it->first].motors[i].actual_speed = motion_controller_driver->get_speed(i);
+      pmd->actual_speed = motion_controller_driver->get_speed(i);
+      uint8_t status = motion_controller_driver->get_status(i);
+      if(status != pmd->status)
+      {
+        const char* statebits[5] = { "", "", "", "", ""};
+        if(status & 0x01)
+          statebits[0] = "Enabled, ";
+        uint8_t mode = status & 0xE;
+        if(mode == 2)
+          statebits[1] = "Homing, ";
+        if(mode == 4)
+          statebits[1] = "Position, ";
+        if(mode == 6)
+          statebits[1] = "Velocity, ";
+        if(status & 0x10)
+          statebits[2] = " Target reached,";
+        if(status & 0x20)
+          statebits[3] = " ERR I2C Pos sens,";
+        if(status & 0x40)
+          statebits[4] = " ERR TMC driver";
+        RCLCPP_INFO(kLogger, "\nBoard %d Motor %d state switched: 0x%02x -> 0x%02x:\n%s %s %s %s %s\n", id, mot, pmd->status, status, statebits[0], statebits[1], statebits[2], statebits[3], statebits[4]);
+        pmd->status = status;
+      }
     }
   }
 
