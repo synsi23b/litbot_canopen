@@ -213,10 +213,10 @@ std::vector<hardware_interface::CommandInterface> litbot_ros2_control::StepperSy
       info_.joints[i].name, "halt_fbk", &motor_data_[node_id].motors[motor_num - 1].halt.resp));
 
     // recover
-    command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "recover_cmd", &motor_data_[node_id].motors[motor_num - 1].recover.ons_cmd));
-    command_interfaces.emplace_back(hardware_interface::CommandInterface(
-      info_.joints[i].name, "recover_fbk", &motor_data_[node_id].motors[motor_num - 1].recover.resp));
+    // command_interfaces.emplace_back(hardware_interface::CommandInterface(
+    //   info_.joints[i].name, "recover_cmd", &motor_data_[node_id].motors[motor_num - 1].recover.ons_cmd));
+    // command_interfaces.emplace_back(hardware_interface::CommandInterface(
+    //   info_.joints[i].name, "recover_fbk", &motor_data_[node_id].motors[motor_num - 1].recover.resp));
 
     // set position mode
     command_interfaces.emplace_back(hardware_interface::CommandInterface(
@@ -330,7 +330,7 @@ hardware_interface::return_type litbot_ros2_control::StepperSystem::write(
     handleHalt(it->first, motion_controller_driver);
 
     // recover
-    handleRecover(it->first, motion_controller_driver);
+    //handleRecover(it->first, motion_controller_driver);
 
     // mode switching
     switchModes(it->first, motion_controller_driver);
@@ -345,20 +345,25 @@ hardware_interface::return_type litbot_ros2_control::StepperSystem::write(
 
 void litbot_ros2_control::StepperSystem::switchModes(uint id, const std::shared_ptr<litbot_canopen::StepperDriver> & driver)
 {
-  // if (motor_data_[id].position_mode.is_commanded())
-  // {
-  //   motor_data_[id].position_mode.set_response(driver->set_mode_position());
-  // }
+  for(int i = 0; i < MOTOR_SIZE; ++i)
+  {
+    if (motor_data_[id].motors[i].position_mode.is_commanded())
+    {
+      RCLCPP_INFO(kLogger, "\nCall switchModes Position id: %d Mot: %d:\n", id, i);
+      motor_data_[id].motors[i].position_mode.set_response(driver->set_mode_position(i));
+    }
+    if (motor_data_[id].motors[i].velocity_mode.is_commanded())
+    {
+      RCLCPP_INFO(kLogger, "\nCall switchModes Velocity id: %d Mot: %d:\n", id, i);
+      motor_data_[id].motors[i].velocity_mode.set_response(driver->set_mode_velocity(i));
+    }
+  }
 
   // if (motor_data_[id].cyclic_position_mode.is_commanded())
   // {
   //   motor_data_[id].cyclic_position_mode.set_response(driver->set_mode_cyclic_position());
   // }
 
-  // if (motor_data_[id].velocity_mode.is_commanded())
-  // {
-  //   motor_data_[id].velocity_mode.set_response(driver->set_mode_velocity());
-  // }
 
   // if (motor_data_[id].cyclic_velocity_mode.is_commanded())
   // {
@@ -384,23 +389,23 @@ void litbot_ros2_control::StepperSystem::handleInit(uint id, const std::shared_p
     if (motor_data_[id].motors[i].init.is_commanded())
     {
       RCLCPP_INFO(kLogger, "\nCall handleInit id: %d Mot: %d:\n", id, i);
-      //motor_data_[id].init.set_response(driver->init_motor());
+      motor_data_[id].motors[i].init.set_response(driver->init_motor(i));
     }
   }
 }
 
-void litbot_ros2_control::StepperSystem::handleRecover(
-  uint id, const std::shared_ptr<litbot_canopen::StepperDriver> & driver)
-{
-  for(int i = 0; i < MOTOR_SIZE; ++i)
-  {
-    if (motor_data_[id].motors[i].recover.is_commanded())
-    {
-      RCLCPP_INFO(kLogger, "\nCall handleRecover id: %d Mot: %d:\n", id, i);
-      //motor_data_[id].recover.set_response(driver->recover_motor());
-    }
-  }
-}
+// void litbot_ros2_control::StepperSystem::handleRecover(
+//   uint id, const std::shared_ptr<litbot_canopen::StepperDriver> & driver)
+// {
+//   for(int i = 0; i < MOTOR_SIZE; ++i)
+//   {
+//     if (motor_data_[id].motors[i].recover.is_commanded())
+//     {
+//       RCLCPP_INFO(kLogger, "\nCall handleRecover id: %d Mot: %d:\n", id, i);
+//       motor_data_[id].motors[i].recover.set_response(driver->recover_motor(i));
+//     }
+//   }
+// }
 
 void litbot_ros2_control::StepperSystem::handleHalt(uint id, const std::shared_ptr<litbot_canopen::StepperDriver> & driver)
 {
@@ -409,7 +414,7 @@ void litbot_ros2_control::StepperSystem::handleHalt(uint id, const std::shared_p
     if (motor_data_[id].motors[i].halt.is_commanded())
     {
       RCLCPP_INFO(kLogger, "\nCall handleHalt id: %d Mot: %d:\n", id, i);
-      //motor_data_[id].halt.set_response(driver->halt_motor());
+      motor_data_[id].motors[i].halt.set_response(driver->halt_motor(i));
     }
   }
 }

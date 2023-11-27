@@ -37,7 +37,7 @@ struct MotorData
   // basic control
   MotorTriggerCommand init;
   MotorTriggerCommand halt;
-  MotorTriggerCommand recover;
+  //MotorTriggerCommand recover;
 
   // mode control
   MotorTriggerCommand position_mode;

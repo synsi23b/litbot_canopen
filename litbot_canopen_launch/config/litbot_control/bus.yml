@@ -48,7 +48,7 @@ proxy_device_24:
   sdo:
     # motor 1 configuration 
     # set homing clockwise (0x10) | reverse motor dir (0x02) | enable motor slot(0x01)
-    - {index: 0x2000, sub_index: 0, value: 0x10}
+    - {index: 0x2000, sub_index: 0, value: 0x13}
     # set absolute position after homing run in encoder clicks (int32)
     - {index: 0x2002, sub_index: 0, value: 1000}
     # set max acceleration (not implemented yet)

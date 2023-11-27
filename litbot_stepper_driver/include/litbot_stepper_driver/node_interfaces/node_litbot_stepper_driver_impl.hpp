@@ -169,6 +169,16 @@ void NodeLitbotStepperDriver<NODETYPE>::activate(bool called_from_base)
 template <class NODETYPE>
 void NodeLitbotStepperDriver<NODETYPE>::deactivate(bool called_from_base)
 {
+  //RCLCPP_INFO(this->node_->get_logger(), "Deactivate LitStepperDriver\n");
+  // for(int i = 0; i < _motors.size(); ++i)
+  // {
+  //   halt_motor(i);
+  //   // if(halt_motor(i))
+  //   //   RCLCPP_INFO(this->node_->get_logger(), "Disabled motor %d\n", i+1);
+  //   // else
+  //   //   RCLCPP_INFO(this->node_->get_logger(), "Failed to disabled motor %d\n", i+1);
+  // }
+
   NodeCanopenProxyDriver<NODETYPE>::deactivate(false);
   //timer_->cancel();
 }

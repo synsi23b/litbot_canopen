@@ -50,6 +50,14 @@ public:
 
   double get_position(int i) { return _node_litbot_stepper_driver->get_position(i); }
 
+  bool init_motor(int i) { return _node_litbot_stepper_driver->init_motor(i); }
+
+  bool halt_motor(int i) { return _node_litbot_stepper_driver->halt_motor(i); }
+
+  bool set_mode_position(int i) { return _node_litbot_stepper_driver->set_mode_position(i); }
+
+  bool set_mode_velocity(int i) { return _node_litbot_stepper_driver->set_mode_velocity(i); }
+
   bool set_target(int i, double target) { return _node_litbot_stepper_driver->set_target(i, target); }
 };
 }
