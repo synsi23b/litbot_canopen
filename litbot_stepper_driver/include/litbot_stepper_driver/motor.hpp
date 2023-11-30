@@ -148,16 +148,32 @@ public:
       _last_control &= ~(uint8_t(Control::enabled));
     _set_control(_last_control);
     if(enabled)
-      return _wait_status_set(State::motor_enabled);
-    return _wait_status_clr(State::motor_enabled);
+    {
+      if(!_wait_status_set(State::motor_enabled))
+      {
+        _last_control &= ~(uint8_t(Control::enabled));
+        _set_control(_last_control);
+        return false;
+      }
+    }
+    else
+    {
+      if(!_wait_status_clr(State::motor_enabled))
+      {
+        //_last_control |= ~(uint8_t(Control::enabled));
+        //_set_control(_last_control);
+        return false;
+      }
+    }
+    return true; 
   }
 
   // enables the motor and starts homing routine
   bool home_motor()
   {
-    if(!_enter_mode(Control::disabled))
+    _last_control = 0;
+    if(!set_enabled(true))
       return false;
-    _last_control = uint8_t(Control::enabled);
     if(!_enter_mode(Control::homing))
       return false;
     return _wait_status_set(State::bit_target_reached, 20 * 1000);
@@ -166,12 +182,16 @@ public:
   // sets control mode to position
   bool set_mode_position()
   {
+    if(!set_enabled(true))
+      return false;
     return _enter_mode(Control::position_control);
   }
 
   // set control mode to velocity
   bool set_mode_velocity()
   {
+    if(!set_enabled(true))
+      return false;
     return _enter_mode(Control::velocity_control);
   }
 private:
@@ -219,6 +239,9 @@ private:
         break;
       usleep(10 * 1000);
     }
+    // if not successfull entering the mode, reset the command
+    _last_control = _last_control & uint8_t(Control::enabled);
+    _set_control(_last_control);
     return false;
   }
 
