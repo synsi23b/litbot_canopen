@@ -48,6 +48,8 @@ public:
 
   virtual uint8_t get_status(int i) { return _motors.at(i)->update_local_status(); }
 
+  virtual Motor::Mode get_mode(int i) { return _motors.at(i)->get_mode(); }
+
   virtual bool set_target(int i, double target) { return _motors.at(i)->set_target(target); }
 
     /**

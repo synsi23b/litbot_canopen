@@ -25,7 +25,8 @@ struct MotorTriggerCommand
 
 struct MotorTarget : public MotorTriggerCommand
 {
-  double value;
+  double vel_value;
+  double pos_value;
 };
 
 struct MotorData
