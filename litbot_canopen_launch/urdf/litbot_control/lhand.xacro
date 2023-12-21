@@ -1,0 +1,506 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+
+<xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/materials.xacro" />
+<!-- <xacro:include filename="$(find litrobotics_description)/urdf/litrobotics.trans" /> -->
+<!-- <xacro:include filename="$(find litrobotics_description)/urdf/litrobotics.gazebo" /> -->
+
+<xacro:macro name="lhand_macro" params="
+        parent
+        *origin
+        " >
+
+
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.00022347365493123218 0.010162069138043782 0.0020000000000021598" rpy="0 0 0" />
+    <mass value="5.137812985558307e-07" />
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="0.0" iyz="0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/base_link.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/base_link.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LIndex0_1">
+  <inertial>
+    <origin xyz="0.06379786842030055 0.033186944128604026 0.014890656727026084" rpy="0 0 0" />
+    <mass value="0.010130238101631288" />
+    <inertia ixx="-0.0" iyy="2e-06" izz="1e-06" ixy="-0.0" iyz="0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-0.85656 0.30096 -0.0762" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LIndex0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-0.85656 0.30096 -0.0762" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LIndex0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LIndex2_1">
+  <inertial>
+    <origin xyz="0.09761472746653899 -0.007700330563335384 0.00995119890441232" rpy="0 0 0" />
+    <mass value="0.013394719435232768" />
+    <inertia ixx="0.0" iyy="1e-06" izz="1e-06" ixy="0.0" iyz="0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.39768 0.47833000000000003 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LIndex2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.39768 0.47833000000000003 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LIndex2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LIndex1_1">
+  <inertial>
+    <origin xyz="0.08298491628236232 -0.06645250330975995 0.003896922365823818" rpy="0 0 0" />
+    <mass value="0.01719381141851829" />
+    <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0.0" iyz="-0.0" ixz="0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.22609 0.36566 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LIndex1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.22609 0.36566 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LIndex1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LMiddle0_1">
+  <inertial>
+    <origin xyz="0.18271715037877306 -0.04345731411326791 0.005158096772680774" rpy="0 0 0" />
+    <mass value="0.01699794648127841" />
+    <inertia ixx="1e-06" iyy="5e-06" izz="5e-06" ixy="0.0" iyz="0.0" ixz="0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-0.9088400000000001 0.06195 -0.07658" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LMiddle0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-0.9088400000000001 0.06195 -0.07658" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LMiddle0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LMiddle1_1">
+  <inertial>
+    <origin xyz="0.11156505381498538 -0.04727214811424043 0.003840323593988053" rpy="0 0 0" />
+    <mass value="0.020834922468619246" />
+    <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="0.0" iyz="-0.0" ixz="0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.3151599999999999 0.099 -0.06658" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LMiddle1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.3151599999999999 0.099 -0.06658" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LMiddle1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LMiddle2_1">
+  <inertial>
+    <origin xyz="0.09777646584554212 0.01467484372612897 0.00995561142945623" rpy="0 0 0" />
+    <mass value="0.013394689216801939" />
+    <inertia ixx="0.0" iyy="1e-06" izz="1e-06" ixy="0.0" iyz="0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.53996 0.17991000000000001 -0.06658" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LMiddle2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.53996 0.17991000000000001 -0.06658" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LMiddle2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LRing0_1">
+  <inertial>
+    <origin xyz="0.1627183687335218 -0.009198334372703641 0.0067205929042849985" rpy="0 0 0" />
+    <mass value="0.01275404693952539" />
+    <inertia ixx="1e-06" iyy="4e-06" izz="3e-06" ixy="-0.0" iyz="-0.0" ixz="0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-0.8944799999999999 -0.13996 -0.0762" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LRing0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-0.8944799999999999 -0.13996 -0.0762" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LRing0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LRing1_1">
+  <inertial>
+    <origin xyz="0.10092848262820003 -0.029216361379634254 0.003932977362449599" rpy="0 0 0" />
+    <mass value="0.017036316619585212" />
+    <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="-0.0" iyz="0.0" ixz="0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.26615 -0.17146999999999998 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LRing1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.26615 -0.17146999999999998 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LRing1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LRing2_1">
+  <inertial>
+    <origin xyz="0.0938651598657006 0.0308913482072873 0.009947509956160765" rpy="0 0 0" />
+    <mass value="0.013399699709031867" />
+    <inertia ixx="0.0" iyy="1e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.46672 -0.12779000000000001 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LRing2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.46672 -0.12779000000000001 -0.0662" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LRing2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LPinky0_1">
+  <inertial>
+    <origin xyz="0.1694964487233283 -0.006735636639607634 0.007602583210974505" rpy="0 0 0" />
+    <mass value="0.008509598490907393" />
+    <inertia ixx="0.0" iyy="2e-06" izz="2e-06" ixy="-0.0" iyz="0.0" ixz="0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-0.87538 -0.33355999999999997 -0.0787" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LPinky0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-0.87538 -0.33355999999999997 -0.0787" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LPinky0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LPinky1_1">
+  <inertial>
+    <origin xyz="0.09456352116779837 -0.02144210125293422 0.003104852370079741" rpy="0 0 0" />
+    <mass value="0.010541723178093288" />
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="-0.0" iyz="0.0" ixz="0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.20066 -0.36061000000000004 -0.0707" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LPinky1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.20066 -0.36061000000000004 -0.0707" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LPinky1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LPinky2_1">
+  <inertial>
+    <origin xyz="0.0744534304998376 0.025385445255900196 0.007811405763419703" rpy="0 0 0" />
+    <mass value="0.006783141445800095" />
+    <inertia ixx="0.0" iyy="0.0" izz="0.0" ixy="-0.0" iyz="-0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-1.3890099999999999 -0.3281 -0.0707" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LPinky2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-1.3890099999999999 -0.3281 -0.0707" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LPinky2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LThumb1_1">
+  <inertial>
+    <origin xyz="0.5469554659631113 -0.09144144209810551 0.560239100462785" rpy="0 0 0" />
+    <mass value="0.03573613864078349" />
+    <inertia ixx="3e-06" iyy="2e-06" izz="4e-06" ixy="1e-06" iyz="0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="0.13709000000000002 0.61029 0.46785" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LThumb1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="0.13709000000000002 0.61029 0.46785" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LThumb1_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LThumb2_1">
+  <inertial>
+    <origin xyz="0.006162878514411954 -0.15892447113501698 3.524451353114147e-05" rpy="0 0 0" />
+    <mass value="0.020935491328599034" />
+    <inertia ixx="2e-06" iyy="1e-06" izz="2e-06" ixy="0.0" iyz="0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-0.49175 0.8319 -0.09159" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LThumb2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-0.49175 0.8319 -0.09159" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LThumb2_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LThumb0_1">
+  <inertial>
+    <origin xyz="0.20094836678529596 -0.1420975578955921 0.002551986839172673" rpy="0 0 0" />
+    <mass value="0.06185606058953129" />
+    <inertia ixx="5e-06" iyy="9e-06" izz="1.1e-05" ixy="3e-06" iyz="0.0" ixz="-0.0" />
+  </inertial>
+  <visual>
+    <origin xyz="-0.03261 0.24607 -0.075" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LThumb0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="-0.03261 0.24607 -0.075" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LThumb0_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<link name="LHand_1">
+  <inertial>
+    <origin xyz="0.40556537232598755 0.014942457512972396 0.09294515972994731" rpy="0 0 0" />
+    <mass value="0.6862099483510322" />
+    <inertia ixx="0.000239" iyy="0.000492" izz="0.000687" ixy="-0.0" iyz="3e-06" ixz="2.9e-05" />
+  </inertial>
+  <visual>
+    <origin xyz="0.00021999999999999998 -0.010159999999999999 -0.002" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LHand_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+    <material name="silver" />
+  </visual>
+  <collision>
+    <origin xyz="0.00021999999999999998 -0.010159999999999999 -0.002" rpy="0 0 0" />
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/lhand/LHand_1.stl" scale="0.01 0.01 0.01" />
+    </geometry>
+  </collision>
+</link>
+
+<joint name="base_joint" type="fixed">
+  <xacro:insert_block name="origin" />
+  <parent link="${parent}"/>
+  <child link="base_link"/>
+</joint>
+
+<joint name="base_link_lhand_1" type="fixed">
+  <origin xyz="-0.00021999999999999998 0.010159999999999999 0.002" rpy="0 0 0" />
+  <parent link="base_link" />
+  <child link="LHand_1" />
+</joint>
+
+<joint name="LHand_LIndex0" type="revolute">
+  <origin xyz="0.8567800000000001 -0.31112 0.0742" rpy="0 0 0" />
+  <parent link="LHand_1" />
+  <child link="LIndex0_1" />
+  <axis xyz="0.275637 0.961262 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+</joint>
+
+<joint name="LIndex0_LIndex1" type="revolute">
+  <origin xyz="0.36953 -0.06470000000000001 -0.01" rpy="0 0 0" />
+  <parent link="LIndex0_1" />
+  <child link="LIndex1_1" />
+  <axis xyz="0.275637 0.961262 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LIndex0" multiplier="1.0" /></joint>
+
+<joint name="LIndex1_LIndex2" type="revolute">
+  <origin xyz="0.17159000000000002 -0.11266999999999999 0.0" rpy="0 0 0" />
+  <parent link="LIndex1_1" />
+  <child link="LIndex2_1" />
+  <axis xyz="0.275637 0.961262 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LIndex0" multiplier="1.0" /></joint>
+
+<joint name="LHand_LMiddle0" type="revolute">
+  <origin xyz="0.90906 -0.07211000000000001 0.07458000000000001" rpy="0 0 0" />
+  <parent link="LHand_1" />
+  <child link="LMiddle0_1" />
+  <axis xyz="0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+</joint>
+
+<joint name="LMiddle0_LMiddle1" type="revolute">
+  <origin xyz="0.40632 -0.03705 -0.01" rpy="0 0 0" />
+  <parent link="LMiddle0_1" />
+  <child link="LMiddle1_1" />
+  <axis xyz="0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LMiddle0" multiplier="1.0" /></joint>
+
+<joint name="LMiddle1_LMiddle2" type="revolute">
+  <origin xyz="0.2248 -0.08091 0.0" rpy="0 0 0" />
+  <parent link="LMiddle1_1" />
+  <child link="LMiddle2_1" />
+  <axis xyz="0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LMiddle0" multiplier="1.0" /></joint>
+
+<joint name="LHand_LRing0" type="revolute">
+  <origin xyz="0.8946999999999999 0.1298 0.0742" rpy="0 0 0" />
+  <parent link="LHand_1" />
+  <child link="LRing0_1" />
+  <axis xyz="-0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+</joint>
+
+<joint name="LRing0_LRing1" type="revolute">
+  <origin xyz="0.37167 0.03151 -0.01" rpy="0 0 0" />
+  <parent link="LRing0_1" />
+  <child link="LRing1_1" />
+  <axis xyz="-0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LRing0" multiplier="1.0" /></joint>
+
+<joint name="LRing1_LRing2" type="revolute">
+  <origin xyz="0.20056999999999997 -0.043680000000000004 0.0" rpy="0 0 0" />
+  <parent link="LRing1_1" />
+  <child link="LRing2_1" />
+  <axis xyz="-0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LRing0" multiplier="1.0" /></joint>
+
+<joint name="LHand_LPinky0" type="revolute">
+  <origin xyz="0.8755999999999999 0.3234 0.07669999999999999" rpy="0 0 0" />
+  <parent link="LHand_1" />
+  <child link="LPinky0_1" />
+  <axis xyz="-0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+</joint>
+
+<joint name="LPinky0_LPinky1" type="revolute">
+  <origin xyz="0.32528 0.027049999999999998 -0.008" rpy="0 0 0" />
+  <parent link="LPinky0_1" />
+  <child link="LPinky1_1" />
+  <axis xyz="-0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LPinky0" multiplier="1.0" /></joint>
+
+<joint name="LPinky1_LPinky2" type="revolute">
+  <origin xyz="0.18835000000000002 -0.03251 0.0" rpy="0 0 0" />
+  <parent link="LPinky1_1" />
+  <child link="LPinky2_1" />
+  <axis xyz="-0.087156 0.996195 0.0" />
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LPinky0" multiplier="1.0" /></joint>
+
+<joint name="LThumb0_LThumb1" type="revolute">
+  <origin xyz="-0.1697 -0.36422000000000004 -0.54285" rpy="0 0 0" />
+  <parent link="LThumb0_1" />
+  <child link="LThumb1_1" />
+  <axis xyz="0.912136 0.306487 0.272166" />
+  <limit upper="0.174533" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LThumb0" multiplier="0.10000005729578779" /></joint>
+
+<joint name="LThumb1_LThumb2" type="revolute">
+  <origin xyz="0.62884 -0.22161 0.55944" rpy="0 0 0" />
+  <parent link="LThumb1_1" />
+  <child link="LThumb2_1" />
+  <axis xyz="0.912136 0.306487 0.272166" />
+  <limit upper="1.22173" lower="0.0" effort="100" velocity="100" />
+<mimic joint="LHand_LThumb0" multiplier="0.6999998281126367" /></joint>
+
+<joint name="LHand_LThumb0" type="revolute">
+  <origin xyz="0.03283 -0.25623 0.073" rpy="0 0 0" />
+  <parent link="LHand_1" />
+  <child link="LThumb0_1" />
+  <axis xyz="0.980448 -0.196777 -0.0" />
+  <limit upper="1.745329" lower="0.0" effort="100" velocity="100" />
+</joint>
+
+
+</xacro:macro>
+</robot>

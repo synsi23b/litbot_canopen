@@ -13,12 +13,12 @@
 #    limitations under the License.
 
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+#from launch.actions import DeclareLaunchArgument
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
-from launch.actions import IncludeLaunchDescription
-from launch.launch_description_sources import PythonLaunchDescriptionSource
+#from launch.actions import IncludeLaunchDescription
+#from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 
 def generate_launch_description():
@@ -29,20 +29,20 @@ def generate_launch_description():
             " ",
             PathJoinSubstitution(
                 [
-                    FindPackageShare("litbot_canopen"),
+                    FindPackageShare("litbot_canopen_launch"),
                     "urdf/litbot_control",
-                    "robot_controller.urdf.xacro",
+                    "litbot.urdf.xacro",
                 ]
             ),
         ]
     )
     robot_description = {"robot_description": robot_description_content}
     robot_control_config = PathJoinSubstitution(
-        [FindPackageShare("litbot_canopen"), "config/litbot_control", "ros2_controllers.yaml"]
+        [FindPackageShare("litbot_canopen_launch"), "config/litbot_control", "ros2_controllers.yaml"]
     )
 
     rviz_config_file = PathJoinSubstitution(
-        [FindPackageShare("litbot_canopen"), "rviz", "robot_controller.rviz"]
+        [FindPackageShare("litbot_canopen_launch"), "rviz", "litbot.rviz"]
     )
 
     control_node = Node(
@@ -57,6 +57,13 @@ def generate_launch_description():
         executable="spawner",
         arguments=["joint_state_broadcaster", "--controller-manager", "/controller_manager"],
     )
+
+    robot_joint_pos_controller = Node(
+		package="controller_manager",
+		executable="spawner",
+		arguments=["joint_group_position_controller", "--controller-manager", "/controller_manager"],
+	)
+
 
     forward_position_controller_spawner = Node(
         package="controller_manager",
@@ -91,7 +98,8 @@ def generate_launch_description():
         forward_position_controller_spawner,
         forward_velocity_controller_spawner,
         robot_state_publisher_node,
-        rviz_node
+        rviz_node,
+        robot_joint_pos_controller
     ]
 
     return LaunchDescription(nodes_to_start)

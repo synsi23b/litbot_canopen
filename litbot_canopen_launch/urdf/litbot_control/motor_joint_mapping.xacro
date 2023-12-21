@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <xacro:macro name="robot_control_control" params="
+    <xacro:macro name="litstepper_mapping" params="
       name
       prefix
       bus_config
@@ -16,30 +16,30 @@
               <param name="can_interface_name">${can_interface_name}</param>
               <param name="master_bin">"${master_bin}"</param>
             </hardware>
-            <joint name="${prefix}joint_1">
+            <joint name="${prefix}LHand_LThumb0">
                 <param name="node_id">23</param>
                 <param name="motor_num">1</param>
             </joint>
-            <joint name="${prefix}joint_2">
+            <joint name="${prefix}LHand_LIndex0">
                 <param name="node_id">23</param>
                 <param name="motor_num">2</param>
             </joint>
-            <joint name="${prefix}joint_3">
+            <joint name="${prefix}LHand_LMiddle0">
                 <param name="node_id">23</param>
                 <param name="motor_num">3</param>
             </joint>
-            <joint name="${prefix}joint_4">
+            <!--joint name="${prefix}LHand_LRing0">
                 <param name="node_id">24</param>
                 <param name="motor_num">1</param>
             </joint>
-            <joint name="${prefix}joint_5">
+            <joint name="${prefix}LHand_LPinky0">
                 <param name="node_id">24</param>
                 <param name="motor_num">2</param>
             </joint>
-            <joint name="${prefix}joint_6">
+            <joint name="${prefix}LLower_turn0">
                 <param name="node_id">24</param>
                 <param name="motor_num">3</param>
-            </joint>
+            </joint-->
         </ros2_control>
     </xacro:macro>
 </robot>

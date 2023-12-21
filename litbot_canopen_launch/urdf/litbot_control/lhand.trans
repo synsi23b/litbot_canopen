@@ -1,0 +1,169 @@
+<?xml version="1.0" ?>
+<robot name="litrobotics" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<transmission name="LHand_LIndex0_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LHand_LIndex0">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LHand_LIndex0_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LIndex0_LIndex1_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LIndex0_LIndex1">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LIndex0_LIndex1_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LIndex1_LIndex2_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LIndex1_LIndex2">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LIndex1_LIndex2_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LHand_LMiddle0_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LHand_LMiddle0">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LHand_LMiddle0_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LMiddle0_LMiddle1_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LMiddle0_LMiddle1">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LMiddle0_LMiddle1_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LMiddle1_LMiddle2_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LMiddle1_LMiddle2">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LMiddle1_LMiddle2_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LHand_LRing0_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LHand_LRing0">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LHand_LRing0_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LRing0_LRing1_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LRing0_LRing1">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LRing0_LRing1_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LRing1_LRing2_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LRing1_LRing2">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LRing1_LRing2_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LHand_LPinky0_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LHand_LPinky0">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LHand_LPinky0_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LPinky0_LPinky1_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LPinky0_LPinky1">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LPinky0_LPinky1_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LPinky1_LPinky2_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LPinky1_LPinky2">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LPinky1_LPinky2_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LThumb0_LThumb1_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LThumb0_LThumb1">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LThumb0_LThumb1_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LThumb1_LThumb2_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LThumb1_LThumb2">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LThumb1_LThumb2_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="LHand_LThumb0_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="LHand_LThumb0">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="LHand_LThumb0_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+</robot>
