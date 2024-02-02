@@ -1,0 +1,33 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/synsi/litbot_canopen_ws/install/litbot_ros2_control/include/**",
+        "/home/synsi/litbot_canopen_ws/install/litbot_stepper_driver/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_ros2_controllers/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_ros2_control/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_402_driver/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_proxy_driver/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_master_driver/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_base_driver/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_core/include/**",
+        "/home/synsi/ros2_canopen_ws/install/lely_core_libraries/include/**",
+        "/home/synsi/ros2_canopen_ws/install/canopen_interfaces/include/**",
+        "/opt/ros/humble/include/**",
+        "/home/synsi/litbot_canopen_ws/src/litbot_canopen/litbot_ros2_control/include/**",
+        "/home/synsi/litbot_canopen_ws/src/litbot_canopen/litbot_stepper_driver/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

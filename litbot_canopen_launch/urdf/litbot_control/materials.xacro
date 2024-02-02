@@ -5,4 +5,15 @@
   <color rgba="0.700 0.700 0.700 1.000"/>
 </material>
 
+<material name="silvergreen">
+  <color rgba="0.275 0.500 0.300 0.750"/>
+</material>
+
+<material name="silveryellow">
+  <color rgba="0.500 0.500 0.275 0.750"/>
+</material>
+
+<material name="silverblue">
+  <color rgba="0.275 0.500 0.700 0.750"/>
+</material>
 </robot>

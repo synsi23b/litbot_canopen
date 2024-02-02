@@ -7,11 +7,11 @@ controller_manager:
     #proxy_device_controller:
     #  type: canopen_ros2_controllers/CanopenProxyController
 
-    forward_velocity_controller:
-      type: forward_command_controller/ForwardCommandController
+    # forward_velocity_controller:
+    #   type: forward_command_controller/ForwardCommandController
 
-    forward_position_controller:
-      type: forward_command_controller/ForwardCommandController
+    position_controller:
+      type: position_controllers/JointGroupPositionController
 
 
 #proxy_device_controller:
@@ -23,27 +23,30 @@ controller_manager:
     #operation_mode: 1
     #command_poll_freq: 5
 
-forward_velocity_controller:
-  ros__parameters:
-    joints:
-      - LHand_LThumb0
-      - LHand_LIndex0
-      - LHand_LMiddle0
-      #- joint_4
-      #- joint_5
-      #- joint_6
-    interface_name: velocity
+# forward_velocity_controller:
+#   ros__parameters:
+#     joints:
+#       - LHand_LThumb0
+#       - LHand_LIndex0
+#       - LHand_LMiddle0
+#       #- joint_4
+#       #- joint_5
+#       #- joint_6
+#     interface_name: velocity
 
-forward_position_controller:
+position_controller:
   ros__parameters:
     joints:
-      - LHand_LThumb0
-      - LHand_LIndex0
-      - LHand_LMiddle0
-      #- joint_4
-      #- joint_5
-      #- joint_6
-    interface_name: position
+      - RArm_Shoulder_0
+      - RArm_Shoulder_1
+      - RArm_Shoulder_2
+      - RArm_Elbow_0
+      - LHand_Turn_0
+      - LHand_Thumb_0
+      - LHand_Index_0
+      - LHand_Middle_0
+      - LHand_Ring_0
+      - LHand_Pinky_0
 
 # joint_trajectory_controller:
 #   ros__parameters:

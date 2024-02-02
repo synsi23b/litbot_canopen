@@ -2,7 +2,7 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
 
-<xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/materials.xacro" />
+<!-- <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/materials.xacro" /> -->
 <!-- <xacro:include filename="$(find litrobotics_description)/urdf/litrobotics.trans" /> -->
 <!-- <xacro:include filename="$(find litrobotics_description)/urdf/litrobotics.gazebo" /> -->
 
@@ -12,7 +12,7 @@
         " >
 
 
-<link name="base_link">
+<link name="lhand_base_link">
   <inertial>
     <origin xyz="-0.00022347365493123218 0.010162069138043782 0.0020000000000021598" rpy="0 0 0" />
     <mass value="5.137812985558307e-07" />
@@ -369,19 +369,19 @@
   </collision>
 </link>
 
-<joint name="base_joint" type="fixed">
+<joint name="lhand_base_joint" type="fixed">
   <xacro:insert_block name="origin" />
   <parent link="${parent}"/>
-  <child link="base_link"/>
+  <child link="lhand_base_link"/>
 </joint>
 
-<joint name="base_link_lhand_1" type="fixed">
+<joint name="lhand_base_link_lhand_1" type="fixed">
   <origin xyz="-0.00021999999999999998 0.010159999999999999 0.002" rpy="0 0 0" />
-  <parent link="base_link" />
+  <parent link="lhand_base_link" />
   <child link="LHand_1" />
 </joint>
 
-<joint name="LHand_LIndex0" type="revolute">
+<joint name="LHand_Index_0" type="revolute">
   <origin xyz="0.8567800000000001 -0.31112 0.0742" rpy="0 0 0" />
   <parent link="LHand_1" />
   <child link="LIndex0_1" />
@@ -395,7 +395,7 @@
   <child link="LIndex1_1" />
   <axis xyz="0.275637 0.961262 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LIndex0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Index_0" multiplier="1.0" /></joint>
 
 <joint name="LIndex1_LIndex2" type="revolute">
   <origin xyz="0.17159000000000002 -0.11266999999999999 0.0" rpy="0 0 0" />
@@ -403,9 +403,9 @@
   <child link="LIndex2_1" />
   <axis xyz="0.275637 0.961262 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LIndex0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Index_0" multiplier="1.0" /></joint>
 
-<joint name="LHand_LMiddle0" type="revolute">
+<joint name="LHand_Middle_0" type="revolute">
   <origin xyz="0.90906 -0.07211000000000001 0.07458000000000001" rpy="0 0 0" />
   <parent link="LHand_1" />
   <child link="LMiddle0_1" />
@@ -419,7 +419,7 @@
   <child link="LMiddle1_1" />
   <axis xyz="0.087156 0.996195 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LMiddle0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Middle_0" multiplier="1.0" /></joint>
 
 <joint name="LMiddle1_LMiddle2" type="revolute">
   <origin xyz="0.2248 -0.08091 0.0" rpy="0 0 0" />
@@ -427,9 +427,9 @@
   <child link="LMiddle2_1" />
   <axis xyz="0.087156 0.996195 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LMiddle0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Middle_0" multiplier="1.0" /></joint>
 
-<joint name="LHand_LRing0" type="revolute">
+<joint name="LHand_Ring_0" type="revolute">
   <origin xyz="0.8946999999999999 0.1298 0.0742" rpy="0 0 0" />
   <parent link="LHand_1" />
   <child link="LRing0_1" />
@@ -443,7 +443,7 @@
   <child link="LRing1_1" />
   <axis xyz="-0.087156 0.996195 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LRing0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Ring_0" multiplier="1.0" /></joint>
 
 <joint name="LRing1_LRing2" type="revolute">
   <origin xyz="0.20056999999999997 -0.043680000000000004 0.0" rpy="0 0 0" />
@@ -451,9 +451,9 @@
   <child link="LRing2_1" />
   <axis xyz="-0.087156 0.996195 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LRing0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Ring_0" multiplier="1.0" /></joint>
 
-<joint name="LHand_LPinky0" type="revolute">
+<joint name="LHand_Pinky_0" type="revolute">
   <origin xyz="0.8755999999999999 0.3234 0.07669999999999999" rpy="0 0 0" />
   <parent link="LHand_1" />
   <child link="LPinky0_1" />
@@ -467,7 +467,7 @@
   <child link="LPinky1_1" />
   <axis xyz="-0.087156 0.996195 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LPinky0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Pinky_0" multiplier="1.0" /></joint>
 
 <joint name="LPinky1_LPinky2" type="revolute">
   <origin xyz="0.18835000000000002 -0.03251 0.0" rpy="0 0 0" />
@@ -475,7 +475,7 @@
   <child link="LPinky2_1" />
   <axis xyz="-0.087156 0.996195 0.0" />
   <limit upper="1.570796" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LPinky0" multiplier="1.0" /></joint>
+<mimic joint="LHand_Pinky_0" multiplier="1.0" /></joint>
 
 <joint name="LThumb0_LThumb1" type="revolute">
   <origin xyz="-0.1697 -0.36422000000000004 -0.54285" rpy="0 0 0" />
@@ -483,7 +483,7 @@
   <child link="LThumb1_1" />
   <axis xyz="0.912136 0.306487 0.272166" />
   <limit upper="0.174533" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LThumb0" multiplier="0.10000005729578779" /></joint>
+<mimic joint="LHand_Thumb_0" multiplier="0.10000005729578779" /></joint>
 
 <joint name="LThumb1_LThumb2" type="revolute">
   <origin xyz="0.62884 -0.22161 0.55944" rpy="0 0 0" />
@@ -491,9 +491,9 @@
   <child link="LThumb2_1" />
   <axis xyz="0.912136 0.306487 0.272166" />
   <limit upper="1.22173" lower="0.0" effort="100" velocity="100" />
-<mimic joint="LHand_LThumb0" multiplier="0.6999998281126367" /></joint>
+<mimic joint="LHand_Thumb_0" multiplier="0.6999998281126367" /></joint>
 
-<joint name="LHand_LThumb0" type="revolute">
+<joint name="LHand_Thumb_0" type="revolute">
   <origin xyz="0.03283 -0.25623 0.073" rpy="0 0 0" />
   <parent link="LHand_1" />
   <child link="LThumb0_1" />
