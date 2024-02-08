@@ -4,15 +4,24 @@
     
     <!-- litbot robot model inside "world" -->
     <link name="world" />
+
     <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/rarm.xacro"/>
+    <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/larm.xacro"/>
     <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/lhand.xacro"/>
+
     <xacro:rarm_macro
       parent="world"
       >
         <origin xyz="0 0 0" rpy="0 0 0" />
     </xacro:rarm_macro>
+
+    <xacro:larm_macro
+      parent="world"
+      >
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:larm_macro>
     <xacro:lhand_macro
-      parent="relbow_1_1"
+      parent="lelbow_1_1"
       >
         <origin xyz="0 0 0" rpy="0 0 0" />
     </xacro:lhand_macro>

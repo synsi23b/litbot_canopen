@@ -1,5 +1,3 @@
-#import xml.etree.ElementTree
-#rom lxml import etree as ET
 from pathlib import Path
 import re
 
@@ -33,51 +31,60 @@ def fix_urdf_scale_re(filepath):
     for line in lines:
         if "<origin" in line:
             line = replace_xyz(line)
+        line = line.replace('scale="0.001 0.001 0.001"', 'scale="0.01 0.01 0.01"')
         outlines.append(line)
     with open(filepath, "w") as outf:
         outf.writelines(outlines)
 
 
+if __name__ == '__main__':
+    folder = Path(__file__).resolve().parent
+    #fix_urdf_scale_re(folder / "litbot_control/rarm.xacro")
+    #fix_urdf_scale_re(folder / "litbot_control/larm.xacro")
+
 
 def fix_urdf_scale(filepath):
+    import xml.etree.ElementTree as ET
     #filepath = "litrobotics_description/urdf/litrobotics.xacro"
     file_tree = ET.parse(filepath)
     file_root = file_tree.getroot()
 
-    for child in file_root.findall("visual"):
-        print(child.tag, child.attrib)
+    ## ITS BROKEN
 
-    # # modifying the links
-    for link in file_root.iterfind('link'):
-        # modifying the origin of the inertial
-        origin = link.find('inertial').find('origin')
-        xyz = origin.get('xyz')
-        xyz_new = modify_xyz(xyz)
-        origin.set('xyz', xyz_new)
+    # for child in file_root.findall("visual"):
+    #     print(child.tag, child.attrib)
 
-        # modifying the origin of the visual
-        origin = link.find('visual').find('origin')
-        xyz = origin.get('xyz')
-        xyz_new = modify_xyz(xyz)
-        origin.set('xyz', xyz_new)
+    # # # modifying the links
+    # for link in file_root.iterfind('link'):
+    #     # modifying the origin of the inertial
+    #     origin = link.find('inertial').find('origin')
+    #     xyz = origin.get('xyz')
+    #     xyz_new = modify_xyz(xyz)
+    #     origin.set('xyz', xyz_new)
 
-        # modifying the origin of the collision
-        origin = link.find('collision').find('origin')
-        xyz = origin.get('xyz')
-        xyz_new = modify_xyz(xyz)
-        origin.set('xyz', xyz_new)
+    #     # modifying the origin of the visual
+    #     origin = link.find('visual').find('origin')
+    #     xyz = origin.get('xyz')
+    #     xyz_new = modify_xyz(xyz)
+    #     origin.set('xyz', xyz_new)
 
-        # modifying the scale of the visual mesh
-        mesh = link.find('visual').find('geometry').find('mesh')
-        scale = mesh.get('scale')
-        scale_new = modify_xyz(scale)
-        mesh.set('scale', scale_new)
+    #     # modifying the origin of the collision
+    #     origin = link.find('collision').find('origin')
+    #     xyz = origin.get('xyz')
+    #     xyz_new = modify_xyz(xyz)
+    #     origin.set('xyz', xyz_new)
 
-        # modifying the scale of the collision mesh
-        mesh = link.find('collision').find('geometry').find('mesh')
-        scale = mesh.get('scale')
-        scale_new = modify_xyz(scale)
-        mesh.set('scale', scale_new)
+    #     # modifying the scale of the visual mesh
+    #     mesh = link.find('visual').find('geometry').find('mesh')
+    #     scale = mesh.get('scale')
+    #     scale_new = modify_xyz(scale)
+    #     mesh.set('scale', scale_new)
+
+    #     # modifying the scale of the collision mesh
+    #     mesh = link.find('collision').find('geometry').find('mesh')
+    #     scale = mesh.get('scale')
+    #     scale_new = modify_xyz(scale)
+    #     mesh.set('scale', scale_new)
 
     # # # modifying the joints
     # base_joint_thumb = "LHand_LThumb0"
@@ -145,11 +152,5 @@ def fix_urdf_scale(filepath):
     #             mimic.set('joint', base_joint_pinky)
     #             mimic.set('multiplier', str(limit_upper / base_joint_pinky_limit))
 
-    file_tree.write(filepath)
-    print("urdf updated successfully")
-
-
-if __name__ == '__main__':
-    folder = Path(__file__).resolve().parent
-    fix_urdf_scale_re(folder / "litbot_control/rarm.xacro")
-
+    # file_tree.write(filepath)
+    # print("urdf updated successfully")

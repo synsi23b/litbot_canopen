@@ -1,0 +1,149 @@
+<?xml version="1.0" ?>
+<robot name="left_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:macro name="larm_macro" params="
+        parent
+        *origin
+        " >
+
+<link name="larm_base_link">
+  <inertial>
+    <origin xyz="-0.0008492765627483773 0.33377765685548755 -0.0012134478811378906" rpy="0 0 0"/>
+    <mass value="2.0465118642671962"/>
+    <inertia ixx="0.001519" iyy="0.002533" izz="0.001523" ixy="-3e-06" iyz="-4e-06" ixz="4e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/base_link.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/base_link.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lshoulder_1_1">
+  <inertial>
+    <origin xyz="-0.679655408357316 0.8218280158289832 -0.012601371989899295" rpy="0 0 0"/>
+    <mass value="2.661796347848994"/>
+    <inertia ixx="0.004989" iyy="0.003584" izz="0.005648" ixy="0.001907" iyz="1.8e-05" ixz="-2.5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.33799999999999997 0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_1_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silvergreen"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.33799999999999997 0.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_1_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lshoulder_2_1">
+  <inertial>
+    <origin xyz="0.7074461707222259 -0.002136040282873508 0.029905030634463287" rpy="0 0 0"/>
+    <mass value="2.4520426051494284"/>
+    <inertia ixx="0.001714" iyy="0.002719" izz="0.003814" ixy="3e-06" iyz="7e-06" ixz="-5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.80225 -1.2904 0.012650000000000002" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_2_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silveryellow"/>
+  </visual>
+  <collision>
+    <origin xyz="0.80225 -1.2904 0.012650000000000002" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_2_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lshoulder_3_1">
+  <inertial>
+    <origin xyz="0.0009747442730291241 -0.015407455903983791 -0.8273472799684352" rpy="0 0 0"/>
+    <mass value="3.0539991293997177"/>
+    <inertia ixx="0.007312" iyy="0.008222" izz="0.002648" ixy="-1.9e-05" iyz="-0.000393" ixz="0.000161"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.02155 -1.28986 -0.00858" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_3_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silverblue"/>
+  </visual>
+  <collision>
+    <origin xyz="0.02155 -1.28986 -0.00858" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_3_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lelbow_1_1">
+  <inertial>
+    <origin xyz="-0.8988554645842561 -0.49629376681369214 0.7147217575373419" rpy="0 0 0"/>
+    <mass value="0.16233691413575435"/>
+    <inertia ixx="0.00217" iyy="0.004702" izz="0.003199" ixy="-0.000955" iyz="0.000752" ixz="0.00224"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.10042000000000001 -1.4280899999999999 2.20615" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/elbow_1_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+    <material name="silvergreen"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.10042000000000001 -1.4280899999999999 2.20615" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/elbow_1_1.stl" scale="0.01 0.01 0.01"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="larm_base_joint" type="fixed">
+  <xacro:insert_block name="origin" />
+  <parent link="${parent}"/>
+  <child link="larm_base_link"/>
+</joint>
+
+<joint name="LArm_Shoulder_0" type="continuous">
+  <origin xyz="0.0 0.33799999999999997 0.0" rpy="0 0 0"/>
+  <parent link="larm_base_link"/>
+  <child link="lshoulder_1_1"/>
+  <axis xyz="0.0 1.0 -0.0"/>
+</joint>
+
+<joint name="LArm_Shoulder_1" type="continuous">
+  <origin xyz="-0.80225 0.9524 -0.012650000000000002" rpy="0 0 0"/>
+  <parent link="lshoulder_1_1"/>
+  <child link="lshoulder_2_1"/>
+  <axis xyz="1.0 -0.0 0.0"/>
+</joint>
+
+<joint name="LArm_Shoulder_2" type="continuous">
+  <origin xyz="0.7807 -0.00054 0.02123" rpy="0 0 0"/>
+  <parent link="lshoulder_2_1"/>
+  <child link="lshoulder_3_1"/>
+  <axis xyz="-0.0 -0.0 -1.0"/>
+</joint>
+
+<joint name="LArm_Elbow_0" type="continuous">
+  <origin xyz="0.12197 0.13823 -2.21473" rpy="0 0 0"/>
+  <parent link="lshoulder_3_1"/>
+  <child link="lelbow_1_1"/>
+  <axis xyz="0.0 -1.0 -0.0"/>
+</joint>
+
+</xacro:macro>
+</robot>
