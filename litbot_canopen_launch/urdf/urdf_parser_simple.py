@@ -1,20 +1,51 @@
 #import xml.etree.ElementTree
-import xml.etree.ElementTree as ET
-
+#rom lxml import etree as ET
+from pathlib import Path
+import re
 
 def modify_xyz(in_str, factor=10):
     in_str = in_str.split(' ')
     for idx, val in enumerate(in_str):
         in_str[idx] = float(val) * factor
     out_str = '{0} {1} {2}'.format(in_str[0], in_str[1], in_str[2])
-
     return out_str
+
+def mul_str_10x(instr):
+    try:
+        return float(instr) * 10.0
+    except:
+        return instr
+
+match_xyz = re.compile("(.*?)\"(.+?)\s(.+?)\s(.+?)\"(.*)")
+
+def replace_xyz(line):
+    mat = match_xyz.match(line)
+    if not mat:
+        raise ValueError("Not a xyz line??")
+    grp = mat.groups()
+    return "{}\"{} {} {}\"{}\n".format(*[mul_str_10x(x) for x in grp])
+
+
+def fix_urdf_scale_re(filepath):
+    with open(filepath) as inf:
+        lines = inf.readlines()
+    outlines = []
+    for line in lines:
+        if "<origin" in line:
+            line = replace_xyz(line)
+        outlines.append(line)
+    with open(filepath, "w") as outf:
+        outf.writelines(outlines)
+
 
 
 def fix_urdf_scale(filepath):
     #filepath = "litrobotics_description/urdf/litrobotics.xacro"
     file_tree = ET.parse(filepath)
     file_root = file_tree.getroot()
+
+    for child in file_root.findall("visual"):
+        print(child.tag, child.attrib)
 
     # # modifying the links
     for link in file_root.iterfind('link'):
@@ -119,5 +150,6 @@ def fix_urdf_scale(filepath):
 
 
 if __name__ == '__main__':
-    fix_urdf_scale("./litbot_control/rarm.xacro")
+    folder = Path(__file__).resolve().parent
+    fix_urdf_scale_re(folder / "litbot_control/rarm.xacro")
 
