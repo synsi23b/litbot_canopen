@@ -9,16 +9,37 @@
     <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/larm.xacro"/>
     <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/lhand.xacro"/>
 
+    <!-- Basic Body dummy -->
+    <link name="body">
+      <visual>
+        <!--origin xyz="-0.25 -0.1 -0.5" rpy="0 0 0"/-->
+        <geometry>
+          <box size="0.3 0.5 1.0"/>
+        </geometry>
+      </visual>
+      <collision>
+        <!--origin xyz="-0.25 -0.1 -0.5" rpy="0 0 0"/-->
+        <geometry>
+            <box size="0.3 0.5 1.0"/>
+        </geometry>
+      </collision>
+    </link>
+    <joint name="world_body" type="fixed">
+      <origin xyz="0.0 0.0 0.5" rpy="0 0 0"/>
+      <parent link="world"/>
+      <child link="body"/>
+    </joint>
+    <!-- Actual robot parts attached to the dummy-->
     <xacro:rarm_macro
-      parent="world"
+      parent="body"
       >
-        <origin xyz="0 0 0" rpy="0 0 0" />
+        <origin xyz="0 -0.35 0.4" rpy="0 0 0" />
     </xacro:rarm_macro>
 
     <xacro:larm_macro
-      parent="world"
+      parent="body"
       >
-        <origin xyz="0 0 0" rpy="0 0 0" />
+        <origin xyz="0 0.15 0.4" rpy="0 0 0" />
     </xacro:larm_macro>
     <xacro:lhand_macro
       parent="lelbow_1_1"

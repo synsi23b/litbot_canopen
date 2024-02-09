@@ -15,14 +15,14 @@
   <visual>
     <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/base_link.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/base_link.stl" scale="0.01 0.01 0.01"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/base_link.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/base_link.stl" scale="0.01 0.01 0.01"/>
     </geometry>
   </collision>
 </link>
@@ -36,14 +36,14 @@
   <visual>
     <origin xyz="-0.0 -0.33799999999999997 0.0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_1_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/shoulder_1_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
     <material name="silvergreen"/>
   </visual>
   <collision>
     <origin xyz="-0.0 -0.33799999999999997 0.0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_1_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/shoulder_1_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
   </collision>
 </link>
@@ -57,14 +57,14 @@
   <visual>
     <origin xyz="0.80225 -1.2904 0.012650000000000002" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_2_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/shoulder_2_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
     <material name="silveryellow"/>
   </visual>
   <collision>
     <origin xyz="0.80225 -1.2904 0.012650000000000002" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_2_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/shoulder_2_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
   </collision>
 </link>
@@ -78,14 +78,14 @@
   <visual>
     <origin xyz="0.02155 -1.28986 -0.00858" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_3_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/shoulder_3_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
     <material name="silverblue"/>
   </visual>
   <collision>
     <origin xyz="0.02155 -1.28986 -0.00858" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/shoulder_3_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/shoulder_3_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
   </collision>
 </link>
@@ -99,14 +99,14 @@
   <visual>
     <origin xyz="-0.10042000000000001 -1.4280899999999999 2.20615" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/elbow_1_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/elbow_1_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
     <material name="silvergreen"/>
   </visual>
   <collision>
     <origin xyz="-0.10042000000000001 -1.4280899999999999 2.20615" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="package://litbot_canopen_launch/urdf/meshes/rarm/elbow_1_1.stl" scale="0.01 0.01 0.01"/>
+      <mesh filename="package://litbot_canopen_launch/urdf/meshes/larm/elbow_1_1.stl" scale="0.01 0.01 0.01"/>
     </geometry>
   </collision>
 </link>
