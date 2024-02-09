@@ -16,30 +16,30 @@
               <param name="can_interface_name">${can_interface_name}</param>
               <param name="master_bin">"${master_bin}"</param>
             </hardware>
-            <joint name="${prefix}LHand_LThumb0">
-                <param name="node_id">23</param>
-                <param name="motor_num">1</param>
-            </joint>
-            <joint name="${prefix}LHand_LIndex0">
-                <param name="node_id">23</param>
-                <param name="motor_num">2</param>
-            </joint>
-            <joint name="${prefix}LHand_LMiddle0">
-                <param name="node_id">23</param>
-                <param name="motor_num">3</param>
-            </joint>
-            <!--joint name="${prefix}LHand_LRing0">
-                <param name="node_id">24</param>
-                <param name="motor_num">1</param>
-            </joint>
-            <joint name="${prefix}LHand_LPinky0">
-                <param name="node_id">24</param>
-                <param name="motor_num">2</param>
-            </joint>
             <joint name="${prefix}LLower_turn0">
                 <param name="node_id">24</param>
                 <param name="motor_num">3</param>
-            </joint-->
+            </joint>
+            <joint name="${prefix}LHand_LThumb0">
+                <param name="node_id">23</param>
+                <param name="motor_num">2</param>
+            </joint>
+            <joint name="${prefix}LHand_LIndex0">
+                <param name="node_id">23</param>
+                <param name="motor_num">3</param>
+            </joint>
+            <joint name="${prefix}LHand_LMiddle0">
+                <param name="node_id">24</param>
+                <param name="motor_num">1</param>
+            </joint>
+            <joint name="${prefix}LHand_LRing0">
+                <param name="node_id">24</param>
+                <param name="motor_num">2</param>
+            </joint>
+            <joint name="${prefix}LHand_LPinky0">
+                <param name="node_id">24</param>
+                <param name="motor_num">3</param>
+            </joint>
         </ros2_control>
     </xacro:macro>
 </robot>

@@ -37,10 +37,10 @@ controller_manager:
 position_controller:
   ros__parameters:
     joints:
-      - RArm_Shoulder_0
-      - RArm_Shoulder_1
-      - RArm_Shoulder_2
-      - RArm_Elbow_0
+      # - RArm_Shoulder_0
+      # - RArm_Shoulder_1
+      # - RArm_Shoulder_2
+      # - RArm_Elbow_0
       - LHand_Turn_0
       - LHand_Thumb_0
       - LHand_Index_0
