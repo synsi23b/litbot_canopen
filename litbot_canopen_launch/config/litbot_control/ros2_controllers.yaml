@@ -10,7 +10,10 @@ controller_manager:
     # forward_velocity_controller:
     #   type: forward_command_controller/ForwardCommandController
 
-    position_controller:
+    arm_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    lhand_position_controller:
       type: position_controllers/JointGroupPositionController
 
 
@@ -34,13 +37,21 @@ controller_manager:
 #       #- joint_6
 #     interface_name: velocity
 
-position_controller:
+arm_position_controller:
   ros__parameters:
     joints:
-      # - RArm_Shoulder_0
-      # - RArm_Shoulder_1
-      # - RArm_Shoulder_2
-      # - RArm_Elbow_0
+      - RArm_Shoulder_0
+      - RArm_Shoulder_1
+      - RArm_Shoulder_2
+      - RArm_Elbow_0
+      - LArm_Shoulder_0
+      - LArm_Shoulder_1
+      - LArm_Shoulder_2
+      - LArm_Elbow_0
+
+lhand_position_controller:
+  ros__parameters:
+    joints:
       - LHand_Turn_0
       - LHand_Thumb_0
       - LHand_Index_0

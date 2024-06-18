@@ -38,6 +38,7 @@ def generate_launch_description():
         ]
     )
     robot_description = {"robot_description": robot_description_content}
+    
     robot_control_config = PathJoinSubstitution(
         [FindPackageShare("litbot_canopen_launch"), "config/litbot_control", "ros2_controllers.yaml"]
     )
@@ -67,10 +68,16 @@ def generate_launch_description():
         arguments=["joint_state_broadcaster", "--controller-manager", "/controller_manager"],
     )
 
-    robot_joint_pos_controller = Node(
+    robot_joint_arm_pos_controller = Node(
 		package="controller_manager",
 		executable="spawner",
-		arguments=["position_controller", "--controller-manager", "/controller_manager"],
+		arguments=["arm_position_controller", "--controller-manager", "/controller_manager"],
+	)
+
+    robot_joint_lhand_pos_controller = Node(
+		package="controller_manager",
+		executable="spawner",
+		arguments=["lhand_position_controller", "--controller-manager", "/controller_manager"],
 	)
 
     # forward_position_controller_spawner = Node(
@@ -119,7 +126,8 @@ def generate_launch_description():
         #forward_position_controller_spawner,
         #forward_velocity_controller_spawner,
         rviz_node,
-        robot_joint_pos_controller,
+        robot_joint_arm_pos_controller,
+        robot_joint_lhand_pos_controller,
         slider_publisher_node
     ]
 

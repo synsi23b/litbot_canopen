@@ -64,7 +64,6 @@ def generate_launch_description():
 		arguments=["joint_group_position_controller", "--controller-manager", "/controller_manager"],
 	)
 
-
     forward_position_controller_spawner = Node(
         package="controller_manager",
         executable="spawner",

@@ -17,8 +17,8 @@
               <param name="master_bin">"${master_bin}"</param>
             </hardware>
             <joint name="${prefix}LLower_turn0">
-                <param name="node_id">24</param>
-                <param name="motor_num">3</param>
+                <param name="node_id">23</param>
+                <param name="motor_num">1</param>
             </joint>
             <joint name="${prefix}LHand_LThumb0">
                 <param name="node_id">23</param>
