@@ -1,3 +1,10 @@
+velocity_controller/commands:
+    type: std_msgs/msg/Float64MultiArray
+    motor_1: 
+        min: -13
+        max: 13
+        to: data[0]
+
 position_controller/commands:
     type: std_msgs/msg/Float64MultiArray
     motor_1: 

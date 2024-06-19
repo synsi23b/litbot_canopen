@@ -14,7 +14,9 @@ bldc_40:
   driver: "ros2_canopen::Cia402Driver"
   package: "canopen_402_driver"
   period: 10
+  # define the startup mode here
   position_mode: 1
+  #velocity_mode: 3
   polling: false
   revision_number: 0x00000001
   #sdo:

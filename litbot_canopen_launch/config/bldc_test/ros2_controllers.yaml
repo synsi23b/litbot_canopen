@@ -7,6 +7,9 @@ controller_manager:
     # cia402_1_controller:
     #   type: canopen_ros2_controllers/Cia402DeviceController
 
+    velocity_controller:
+      type: velocity_controllers/JointGroupVelocityController
+
     position_controller:
       type: position_controllers/JointGroupPositionController
 
@@ -14,6 +17,12 @@ controller_manager:
 # cia402_1_controller:
 #   ros__parameters:
 #     joint: joint_1
+
+
+velocity_controller:
+  ros__parameters:
+    joints:
+      - joint_1
 
 
 position_controller:

@@ -19,7 +19,7 @@
             <joint name="${prefix}joint_1">
                 <param name="device_name">bldc_40</param>
                 <!-- <param name="node_id">40</param> -->
-                <state_interface name="position" />
+                <!--state_interface name="velocity" /-->
             </joint>
             <!-- <joint name="${prefix}joint_2">
                 <param name="node_id">41</param>

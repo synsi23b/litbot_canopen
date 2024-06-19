@@ -69,6 +69,12 @@ def generate_launch_description():
         arguments=["cia402_1_controller", "--controller-manager", "/controller_manager"],
     )
 
+    velocity_controller_spawner  = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["velocity_controller", "--controller-manager", "/controller_manager"],
+    )
+
     position_controller_spawner  = Node(
         package="controller_manager",
         executable="spawner",
@@ -105,6 +111,7 @@ def generate_launch_description():
     nodes_to_start = [
         control_node,
         joint_state_broadcaster_spawner,
+        velocity_controller_spawner,
         position_controller_spawner,
         #cia402_controller_spawner,
         robot_state_publisher_node,
