@@ -21,9 +21,9 @@ bldc_40:
   revision_number: 0
   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
   sdo:
-    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
-    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 5340498} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
@@ -69,9 +69,9 @@ bldc_41:
   revision_number: 0
   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
   sdo:
-    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
-    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 5428324} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
@@ -117,9 +117,9 @@ bldc_42:
   revision_number: 0
   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
   sdo:
-    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
-    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 859083} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
@@ -165,9 +165,9 @@ bldc_43:
   revision_number: 0
   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
   sdo:
-    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
-    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 4204134} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
@@ -213,9 +213,9 @@ bldc_44:
   revision_number: 0
   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
   sdo:
-    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
-    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 1761122} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
@@ -261,9 +261,9 @@ bldc_45:
   revision_number: 0
   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
   sdo:
-    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
-    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 4353322} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
@@ -309,9 +309,9 @@ bldc_46:
   revision_number: 0
   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
   sdo:
-    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
-    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 3217337} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
