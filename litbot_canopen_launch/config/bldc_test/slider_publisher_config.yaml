@@ -11,8 +11,28 @@ position_controller/commands:
         min: -6.28
         max: 6.28
         to: data[0]
-    # motor_2:
-    #     min: -6.28
-    #     max: 6.28
-    #     to: data[1]
+    motor_2: 
+        min: -6.28
+        max: 6.28
+        to: data[1]
+    motor_3: 
+        min: -6.28
+        max: 6.28
+        to: data[2]
+    motor_4: 
+        min: -6.28
+        max: 6.28
+        to: data[3]
+    motor_5: 
+        min: -6.28
+        max: 6.28
+        to: data[4]
+    motor_6: 
+        min: -6.28
+        max: 6.28
+        to: data[5]
+    motor_7: 
+        min: -6.28
+        max: 6.28
+        to: data[6]
 
