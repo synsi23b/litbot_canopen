@@ -111,7 +111,7 @@ def generate_launch_description():
     nodes_to_start = [
         control_node,
         joint_state_broadcaster_spawner,
-        velocity_controller_spawner,
+        #velocity_controller_spawner,
         position_controller_spawner,
         #cia402_controller_spawner,
         robot_state_publisher_node,

@@ -1,6 +1,6 @@
 [FileInfo]
 FileName=litbldc_eds.eds
-FileVersion=0x00000001
+FileVersion=0
 FileRevision=1
 LastEDS=
 EDSVersion=4.0
@@ -8,8 +8,8 @@ Description=
 CreationTime=10:00AM
 CreationDate=05-31-2024
 CreatedBy=
-ModificationTime=10:32PM
-ModificationDate=06-19-2024
+ModificationTime=3:03PM
+ModificationDate=06-25-2024
 ModifiedBy=
 
 [DeviceInfo]
@@ -17,15 +17,15 @@ VendorName=leap in time GmbH
 VendorNumber=0x6c656170
 ProductName=LITbldc
 ProductNumber=0x626c6463
-RevisionNumber=0x00000001
+RevisionNumber=0
 BaudRate_10=0
 BaudRate_20=0
 BaudRate_50=0
 BaudRate_125=0
 BaudRate_250=0
 BaudRate_500=1
-BaudRate_800=0
-BaudRate_1000=0
+BaudRate_800=1
+BaudRate_1000=1
 SimpleBootUpMaster=0
 SimpleBootUpSlave=0
 Granularity=8
@@ -111,7 +111,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0x00000001
+DefaultValue=0
 PDOMapping=0
 
 [1018sub4]
@@ -120,7 +120,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0x00000000
+DefaultValue=0
 PDOMapping=0
 
 [OptionalObjects]
@@ -1574,7 +1574,7 @@ DefaultValue=0xA5
 PDOMapping=1
 
 [ManufacturerObjects]
-SupportedObjects=28
+SupportedObjects=29
 1=0x2000
 2=0x2001
 3=0x2002
@@ -1603,6 +1603,7 @@ SupportedObjects=28
 26=0x3080
 27=0x3081
 28=0x3082
+29=0x3500
 
 [2000]
 ParameterName=voltage
@@ -1626,9 +1627,9 @@ PDOMapping=0
 ParameterName=velocity limit
 ObjectType=0x7
 ;StorageLocation=RAM
-DataType=0x0006
+DataType=0x0007
 AccessType=rw
-DefaultValue=12000
+DefaultValue=48000
 PDOMapping=0
 
 [2003]
@@ -1637,7 +1638,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0006
 AccessType=rw
-DefaultValue=200
+DefaultValue=500
 PDOMapping=0
 
 [2010]
@@ -1646,7 +1647,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0004
 AccessType=rw
-DefaultValue=500
+DefaultValue=300
 PDOMapping=0
 
 [2011]
@@ -1682,7 +1683,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0004
 AccessType=rw
-DefaultValue=5
+DefaultValue=10
 PDOMapping=0
 
 [2020]
@@ -1834,25 +1835,34 @@ ParameterName=motor sensor direction
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0002
-AccessType=ro
+AccessType=rw
 DefaultValue=0
 PDOMapping=0
 
 [3081]
-ParameterName=motor sensor offset
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0003
-AccessType=ro
-DefaultValue=0
-PDOMapping=0
-
-[3082]
 ParameterName=motor zero electric angle
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0004
-AccessType=ro
+AccessType=rw
+DefaultValue=-12345
+PDOMapping=0
+
+[3082]
+ParameterName=motor sensor offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0003
+AccessType=rw
+DefaultValue=0
+PDOMapping=0
+
+[3500]
+ParameterName=store pid settings
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0005
+AccessType=rw
 DefaultValue=0
 PDOMapping=0
 

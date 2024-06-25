@@ -18,13 +18,15 @@ bldc_40:
   position_mode: 1
   #velocity_mode: 3
   polling: false
-  revision_number: 0x00000001
-  #sdo:
-    #- {index: 0x60C2, sub_index: 1, value: 50} # Set interpolation time for cyclic modes to 50 ms
-    #- {index: 0x60C2, sub_index: 2, value: -3} # Set base 10-3s
-    #- {index: 0x6081, sub_index: 0, value: 1000}
-    #- {index: 0x6083, sub_index: 0, value: 2000}
-    #- {index: 0x6060, sub_index: 0, value: 7}
+  revision_number: 0
+  scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
+  sdo:
+    - {index: 0x3080, sub_index: 0, value: 1} # Set motor-sensor direction
+    - {index: 0x3081, sub_index: 0, value: 5413362} # set motor electrical zero angle
+    - {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
+    # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
+    # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
   tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
     1:
       enabled: true
