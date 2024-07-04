@@ -8,61 +8,8 @@ master:
   sync_period: 20000 # in micro seconds
 
 
-bldc_mot:
-  node_id: 42
-  dcf: "litbldc_eds.eds"
-  driver: "ros2_canopen::Cia402Driver"
-  package: "canopen_402_driver"
-  period: 10
-  # define the startup mode here
-  position_mode: 1
-  #velocity_mode: 3
-  polling: false
-  revision_number: 0
-  scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
-  sdo:
-    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-    - {index: 0x3081, sub_index: 0, value: 538076} # set motor electrical zero angle
-    # 218224
-    # 1301280
-    # 538076
-    # 546130
-    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
-    - {index: 0x2001, sub_index: 0, value: 12000} # voltage limit millivolt
-    #- {index: 0x2010, sub_index: 0, value: 300} # set velocity P
-    # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
-    # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
-  tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
-    1:
-      enabled: true
-      cob_id: "auto"
-      transmission: 0x01
-      mapping:
-        - {index: 0x6041, sub_index: 0} # status word
-        - {index: 0x6061, sub_index: 0} # mode of operation display
-    2:
-      enabled: true
-      cob_id: "auto"
-      transmission: 0x01
-      mapping:
-        - {index: 0x6064, sub_index: 0} # position actual value
-        - {index: 0x606c, sub_index: 0} # velocity actual position
-    3:
-      enabled: false
-    4:
-      enabled: false
-  rpdo: # RPDO needed controlword, target position, target velocity, mode of operation
-    1:
-      enabled: true
-      cob_id: "auto"
-      mapping:
-      - {index: 0x6040, sub_index: 0} # controlword
-      - {index: 0x6060, sub_index: 0} # mode of operation
-      - {index: 0x607A, sub_index: 0} # target position
-
-
-# bldc_41:
-#   node_id: 41
+# bldc_mot:
+#   node_id: 40
 #   dcf: "litbldc_eds.eds"
 #   driver: "ros2_canopen::Cia402Driver"
 #   package: "canopen_402_driver"
@@ -72,12 +19,13 @@ bldc_mot:
 #   #velocity_mode: 3
 #   polling: false
 #   revision_number: 0
-#   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
+#   scale_pos_to_dev: 6230.0 # scale of setpoint to the device, negativ to reverse operation
 #   sdo:
 #     - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-#     - {index: 0x3081, sub_index: 0, value: 5428324} # set motor electrical zero angle
+#     - {index: 0x3081, sub_index: 0, value: 5193225} # set motor electrical zero angle
 #     #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
-#     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
+#     #- {index: 0x2001, sub_index: 0, value: 12000} # voltage limit millivolt
+#     #- {index: 0x2010, sub_index: 0, value: 300} # set velocity P
 #     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
 #     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
 #   tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
@@ -108,8 +56,56 @@ bldc_mot:
 #       - {index: 0x6060, sub_index: 0} # mode of operation
 #       - {index: 0x607A, sub_index: 0} # target position
 
+
+# bldc_mot:
+#   node_id: 41
+#   dcf: "litbldc_eds.eds"
+#   driver: "ros2_canopen::Cia402Driver"
+#   package: "canopen_402_driver"
+#   period: 10
+#   # define the startup mode here
+#   position_mode: 1
+#   #velocity_mode: 3
+#   polling: false
+#   revision_number: 0
+#   scale_pos_to_dev: -6000.0 # scale of setpoint to the device, negativ to reverse operation
+#   sdo:
+#     - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+#     - {index: 0x3081, sub_index: 0, value: 5482400} # set motor electrical zero angle
+#     #- {index: 0x3082, sub_index: 0, value: -2000} # Set motor zero offset in sensor clicks +-
+#     #- {index: 0x2001, sub_index: 0, value: 12000} # voltage limit millivolt
+#     #- {index: 0x2010, sub_index: 0, value: 300} # set velocity P
+#     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
+#     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
+#   tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
+#     1:
+#       enabled: true
+#       cob_id: "auto"
+#       transmission: 0x01
+#       mapping:
+#         - {index: 0x6041, sub_index: 0} # status word
+#         - {index: 0x6061, sub_index: 0} # mode of operation display
+#     2:
+#       enabled: true
+#       cob_id: "auto"
+#       transmission: 0x01
+#       mapping:
+#         - {index: 0x6064, sub_index: 0} # position actual value
+#         - {index: 0x606c, sub_index: 0} # velocity actual position
+#     3:
+#       enabled: false
+#     4:
+#       enabled: false
+#   rpdo: # RPDO needed controlword, target position, target velocity, mode of operation
+#     1:
+#       enabled: true
+#       cob_id: "auto"
+#       mapping:
+#       - {index: 0x6040, sub_index: 0} # controlword
+#       - {index: 0x6060, sub_index: 0} # mode of operation
+#       - {index: 0x607A, sub_index: 0} # target position
   
-# bldc_42:
+# bldc_mot:
 #   node_id: 42
 #   dcf: "litbldc_eds.eds"
 #   driver: "ros2_canopen::Cia402Driver"
@@ -157,7 +153,7 @@ bldc_mot:
 #       - {index: 0x607A, sub_index: 0} # target position
 
 
-# bldc_43:
+# bldc_mot:
 #   node_id: 43
 #   dcf: "litbldc_eds.eds"
 #   driver: "ros2_canopen::Cia402Driver"
@@ -168,10 +164,10 @@ bldc_mot:
 #   #velocity_mode: 3
 #   polling: false
 #   revision_number: 0
-#   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
+#   scale_pos_to_dev: 4540.0 # scale of setpoint to the device, negativ to reverse operation
 #   sdo:
 #     - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-#     - {index: 0x3081, sub_index: 0, value: 4204134} # set motor electrical zero angle
+#     - {index: 0x3081, sub_index: 0, value: 4058395} # set motor electrical zero angle
 #     #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
 #     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
 #     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
@@ -205,7 +201,7 @@ bldc_mot:
 #       - {index: 0x607A, sub_index: 0} # target position
 
 
-# bldc_44:
+# bldc_mot:
 #   node_id: 44
 #   dcf: "litbldc_eds.eds"
 #   driver: "ros2_canopen::Cia402Driver"
@@ -216,10 +212,10 @@ bldc_mot:
 #   #velocity_mode: 3
 #   polling: false
 #   revision_number: 0
-#   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
+#   scale_pos_to_dev: 6500.0 # scale of setpoint to the device, negativ to reverse operation
 #   sdo:
 #     - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-#     - {index: 0x3081, sub_index: 0, value: 1761122} # set motor electrical zero angle
+#     - {index: 0x3081, sub_index: 0, value: 1577796} # set motor electrical zero angle
 #     #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
 #     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
 #     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
@@ -253,7 +249,7 @@ bldc_mot:
 #       - {index: 0x607A, sub_index: 0} # target position
 
 
-# bldc_45:
+# bldc_mot:
 #   node_id: 45
 #   dcf: "litbldc_eds.eds"
 #   driver: "ros2_canopen::Cia402Driver"
@@ -264,12 +260,12 @@ bldc_mot:
 #   #velocity_mode: 3
 #   polling: false
 #   revision_number: 0
-#   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
+#   scale_pos_to_dev: 6000.0 # scale of setpoint to the device, negativ to reverse operation
 #   sdo:
 #     - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-#     - {index: 0x3081, sub_index: 0, value: 4353322} # set motor electrical zero angle
+#     #- {index: 0x3081, sub_index: 0, value: 2973419} # set motor electrical zero angle
 #     #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
-#     - {index: 0x2001, sub_index: 0, value: 12000} # set motor voltage limit in millivolt
+#     #- {index: 0x2001, sub_index: 0, value: 12000} # set motor voltage limit in millivolt
 #     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
 #     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
 #     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
@@ -302,49 +298,49 @@ bldc_mot:
 #       - {index: 0x607A, sub_index: 0} # target position
 
 
-# bldc_46:
-#   node_id: 46
-#   dcf: "litbldc_eds.eds"
-#   driver: "ros2_canopen::Cia402Driver"
-#   package: "canopen_402_driver"
-#   period: 10
-#   # define the startup mode here
-#   position_mode: 1
-#   #velocity_mode: 3
-#   polling: false
-#   revision_number: 0
-#   scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
-#   sdo:
-#     - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-#     - {index: 0x3081, sub_index: 0, value: 3217337} # set motor electrical zero angle
-#     #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
-#     # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
-#     # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
-#     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
-#   tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
-#     1:
-#       enabled: true
-#       cob_id: "auto"
-#       transmission: 0x01
-#       mapping:
-#         - {index: 0x6041, sub_index: 0} # status word
-#         - {index: 0x6061, sub_index: 0} # mode of operation display
-#     2:
-#       enabled: true
-#       cob_id: "auto"
-#       transmission: 0x01
-#       mapping:
-#         - {index: 0x6064, sub_index: 0} # position actual value
-#         - {index: 0x606c, sub_index: 0} # velocity actual position
-#     3:
-#       enabled: false
-#     4:
-#       enabled: false
-#   rpdo: # RPDO needed controlword, target position, target velocity, mode of operation
-#     1:
-#       enabled: true
-#       cob_id: "auto"
-#       mapping:
-#       - {index: 0x6040, sub_index: 0} # controlword
-#       - {index: 0x6060, sub_index: 0} # mode of operation
-#       - {index: 0x607A, sub_index: 0} # target position
+bldc_mot:
+  node_id: 46
+  dcf: "litbldc_eds.eds"
+  driver: "ros2_canopen::Cia402Driver"
+  package: "canopen_402_driver"
+  period: 10
+  # define the startup mode here
+  position_mode: 1
+  #velocity_mode: 3
+  polling: false
+  revision_number: 0
+  scale_pos_to_dev: -1000.0 # scale of setpoint to the device, negativ to reverse operation
+  sdo:
+    - {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
+    #- {index: 0x3081, sub_index: 0, value: 3217337} # set motor electrical zero angle
+    #- {index: 0x3082, sub_index: 0, value: 2048} # Set motor zero offset in sensor clicks +-
+    # - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
+    # - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
+    # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
+  tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
+    1:
+      enabled: true
+      cob_id: "auto"
+      transmission: 0x01
+      mapping:
+        - {index: 0x6041, sub_index: 0} # status word
+        - {index: 0x6061, sub_index: 0} # mode of operation display
+    2:
+      enabled: true
+      cob_id: "auto"
+      transmission: 0x01
+      mapping:
+        - {index: 0x6064, sub_index: 0} # position actual value
+        - {index: 0x606c, sub_index: 0} # velocity actual position
+    3:
+      enabled: false
+    4:
+      enabled: false
+  rpdo: # RPDO needed controlword, target position, target velocity, mode of operation
+    1:
+      enabled: true
+      cob_id: "auto"
+      mapping:
+      - {index: 0x6040, sub_index: 0} # controlword
+      - {index: 0x6060, sub_index: 0} # mode of operation
+      - {index: 0x607A, sub_index: 0} # target position
