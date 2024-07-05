@@ -325,13 +325,14 @@ bldc_mot:
       mapping:
         - {index: 0x6041, sub_index: 0} # status word
         - {index: 0x6061, sub_index: 0} # mode of operation display
+        - {index: 0x6064, sub_index: 0} # position actual value
     2:
       enabled: true
       cob_id: "auto"
       transmission: 0x01
       mapping:
-        - {index: 0x6064, sub_index: 0} # position actual value
         - {index: 0x606c, sub_index: 0} # velocity actual position
+        - {index: 0x4000, sub_index: 0} # effort
     3:
       enabled: false
     4:
