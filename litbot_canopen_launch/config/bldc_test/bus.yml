@@ -88,8 +88,8 @@ bldc_41:
       cob_id: "auto"
       transmission: 0x01
       mapping:
-        - {index: 0x6064, sub_index: 0} # position actual value
         - {index: 0x606c, sub_index: 0} # velocity actual position
+        - {index: 0x4000, sub_index: 0} # effort actual value
     3:
       enabled: false
     4:
