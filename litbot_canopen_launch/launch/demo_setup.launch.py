@@ -68,10 +68,10 @@ def generate_launch_description():
         arguments=["joint_state_broadcaster", "--controller-manager", "/controller_manager"],
     )
 
-    robot_joint_arm_pos_controller = Node(
+    robot_joint_md80_pos_controller = Node(
 		package="controller_manager",
 		executable="spawner",
-		arguments=["arm_position_controller", "--controller-manager", "/controller_manager"],
+		arguments=["md80_position_controller", "--controller-manager", "/controller_manager"],
 	)
 
     robot_joint_lhand_pos_controller = Node(
@@ -79,18 +79,6 @@ def generate_launch_description():
 		executable="spawner",
 		arguments=["lhand_position_controller", "--controller-manager", "/controller_manager"],
 	)
-
-    # forward_position_controller_spawner = Node(
-    #     package="controller_manager",
-    #     executable="spawner",
-    #     arguments=["forward_position_controller", "--controller-manager", "/controller_manager"],
-    # )
-
-    forward_velocity_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["forward_velocity_controller", "--controller-manager", "/controller_manager"],
-    )
 
     robot_state_publisher_node = Node(
         package="robot_state_publisher",
@@ -123,10 +111,8 @@ def generate_launch_description():
         robot_state_publisher_node,
         control_node,
         joint_state_broadcaster_spawner,
-        #forward_position_controller_spawner,
-        #forward_velocity_controller_spawner,
         rviz_node,
-        robot_joint_arm_pos_controller,
+        robot_joint_md80_pos_controller,
         robot_joint_lhand_pos_controller,
         slider_publisher_node
     ]
