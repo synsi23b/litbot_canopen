@@ -8,8 +8,8 @@ Description=
 CreationTime=10:00AM
 CreationDate=05-31-2024
 CreatedBy=
-ModificationTime=3:22PM
-ModificationDate=07-03-2024
+ModificationTime=3:07PM
+ModificationDate=08-28-2024
 ModifiedBy=
 
 [DeviceInfo]
@@ -124,7 +124,7 @@ DefaultValue=0
 PDOMapping=0
 
 [OptionalObjects]
-SupportedObjects=38
+SupportedObjects=40
 1=0x1003
 2=0x1005
 3=0x1006
@@ -156,13 +156,15 @@ SupportedObjects=38
 29=0x6061
 30=0x6064
 31=0x606C
-32=0x607A
-33=0x6081
-34=0x6083
-35=0x6098
-36=0x60C2
-37=0x60FF
-38=0x6502
+32=0x6077
+33=0x607A
+34=0x607C
+35=0x6081
+36=0x6083
+37=0x6098
+38=0x60C2
+39=0x60FF
+40=0x6502
 
 [1003]
 ParameterName=Pre-defined error field
@@ -1187,7 +1189,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=rw
-DefaultValue=0x40000020
+DefaultValue=0x60770010
 PDOMapping=0
 
 [1A01sub3]
@@ -1482,6 +1484,15 @@ AccessType=ro
 DefaultValue=
 PDOMapping=1
 
+[6077]
+ParameterName=Torque actual value
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0003
+AccessType=ro
+DefaultValue=0
+PDOMapping=1
+
 [607A]
 ParameterName=Target position
 ObjectType=0x7
@@ -1491,6 +1502,17 @@ AccessType=rww
 HighLimit=2147483647
 LowLimit=-2147483648
 DefaultValue=
+PDOMapping=1
+
+[607C]
+ParameterName=Home offset
+ObjectType=0x7
+;StorageLocation=RAM
+DataType=0x0004
+AccessType=rww
+HighLimit=2147483647
+LowLimit=-2147483648
+DefaultValue=0
 PDOMapping=1
 
 [6081]
@@ -1519,7 +1541,7 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0002
 AccessType=rww
-DefaultValue=0
+DefaultValue=1
 PDOMapping=1
 
 [60C2]
@@ -1570,11 +1592,11 @@ ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0007
 AccessType=ro
-DefaultValue=0xA5
+DefaultValue=0x2D
 PDOMapping=1
 
 [ManufacturerObjects]
-SupportedObjects=30
+SupportedObjects=29
 1=0x2000
 2=0x2001
 3=0x2002
@@ -1604,7 +1626,6 @@ SupportedObjects=30
 27=0x3081
 28=0x3082
 29=0x3500
-30=0x4000
 
 [2000]
 ParameterName=voltage
@@ -1866,13 +1887,4 @@ DataType=0x0005
 AccessType=rw
 DefaultValue=0
 PDOMapping=0
-
-[4000]
-ParameterName=effort
-ObjectType=0x7
-;StorageLocation=RAM
-DataType=0x0004
-AccessType=ro
-DefaultValue=0
-PDOMapping=1
 
