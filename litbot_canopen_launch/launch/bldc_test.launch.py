@@ -102,7 +102,7 @@ def generate_launch_description():
         output="both",
         parameters=[{
             "config": slider_pub_config_file,
-            "rate": 10.0
+            "rate": 50.0
         }]
         #arguments=[slider_pub_config_file]
     )
@@ -111,7 +111,7 @@ def generate_launch_description():
     nodes_to_start = [
         control_node,
         joint_state_broadcaster_spawner,
-        velocity_controller_spawner,
+        #velocity_controller_spawner,
         position_controller_spawner,
         #cia402_controller_spawner,
         robot_state_publisher_node,
