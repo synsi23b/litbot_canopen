@@ -1,38 +1,14 @@
 # velocity_controller/commands:
 #     type: std_msgs/msg/Float64MultiArray
 #     motor_1: 
-#         min: -13
-#         max: 13
+#         min: -20
+#         max: 20
 #         to: data[0]
 
 position_controller/commands:
     type: std_msgs/msg/Float64MultiArray
-    motor_40: 
-        min: -9.0
-        max: 9.0
+    motor_1: 
+        min: -0.69
+        max: 0.7
         to: data[0]
-    motor_41: 
-        min: -9.0
-        max: 9.0
-        to: data[1]
-    motor_42: 
-        min: -9.0
-        max: 9.0
-        to: data[2]
-    motor_43: 
-        min: -9.0
-        max: 9.0
-        to: data[3]
-    motor_44: 
-        min: -15.0
-        max: 15.0
-        to: data[4]
-    motor_45: 
-        min: -9.0
-        max: 9.0
-        to: data[5]
-    motor_46: 
-        min: -19.0
-        max: 19.0
-        to: data[6]
 

@@ -40,7 +40,9 @@ def generate_launch_description():
     robot_control_config = PathJoinSubstitution(
         [FindPackageShare("litbot_canopen_launch"), "config/litbot_control", "ros2_controllers.yaml"]
     )
-
+    slider_pub_config_file = PathJoinSubstitution(
+        [FindPackageShare("litbot_canopen_launch"), "config/litbot_control", "slider_publisher_config.yaml"]
+    )
     rviz_config_file = PathJoinSubstitution(
         [FindPackageShare("litbot_canopen_launch"), "rviz", "litbot.rviz"]
     )
@@ -64,18 +66,6 @@ def generate_launch_description():
 		arguments=["joint_group_position_controller", "--controller-manager", "/controller_manager"],
 	)
 
-    forward_position_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["forward_position_controller", "--controller-manager", "/controller_manager"],
-    )
-
-    forward_velocity_controller_spawner = Node(
-        package="controller_manager",
-        executable="spawner",
-        arguments=["forward_velocity_controller", "--controller-manager", "/controller_manager"],
-    )
-
     robot_state_publisher_node = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
@@ -90,15 +80,28 @@ def generate_launch_description():
         arguments=["-d", rviz_config_file],
     )
 
+    slider_publisher_node = Node(
+        package="slider_publisher",
+        executable="slider_publisher",
+        name="position_slider",
+        output="both",
+        parameters=[{
+            "config": slider_pub_config_file,
+            "rate": 10.0
+        }]
+        #arguments=[slider_pub_config_file]
+    )
+
 
     nodes_to_start = [
         control_node,
         joint_state_broadcaster_spawner,
-        forward_position_controller_spawner,
-        forward_velocity_controller_spawner,
         robot_state_publisher_node,
         rviz_node,
-        robot_joint_pos_controller
+        robot_joint_md80_pos_controller,
+        robot_joint_lhand_pos_controller,
+        robot_joint_pos_controller,
+        slider_publisher_node
     ]
 
     return LaunchDescription(nodes_to_start)

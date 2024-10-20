@@ -102,7 +102,7 @@ def generate_launch_description():
         output="both",
         parameters=[{
             "config": slider_pub_config_file,
-            "rate": 10.0
+            "rate": 50.0
         }]
         #arguments=[slider_pub_config_file]
     )
