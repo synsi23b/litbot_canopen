@@ -8,8 +8,8 @@ Description=
 CreationTime=10:00AM
 CreationDate=05-31-2024
 CreatedBy=
-ModificationTime=12:49PM
-ModificationDate=10-15-2024
+ModificationTime=8:53AM
+ModificationDate=10-22-2024
 ModifiedBy=
 
 [DeviceInfo]
@@ -1629,7 +1629,7 @@ SupportedObjects=33
 30=0x3001
 31=0x3080
 32=0x3081
-33=0x3500
+33=0x3082
 
 [2000]
 ParameterName=voltage
@@ -1906,9 +1906,9 @@ ParameterName=motor sensor direction
 ObjectType=0x7
 ;StorageLocation=RAM
 DataType=0x0002
-AccessType=rw
+AccessType=rwr
 DefaultValue=0
-PDOMapping=0
+PDOMapping=1
 
 [3081]
 ParameterName=motor zero electric angle
@@ -1919,11 +1919,11 @@ AccessType=rw
 DefaultValue=-12345
 PDOMapping=0
 
-[3500]
-ParameterName=store pid settings
+[3082]
+ParameterName=motor sensor offset
 ObjectType=0x7
 ;StorageLocation=RAM
-DataType=0x0005
+DataType=0x0004
 AccessType=rw
 DefaultValue=0
 PDOMapping=0

@@ -10,7 +10,7 @@ master:
 
 bldc_pitch:
   node_id: 44
-  dcf: "../litbldc_eds.eds"
+  dcf: "litbldc_eds.eds"
   driver: "ros2_canopen::Cia402Driver"
   package: "canopen_402_driver"
   period: 10
@@ -67,7 +67,7 @@ bldc_pitch:
   
 bldc_roll:
   node_id: 43
-  dcf: "../litbldc_eds.eds"
+  dcf: "litbldc_eds.eds"
   driver: "ros2_canopen::Cia402Driver"
   package: "canopen_402_driver"
   period: 10
@@ -124,7 +124,7 @@ bldc_roll:
   
 bldc_yaw:
   node_id: 42
-  dcf: "../litbldc_eds.eds"
+  dcf: "litbldc_eds.eds"
   driver: "ros2_canopen::Cia402Driver"
   package: "canopen_402_driver"
   period: 10
