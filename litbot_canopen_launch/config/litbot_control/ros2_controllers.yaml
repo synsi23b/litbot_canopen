@@ -4,12 +4,22 @@ controller_manager:
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
+    md80_larm_position_controller:
+      type: position_controllers/JointGroupPositionController
+
     md80_position_controller:
       type: position_controllers/JointGroupPositionController
 
     lhand_position_controller:
       type: position_controllers/JointGroupPositionController
 
+md80_larm_position_controller:
+  ros__parameters:
+    joints:
+      - LArm_Shoulder_0
+      - LArm_Shoulder_1
+      - LArm_Shoulder_2
+      - LArm_Elbow_0
 
 md80_position_controller:
   ros__parameters:
@@ -20,10 +30,10 @@ md80_position_controller:
       - RArm_Shoulder_1
       - RArm_Shoulder_2
       - RArm_Elbow_0
-      - LArm_Shoulder_0
-      - LArm_Shoulder_1
-      - LArm_Shoulder_2
-      - LArm_Elbow_0
+      # - LArm_Shoulder_0
+      # - LArm_Shoulder_1
+      # - LArm_Shoulder_2
+      # - LArm_Elbow_0
 
 lhand_position_controller:
   ros__parameters:

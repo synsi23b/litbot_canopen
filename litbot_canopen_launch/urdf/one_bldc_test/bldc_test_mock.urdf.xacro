@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="litbot">
+    <link name="world" />
+
+    <xacro:include filename="$(find litbot_canopen_launch)/urdf/one_bldc_test/simple_testing_model.xacro"/>
+    <xacro:simple_test_model
+      parent="world"
+      prefix=""
+      >
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:simple_test_model>
+
+    <ros2_control name="litbot_mock" type="system">
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+        <joint name="joint_1">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+    </ros2_control>
+</robot>

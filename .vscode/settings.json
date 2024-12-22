@@ -1,3 +1,21 @@
 {
-    "cmake.configureOnOpen": false
+    "cmake.configureOnOpen": false,
+    "python.autoComplete.extraPaths": [
+        "/home/synsi/ros2_canopen_ws/install/lely_core_libraries/local/lib/python3.10/dist-packages",
+        "/home/synsi/ros2_canopen_ws/install/lely_core_libraries/lib/python3.10/site-packages",
+        "/home/synsi/ros2_canopen_ws/install/canopen_utils/lib/python3.10/site-packages",
+        "/home/synsi/ros2_canopen_ws/install/canopen_interfaces/local/lib/python3.10/dist-packages",
+        "/home/synsi/litbot_canopen_ws/install/candle_ros2/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/synsi/ros2_canopen_ws/install/lely_core_libraries/local/lib/python3.10/dist-packages",
+        "/home/synsi/ros2_canopen_ws/install/lely_core_libraries/lib/python3.10/site-packages",
+        "/home/synsi/ros2_canopen_ws/install/canopen_utils/lib/python3.10/site-packages",
+        "/home/synsi/ros2_canopen_ws/install/canopen_interfaces/local/lib/python3.10/dist-packages",
+        "/home/synsi/litbot_canopen_ws/install/candle_ros2/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ]
 }
