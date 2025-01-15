@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="litbot">
+    <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/litbot_structure.xacro"/>
+
+        <!-- litbot control system description maping physical motors to ROS joints -->
+    <ros2_control name="md80_demo_system" type="system">
+        <hardware>
+            <plugin>litbot_md80_control/CandleWrapper</plugin>
+            <!-- <param name="bus_config">${bus_config}</param>
+            <param name="master_config">${master_config}</param>
+            <param name="can_interface_name">${can_interface_name}</param>
+            <param name="master_bin">"${master_bin}"</param> -->
+        </hardware>
+        <joint name="body_turn">
+            <param name="md80_id">101</param>
+        </joint>
+        <joint name="body_pitch">
+            <param name="md80_id">102</param>
+        </joint>
+        <joint name="body_roll">
+            <param name="md80_id">103</param>
+        </joint>
+        <joint name="larm_1">
+            <param name="md80_id">201</param>
+        </joint>
+        <joint name="larm_2">
+            <param name="md80_id">202</param>
+        </joint>
+        <joint name="larm_3">
+            <param name="md80_id">203</param>
+        </joint>
+        <joint name="larm_4">
+            <param name="md80_id">204</param>
+        </joint>
+        <joint name="rarm_1">
+            <param name="md80_id">301</param>
+        </joint>
+        <joint name="rarm_2">
+            <param name="md80_id">302</param>
+        </joint>
+        <joint name="rarm_3">
+            <param name="md80_id">303</param>
+        </joint>
+        <joint name="rarm_4">
+            <param name="md80_id">304</param>
+        </joint>
+    </ros2_control>
+</robot>

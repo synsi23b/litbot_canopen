@@ -7,43 +7,50 @@ controller_manager:
     md80_larm_position_controller:
       type: position_controllers/JointGroupPositionController
 
-    md80_position_controller:
+    md80_rarm_position_controller:
       type: position_controllers/JointGroupPositionController
 
-    lhand_position_controller:
+    md80_body_position_controller:
       type: position_controllers/JointGroupPositionController
+
+    # md80_position_controller:
+    #   type: position_controllers/JointGroupPositionController
+
+    # lhand_position_controller:
+    #   type: position_controllers/JointGroupPositionController
 
 md80_larm_position_controller:
   ros__parameters:
     joints:
-      - LArm_Shoulder_0
-      - LArm_Shoulder_1
-      - LArm_Shoulder_2
-      - LArm_Elbow_0
+      - larm_1
+      - larm_2
+      - larm_3
+      - larm_4
 
-md80_position_controller:
+md80_rarm_position_controller:
   ros__parameters:
     joints:
+      - rarm_1
+      - rarm_2
+      - rarm_3
+      - rarm_4
+
+md80_body_position_controller:
+  ros__parameters:
+    joints:
+      - body_turn
       - body_pitch
       - body_roll
-      - RArm_Shoulder_0
-      - RArm_Shoulder_1
-      - RArm_Shoulder_2
-      - RArm_Elbow_0
-      # - LArm_Shoulder_0
-      # - LArm_Shoulder_1
-      # - LArm_Shoulder_2
-      # - LArm_Elbow_0
 
-lhand_position_controller:
-  ros__parameters:
-    joints:
-      - LHand_Turn_0
-      - LHand_Thumb_0
-      - LHand_Index_0
-      - LHand_Middle_0
-      - LHand_Ring_0
-      - LHand_Pinky_0
+# lhand_position_controller:
+#   ros__parameters:
+#     joints:
+#       - LHand_Turn_0
+#       - LHand_Thumb_0
+#       - LHand_Index_0
+#       - LHand_Middle_0
+#       - LHand_Ring_0
+#       - LHand_Pinky_0
 
 # joint_trajectory_controller:
 #   ros__parameters:

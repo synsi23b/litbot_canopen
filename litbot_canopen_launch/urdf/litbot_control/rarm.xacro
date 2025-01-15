@@ -118,28 +118,28 @@
   <child link="rarm_base_link"/>
 </joint>
 
-<joint name="RArm_Shoulder_0" type="continuous">
+<joint name="rarm_1" type="continuous">
   <origin xyz="0.0 -0.12 0.0" rpy="0 0 0"/>
   <parent link="rarm_base_link"/>
   <child link="rshoulder_1_1"/>
   <axis xyz="-0.0 -1.0 0.0"/>
 </joint>
 
-<joint name="RArm_Shoulder_1" type="continuous">
+<joint name="rarm_2" type="continuous">
   <origin xyz="-0.80225 -0.9524 -0.012650000000000002" rpy="0 0 0"/>
   <parent link="rshoulder_1_1"/>
   <child link="rshoulder_2_1"/>
   <axis xyz="1.0 0.0 0.0"/>
 </joint>
 
-<joint name="RArm_Shoulder_2" type="continuous">
+<joint name="rarm_3" type="continuous">
   <origin xyz="0.7807 0.00054 0.02123" rpy="0 0 0"/>
   <parent link="rshoulder_2_1"/>
   <child link="rshoulder_3_1"/>
   <axis xyz="-0.0 -0.0 -1.0"/>
 </joint>
 
-<joint name="RArm_Elbow_0" type="continuous">
+<joint name="rarm_4" type="continuous">
   <origin xyz="0.12197 -0.13823 -2.21473" rpy="0 0 0"/>
   <parent link="rshoulder_3_1"/>
   <child link="relbow_1_1"/>

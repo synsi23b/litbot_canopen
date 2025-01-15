@@ -117,28 +117,28 @@
   <child link="larm_base_link"/>
 </joint>
 
-<joint name="LArm_Shoulder_0" type="continuous">
+<joint name="larm_1" type="continuous">
   <origin xyz="0.0 0.33799999999999997 0.0" rpy="0 0 0"/>
   <parent link="larm_base_link"/>
   <child link="lshoulder_1_1"/>
   <axis xyz="0.0 1.0 -0.0"/>
 </joint>
 
-<joint name="LArm_Shoulder_1" type="continuous">
+<joint name="larm_2" type="continuous">
   <origin xyz="-0.80225 0.9524 -0.012650000000000002" rpy="0 0 0"/>
   <parent link="lshoulder_1_1"/>
   <child link="lshoulder_2_1"/>
   <axis xyz="1.0 -0.0 0.0"/>
 </joint>
 
-<joint name="LArm_Shoulder_2" type="continuous">
+<joint name="larm_3" type="continuous">
   <origin xyz="0.7807 -0.00054 0.02123" rpy="0 0 0"/>
   <parent link="lshoulder_2_1"/>
   <child link="lshoulder_3_1"/>
   <axis xyz="-0.0 -0.0 -1.0"/>
 </joint>
 
-<joint name="LArm_Elbow_0" type="continuous">
+<joint name="larm_4" type="continuous">
   <origin xyz="0.12197 0.13823 -2.21473" rpy="0 0 0"/>
   <parent link="lshoulder_3_1"/>
   <child link="lelbow_1_1"/>

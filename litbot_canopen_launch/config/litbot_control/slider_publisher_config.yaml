@@ -1,75 +1,83 @@
 md80_larm_position_controller/commands:
     type: std_msgs/msg/Float64MultiArray
-    LArm_Shoulder_0:
+    Left_1:
         min: -1
         max: 1
         to: data[0]
-    LArm_Shoulder_1:
+    Left_2:
         min: -1
         max: 1
         to: data[1]
-    LArm_Shoulder_2:
+    Left_3:
         min: -1
         max: 1
         to: data[2]
-    LArm_Elbow_0:
+    Left_4:
         min: -1
         max: 1
         to: data[3]
 
 
-md80_position_controller/commands:
+md80_rarm_position_controller/commands:
     type: std_msgs/msg/Float64MultiArray
+    Right_1:
+        min: -1
+        max: 1
+        to: data[0]
+    Right_2:
+        min: -1
+        max: 1
+        to: data[1]
+    Right_3:
+        min: -1
+        max: 1
+        to: data[2]
+    Right_4:
+        min: -1
+        max: 1
+        to: data[3]
+
+
+md80_body_position_controller/commands:
+    type: std_msgs/msg/Float64MultiArray
+    Body_turn:
+        min: -1
+        max: 1
+        to: data[0]
     Body_pitch:
         min: -1
         max: 1
-        to: data[0]
+        to: data[1]
     Body_roll:
         min: -1
         max: 1
-        to: data[1]
-    RArm_Shoulder_0:
-        min: -1
-        max: 1
         to: data[2]
-    RArm_Shoulder_1:
-        min: -1
-        max: 1
-        to: data[3]
-    RArm_Shoulder_2:
-        min: -1
-        max: 1
-        to: data[4]
-    RArm_Elbow_0:
-        min: -1
-        max: 1
-        to: data[5]
 
 
-lhand_position_controller/commands:
-    type: std_msgs/msg/Float64MultiArray
-    LHand_Turn_0: 
-        min: -1
-        max: 1
-        to: data[0]
-    LHand_Thumb_0:
-        min: 0
-        max: 1
-        to: data[1]
-    LHand_LIndex_0:
-        min: 0
-        max: 1
-        to: data[2]
-    LHand_Middle_0:
-        min: 0
-        max: 1
-        to: data[3]
-    LHand_Ring_0:
-        min: 0
-        max: 1
-        to: data[4]
-    LHand_Pinky_0:
-        min: 0
-        max: 1
-        to: data[5]
+# lhand_position_controller/commands:
+#     type: std_msgs/msg/Float64MultiArray
+#     LHand_Turn_0: 
+#         min: -1
+#         max: 1
+#         to: data[0]
+#     LHand_Thumb_0:
+#         min: 0
+#         max: 1
+#         to: data[1]
+#     LHand_LIndex_0:
+#         min: 0
+#         max: 1
+#         to: data[2]
+#     LHand_Middle_0:
+#         min: 0
+#         max: 1
+#         to: data[3]
+#     LHand_Ring_0:
+#         min: 0
+#         max: 1
+#         to: data[4]
+#     LHand_Pinky_0:
+#         min: 0
+#         max: 1
+#         to: data[5]
 

@@ -20,17 +20,17 @@
     <xacro:rarm_macro
       parent="body_shoulder"
       >
-        <origin xyz="0 -0.35 0.0" rpy="0 0 0" />
+        <origin xyz="0 -1.5 0.0" rpy="0 0 0" />
     </xacro:rarm_macro>
 
     <xacro:larm_macro
       parent="body_shoulder"
       >
-        <origin xyz="0 0.15 0.0" rpy="0 0 0" />
+        <origin xyz="0 1.5 0.0" rpy="0 0 0" />
     </xacro:larm_macro>
-    <xacro:lhand_macro
+    <!-- <xacro:lhand_macro
       parent="lelbow_1_1"
       >
         <origin xyz="0 0 0" rpy="0 0 0" />
-    </xacro:lhand_macro>
+    </xacro:lhand_macro> -->
 </robot>

@@ -68,10 +68,22 @@ def generate_launch_description():
         arguments=["joint_state_broadcaster", "--controller-manager", "/controller_manager"],
     )
 
-    robot_joint_md80_pos_controller = Node(
+    robot_joint_md80_larm_position_controller = Node(
 		package="controller_manager",
 		executable="spawner",
-		arguments=["md80_position_controller", "--controller-manager", "/controller_manager"],
+		arguments=["md80_larm_position_controller", "--controller-manager", "/controller_manager"],
+	)
+
+    robot_joint_md80_rarm_position_controller = Node(
+		package="controller_manager",
+		executable="spawner",
+		arguments=["md80_rarm_position_controller", "--controller-manager", "/controller_manager"],
+	)
+
+    robot_joint_md80_body_position_controller = Node(
+		package="controller_manager",
+		executable="spawner",
+		arguments=["md80_body_position_controller", "--controller-manager", "/controller_manager"],
 	)
 
     robot_joint_lhand_pos_controller = Node(
@@ -111,7 +123,9 @@ def generate_launch_description():
         control_node,
         joint_state_broadcaster_spawner,
         rviz_node,
-        robot_joint_md80_pos_controller,
+        robot_joint_md80_larm_position_controller,
+        robot_joint_md80_rarm_position_controller,
+        robot_joint_md80_body_position_controller,
         robot_joint_lhand_pos_controller,
         slider_publisher_node
     ]

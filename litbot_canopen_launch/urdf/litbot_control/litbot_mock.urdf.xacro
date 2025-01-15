@@ -6,6 +6,15 @@
         <hardware>
             <plugin>mock_components/GenericSystem</plugin>
         </hardware>
+        <joint name="body_turn">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
         <joint name="body_pitch">
            <command_interface name="position">
                 <param name="min">-1</param>
@@ -24,7 +33,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="RArm_Shoulder_0">
+        <joint name="rarm_1">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>
@@ -33,7 +42,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="RArm_Shoulder_1">
+        <joint name="rarm_2">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>
@@ -42,7 +51,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="RArm_Shoulder_2">
+        <joint name="rarm_3">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>
@@ -51,7 +60,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="RArm_Elbow_0">
+        <joint name="rarm_4">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>
@@ -60,7 +69,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="LArm_Shoulder_0">
+        <joint name="larm_1">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>
@@ -69,7 +78,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="LArm_Shoulder_1">
+        <joint name="larm_2">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>
@@ -78,7 +87,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="LArm_Shoulder_2">
+        <joint name="larm_3">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>
@@ -87,7 +96,7 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="LArm_Elbow_0">
+        <joint name="larm_4">
            <command_interface name="position">
                 <param name="min">-1</param>
                 <param name="max">1</param>

@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="litbot">
+    <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/materials.xacro" />
+    <!-- litbot robot model inside "world" -->
+    <link name="world" />
+
+
+    <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/body.xacro"/>
+    <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/left_arm.xacro"/>
+    <!-- Actual robot parts attached to the world-->
+    <xacro:body_macro
+      parent="world"
+      >
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:body_macro>
+
+    <xacro:larm_macro
+      parent="body_shoulder"
+      >
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:larm_macro>
+
+
+    <ros2_control name="litbot_mock" type="system">
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+        <joint name="body_pitch">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="body_roll">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LArm_Shoulder_0">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LArm_Shoulder_1">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LArm_Shoulder_2">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LArm_Elbow_0">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+    </ros2_control>
+</robot>
