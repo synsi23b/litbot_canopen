@@ -11,13 +11,13 @@
             <param name="can_interface_name">${can_interface_name}</param>
             <param name="master_bin">"${master_bin}"</param> -->
         </hardware>
-        <joint name="body_turn">
+        <!-- <joint name="body_turn">
             <param name="md80_id">101</param>
-        </joint>
-        <joint name="body_pitch">
+        </joint> -->
+        <joint name="body_roll">
             <param name="md80_id">102</param>
         </joint>
-        <joint name="body_roll">
+        <joint name="body_pitch">
             <param name="md80_id">103</param>
         </joint>
         <joint name="larm_1">
@@ -37,12 +37,184 @@
         </joint>
         <joint name="rarm_2">
             <param name="md80_id">302</param>
-        </joint>
+        </joint> 
         <joint name="rarm_3">
             <param name="md80_id">303</param>
         </joint>
         <joint name="rarm_4">
             <param name="md80_id">304</param>
         </joint>
+    </ros2_control>
+
+
+    <ros2_control name="litbot_mock" type="system">
+        <hardware>
+            <plugin>mock_components/GenericSystem</plugin>
+        </hardware>
+        <joint name="body_turn">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <!-- <joint name="body_pitch">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="body_roll">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint> -->
+        <!-- <joint name="rarm_1">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="rarm_2">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint> -->
+        <!-- <joint name="rarm_3">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint> -->
+        <!-- <joint name="rarm_4">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint> -->
+        <!-- <joint name="larm_1">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="larm_2">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="larm_3">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="larm_4">
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint> -->
+        <!-- <joint name="LHand_Turn_0">
+            <param name="node_id">24</param>
+            <param name="motor_num">3</param>
+           <command_interface name="position">
+                <param name="min">-1</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LHand_Thumb_0">
+            <param name="node_id">23</param>
+            <param name="motor_num">1</param>
+           <command_interface name="position">
+                <param name="min">0</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LHand_Index_0">
+            <param name="node_id">23</param>
+            <param name="motor_num">2</param>
+           <command_interface name="position">
+                <param name="min">0</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LHand_Middle_0">
+            <param name="node_id">23</param>
+            <param name="motor_num">3</param>
+           <command_interface name="position">
+                <param name="min">0</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LHand_Ring_0">
+            <param name="node_id">24</param>
+            <param name="motor_num">1</param>
+           <command_interface name="position">
+                <param name="min">0</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint>
+        <joint name="LHand_Pinky_0">
+            <param name="node_id">24</param>
+            <param name="motor_num">2</param>
+           <command_interface name="position">
+                <param name="min">0</param>
+                <param name="max">1</param>
+            </command_interface>
+            <state_interface name="position">
+                <param name="initial_value">0.0</param>
+            </state_interface>
+        </joint> -->
     </ros2_control>
 </robot>

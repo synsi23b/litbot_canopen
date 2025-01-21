@@ -9,7 +9,7 @@ master:
 
 
 bldc:
-  node_id: 42
+  node_id: 46
   dcf: "litbldc_eds.eds"
   driver: "ros2_canopen::Cia402Driver"
   package: "canopen_402_driver"
@@ -19,20 +19,20 @@ bldc:
   #velocity_mode: 3
   polling: false
   revision_number: 0
-  scale_pos_to_dev: 1000 # scale of setpoint to the device, negativ to reverse operation
-  scale_pos_from_dev: 0.001 # scale device to rad in ROS
+  scale_pos_to_dev: 20000 # scale of setpoint to the device, negativ to reverse operation
+  scale_pos_from_dev: 0.00005 # scale device to rad in ROS
   sdo:
-    - {index: 0x3000, sub_index: 0, value: 11} # Set pole count
+    - {index: 0x3000, sub_index: 0, value: 7} # Set pole count
     #- {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-    #- {index: 0x3081, sub_index: 0, value: 1529474} # set motor electrical zero angle
+    #- {index: 0x3081, sub_index: 0, value: 1971669} # set motor electrical zero angle
     #- {index: 0x2000, sub_index: 0, value: 12000} # voltage powersupply millivolt default 12000
     #- {index: 0x2001, sub_index: 0, value: 12000} # voltage limit millivolt default 6000
-    - {index: 0x2002, sub_index: 0, value: 10000} # velocity limit millirad default 48000
-    - {index: 0x2010, sub_index: 0, value: 900} # set velocity P
-    - {index: 0x2011, sub_index: 0, value: 20} # set velocity I
+    #- {index: 0x2002, sub_index: 0, value: 10000} # velocity limit millirad default 48000
+    - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
+    - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
     - {index: 0x6098, sub_index: 0, value: 0} # homing method #1 or 0 (no homing)
-    #- {index: 0x607C, sub_index: 0, value: -2600} # home offset in encoder clicks (when homed, the absolute position of the drive will be set to this value)
+    #- {index: 0x607C, sub_index: 0, value: -80000} # home offset in encoder clicks (when homed, the absolute position of the drive will be set to this value)
     #- {index: 0x2080, sub_index: 0, value: -1500} # home speed and direction
     #- {index: 0x2081, sub_index: 0, value: 1024} # home torque limit reached threshold
   tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation

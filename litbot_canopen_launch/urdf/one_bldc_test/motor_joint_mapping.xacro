@@ -17,7 +17,7 @@
               <param name="master_bin">"${master_bin}"</param>
             </hardware>
             <joint name="${prefix}joint_1">
-                <param name="device_name">bldc_mot</param>
+                <param name="device_name">bldc</param>
             </joint>
             <!-- <joint name="${prefix}joint_2">
                 <param name="device_name">bldc_41</param>

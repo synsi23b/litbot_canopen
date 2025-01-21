@@ -121,7 +121,7 @@ def generate_launch_description():
         package="candle_ros2",
         executable="candle_ros2_node",
         output="both",
-        arguments=["USB", "8M"],
+        arguments=["USB", "1M"],
     )
 
     candle_ros2_dummy_node = Node(
@@ -132,7 +132,7 @@ def generate_launch_description():
     )
 
     nodes_to_start = [
-        candle_ros2_dummy_node,
+        candle_ros2_node,
         robot_state_publisher_node,
         control_node,
         joint_state_broadcaster_spawner,

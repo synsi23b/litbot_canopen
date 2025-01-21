@@ -3,10 +3,10 @@ from rclpy.node import Node
 from std_msgs.msg import Float64MultiArray
 
 # Global variables
-MIN_VALUE = -1.0
-MAX_VALUE = 1.0
-START_VALUE = 0.5
-RATE_OF_CHANGE_SECONDS = 3.0  # Time in seconds to go from MIN_VALUE to MAX_VALUE
+MIN_VALUE = -0.75
+MAX_VALUE = 0.75
+START_VALUE = 0.0
+RATE_OF_CHANGE_SECONDS = 1.0  # Time in seconds to go from MIN_VALUE to MAX_VALUE
 
 class SimplePublisher(Node):
     def __init__(self):
