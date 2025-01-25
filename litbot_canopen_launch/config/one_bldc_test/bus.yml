@@ -28,13 +28,14 @@ bldc:
     #- {index: 0x2000, sub_index: 0, value: 12000} # voltage powersupply millivolt default 12000
     #- {index: 0x2001, sub_index: 0, value: 12000} # voltage limit millivolt default 6000
     #- {index: 0x2002, sub_index: 0, value: 10000} # velocity limit millirad default 48000
-    - {index: 0x2010, sub_index: 0, value: 300} # set velocity P
+    - {index: 0x2010, sub_index: 0, value: 200} # set velocity P
     - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
-    - {index: 0x6098, sub_index: 0, value: 0} # homing method #1 or 0 (no homing)
-    #- {index: 0x607C, sub_index: 0, value: -80000} # home offset in encoder clicks (when homed, the absolute position of the drive will be set to this value)
-    #- {index: 0x2080, sub_index: 0, value: -1500} # home speed and direction
-    #- {index: 0x2081, sub_index: 0, value: 1024} # home torque limit reached threshold
+    - {index: 0x6098, sub_index: 0, value: 1} # homing method #1 or 0 (no homing)
+    - {index: 0x607C, sub_index: 0, value: -16300} # home offset in encoder clicks (when homed, the absolute position of the drive will be set to this value)
+    - {index: 0x2080, sub_index: 0, value: -12000} # home speed and direction
+    - {index: 0x2081, sub_index: 0, value: 500} # home torque limit reached threshold
+    - {index: 0x2083, sub_index: 0, value: 10} # homeing PID I value (default 200)
   tpdo: # TPDO needed statusword, actual velocity, actual position, mode of operation
     1:
       enabled: true
