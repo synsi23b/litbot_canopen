@@ -1,0 +1,230 @@
+<?xml version="1.0" ?>
+<robot name="ForearmLeft" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find ForearmLeft_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find ForearmLeft_description)/urdf/ForearmLeft.trans" />
+<xacro:include filename="$(find ForearmLeft_description)/urdf/ForearmLeft.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="-0.0014333398370543955 0.022512453614571316 0.028637270630154497" rpy="0 0 0"/>
+    <mass value="0.13316054340353226"/>
+    <inertia ixx="9.1e-05" iyy="4.4e-05" izz="8.6e-05" ixy="0.0" iyz="1e-06" ixz="-1e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Palm_1">
+  <inertial>
+    <origin xyz="-0.005497571262067126 -0.023077083216505114 0.04606789326282934" rpy="0 0 0"/>
+    <mass value="0.25484699451289744"/>
+    <inertia ixx="0.000359" iyy="0.000255" izz="0.00012" ixy="-2e-06" iyz="3.1e-05" ixz="1.5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.006106 -0.043728 -0.286902" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Palm_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.006106 -0.043728 -0.286902" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Palm_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Middle_1">
+  <inertial>
+    <origin xyz="0.003724909514758858 -0.0064149088826039105 0.04405549572923323" rpy="0 0 0"/>
+    <mass value="0.08947627585613876"/>
+    <inertia ixx="9.5e-05" iyy="9.7e-05" izz="5e-06" ixy="0.0" iyz="-0.0" ixz="-1.4e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.001398 -0.037774 -0.370506" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Middle_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.001398 -0.037774 -0.370506" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Middle_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Ring_1">
+  <inertial>
+    <origin xyz="0.004280929277525055 -0.008617080796776939 0.04071075220981124" rpy="0 0 0"/>
+    <mass value="0.07979315166120367"/>
+    <inertia ixx="7.3e-05" iyy="7.5e-05" izz="4e-06" ixy="1e-06" iyz="4e-06" ixz="-1.2e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.001398 -0.020351 -0.371114" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Ring_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.001398 -0.020351 -0.371114" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Ring_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Pinky_1">
+  <inertial>
+    <origin xyz="0.001631027568718532 -0.008976121895712591 0.025794811397518658" rpy="0 0 0"/>
+    <mass value="0.04010214933052916"/>
+    <inertia ixx="2.4e-05" iyy="2.4e-05" izz="2e-06" ixy="1e-06" iyz="3e-06" ixz="-4e-06"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.001398 -0.000244 -0.371816" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Pinky_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.001398 -0.000244 -0.371816" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Pinky_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Index_1">
+  <inertial>
+    <origin xyz="0.00428196019557425 -0.004908334470721865 0.042103353265594834" rpy="0 0 0"/>
+    <mass value="0.07980953256450926"/>
+    <inertia ixx="7.3e-05" iyy="7.5e-05" izz="4e-06" ixy="-0.0" iyz="-2e-06" ixz="-1.2e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.001398 -0.055821 -0.369875" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Index_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.001398 -0.055821 -0.369875" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Index_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="Thumb_1">
+  <inertial>
+    <origin xyz="0.004108009578381115 0.05596224907768632 0.019564865172551626" rpy="0 0 0"/>
+    <mass value="0.13243800494984978"/>
+    <inertia ixx="0.000213" iyy="4.8e-05" izz="0.00018" ixy="-2.8e-05" iyz="-7.4e-05" ixz="-1.5e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.002632 -0.01742 -0.316833" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Thumb_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.002632 -0.01742 -0.316833" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/Thumb_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="LowerForearm_1">
+  <inertial>
+    <origin xyz="0.004997431452997396 0.0012310675103507224 0.09278242833662476" rpy="0 0 0"/>
+    <mass value="1.162815798765096"/>
+    <inertia ixx="0.007998" iyy="0.00786" izz="0.001136" ixy="1.2e-05" iyz="0.000187" ixz="-0.00031"/>
+  </inertial>
+  <visual>
+    <origin xyz="8.7e-05 -0.022927 -0.057356" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/LowerForearm_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="8.7e-05 -0.022927 -0.057356" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find ForearmLeft_description)/meshes/LowerForearm_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Wrist" type="revolute">
+  <origin xyz="0.006193 0.020801 0.229546" rpy="0 0 0"/>
+  <parent link="LowerForearm_1"/>
+  <child link="Palm_1"/>
+  <axis xyz="-0.00055 1.0 0.0"/>
+  <limit upper="1.570796" lower="-1.570796" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Middle" type="revolute">
+  <origin xyz="-0.004708 -0.005954 0.083604" rpy="0 0 0"/>
+  <parent link="Palm_1"/>
+  <child link="Middle_1"/>
+  <axis xyz="-0.0 -0.999391 0.034899"/>
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Ring" type="revolute">
+  <origin xyz="-0.004708 -0.023377 0.084212" rpy="0 0 0"/>
+  <parent link="Palm_1"/>
+  <child link="Ring_1"/>
+  <axis xyz="-0.0 -0.999391 0.034899"/>
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Pinky" type="revolute">
+  <origin xyz="-0.004708 -0.043484 0.084914" rpy="0 0 0"/>
+  <parent link="Palm_1"/>
+  <child link="Pinky_1"/>
+  <axis xyz="-0.0 -0.999391 0.034899"/>
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Index" type="revolute">
+  <origin xyz="-0.004708 0.012093 0.082973" rpy="0 0 0"/>
+  <parent link="Palm_1"/>
+  <child link="Index_1"/>
+  <axis xyz="0.0 -0.999391 0.034899"/>
+  <limit upper="1.570796" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Thumb" type="revolute">
+  <origin xyz="-0.003474 -0.026308 0.029931" rpy="0 0 0"/>
+  <parent link="Palm_1"/>
+  <child link="Thumb_1"/>
+  <axis xyz="0.0 -0.173508 -0.984832"/>
+  <limit upper="0.0" lower="-1.570796" effort="100" velocity="100"/>
+</joint>
+
+<joint name="Revolute 8" type="continuous">
+  <origin xyz="-8.7e-05 0.022927 0.057356" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="LowerForearm_1"/>
+  <axis xyz="-0.0 0.0 1.0"/>
+</joint>
+
+</robot>

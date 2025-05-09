@@ -1,0 +1,26 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100 # Hz
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    left_forearm_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+    left_forearm_finger_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+left_forearm_position_controller:
+  ros__parameters:
+    joints:
+      - l_forearm_twist
+      - l_forearm_wrist
+
+left_forearm_finger_position_controller:
+  ros__parameters:
+    joints:
+      - l_forearm_thumb
+      - l_forearm_index
+      - l_forearm_middle
+      - l_forearm_ring
+      - l_forearm_pinky
