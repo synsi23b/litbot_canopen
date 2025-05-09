@@ -1,9 +1,9 @@
 <?xml version="1.0" ?>
 <robot name="ForearmLeft" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-<xacro:include filename="$(find ForearmLeft_description)/urdf/materials.xacro" />
-<xacro:include filename="$(find ForearmLeft_description)/urdf/ForearmLeft.trans" />
-<xacro:include filename="$(find ForearmLeft_description)/urdf/ForearmLeft.gazebo" />
+<xacro:include filename="$(find litbot_canopen_launch)/urdf/ForearmLeft_description/urdf/materials.xacro" />
+<!-- xacro:include filename="$(find litbot_canopen_launch)/urdf/ForearmLeft_description/urdf/ForearmLeft.trans" /> -->
+<!-- xacro:include filename="$(find litbot_canopen_launch)/urdf/ForearmLeft_description/urdf/ForearmLeft.gazebo" /> -->
 <link name="base_link">
   <inertial>
     <origin xyz="-0.0014333398370543955 0.022512453614571316 0.028637270630154497" rpy="0 0 0"/>
@@ -13,14 +13,14 @@
   <visual>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -34,14 +34,14 @@
   <visual>
     <origin xyz="-0.006106 -0.043728 -0.286902" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Palm_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Palm_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="-0.006106 -0.043728 -0.286902" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Palm_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Palm_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -55,14 +55,14 @@
   <visual>
     <origin xyz="-0.001398 -0.037774 -0.370506" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Middle_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Middle_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="-0.001398 -0.037774 -0.370506" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Middle_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Middle_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -76,14 +76,14 @@
   <visual>
     <origin xyz="-0.001398 -0.020351 -0.371114" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Ring_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Ring_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="-0.001398 -0.020351 -0.371114" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Ring_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Ring_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -97,14 +97,14 @@
   <visual>
     <origin xyz="-0.001398 -0.000244 -0.371816" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Pinky_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Pinky_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="-0.001398 -0.000244 -0.371816" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Pinky_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Pinky_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -118,14 +118,14 @@
   <visual>
     <origin xyz="-0.001398 -0.055821 -0.369875" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Index_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Index_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="-0.001398 -0.055821 -0.369875" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Index_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Index_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -139,14 +139,14 @@
   <visual>
     <origin xyz="-0.002632 -0.01742 -0.316833" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Thumb_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Thumb_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="-0.002632 -0.01742 -0.316833" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/Thumb_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/Thumb_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -160,14 +160,14 @@
   <visual>
     <origin xyz="8.7e-05 -0.022927 -0.057356" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/LowerForearm_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/LowerForearm_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
     <material name="silver"/>
   </visual>
   <collision>
     <origin xyz="8.7e-05 -0.022927 -0.057356" rpy="0 0 0"/>
     <geometry>
-      <mesh filename="file://$(find ForearmLeft_description)/meshes/LowerForearm_1.stl" scale="0.001 0.001 0.001"/>
+      <mesh filename="file://$(find litbot_canopen_launch)/urdf/ForearmLeft_description/meshes/LowerForearm_1.stl" scale="0.001 0.001 0.001"/>
     </geometry>
   </collision>
 </link>
@@ -220,11 +220,18 @@
   <limit upper="0.0" lower="-1.570796" effort="100" velocity="100"/>
 </joint>
 
-<joint name="Revolute 8" type="continuous">
+<!--joint name="Revolute 8" type="continuous">
   <origin xyz="-8.7e-05 0.022927 0.057356" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="LowerForearm_1"/>
   <axis xyz="-0.0 0.0 1.0"/>
+</joint> -->
+
+<joint name="base_joint" type="fixed">
+  <origin xyz="-0.00021999999999999998 0.010159999999999999 0.002" rpy="0 0 0" />
+  <parent link="base_link" />
+  <child link="LowerForearm_1" />
 </joint>
+
 
 </robot>

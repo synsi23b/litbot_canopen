@@ -12,7 +12,8 @@ def modify_xyz(in_str, factor=10):
 
 
 def parse_left_hand():
-    filepath = "litrobotics_description/urdf/litrobotics.xacro"
+    # filepath = "litrobotics_description/urdf/litrobotics.xacro"
+    filepath = "ForearmLeft_description/urdf/ForearmLeft.xacro"
     file_tree = ET.parse(filepath)
     file_root = file_tree.getroot()
 
