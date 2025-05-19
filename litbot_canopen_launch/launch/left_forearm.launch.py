@@ -17,7 +17,7 @@ from launch import LaunchDescription
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
-#from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_share_directory
 #from launch.actions import IncludeLaunchDescription
 #from launch.launch_description_sources import PythonLaunchDescriptionSource
 
@@ -31,8 +31,8 @@ def generate_launch_description():
             PathJoinSubstitution(
                 [
                     FindPackageShare("litbot_canopen_launch"),
-                    "urdf/ForearmLeft_description/urdf",
-                    "ForearmLeft.xacro",
+                    "urdf/LeftForearm_description/urdf",
+                    "LeftForearm.urdf.xacro",
                 ]
             ),
         ]
@@ -55,7 +55,7 @@ def generate_launch_description():
         package="controller_manager",
         executable="ros2_control_node",
         parameters=[robot_description, robot_control_config],
-        #parameters=[robot_control_config],
+        # parameters=[robot_control_config],
         output="screen",
         # remappings=[
         #     ("~/robot_description", "/robot_description")
@@ -74,6 +74,7 @@ def generate_launch_description():
         output="both",
         parameters=[robot_description],
     )
+
     rviz_node = Node(
         package="rviz2",
         executable="rviz2",
@@ -105,15 +106,14 @@ def generate_launch_description():
         arguments=["left_forearm_finger_position_controller", "--controller-manager", "/conroller_manager"],
     )
 
-
     nodes_to_start = [
         control_node,
         joint_state_broadcaster_spawner,
         robot_state_publisher_node,
         rviz_node,
-        slider_publisher_node,
         robot_joint_left_forearm_position_controller,
-        robot_joint_left_forearm_finger_position_controller
+        robot_joint_left_forearm_finger_position_controller,
+        slider_publisher_node
     ]
 
     return LaunchDescription(nodes_to_start)

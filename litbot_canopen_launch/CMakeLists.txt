@@ -22,6 +22,7 @@ generate_dcf(bldc_test)
 generate_dcf(nacken_test)
 generate_dcf(one_bldc_test)
 generate_dcf(litbot_control)
+generate_dcf(left_forearm)
 
 install(DIRECTORY
   launch rviz urdf

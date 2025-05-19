@@ -2,7 +2,7 @@ from setuptools import setup
 import os
 from glob import glob
 
-package_name = 'ForearmLeft_description'
+package_name = 'LeftForearm_description'
 
 setup(
     name=package_name,
