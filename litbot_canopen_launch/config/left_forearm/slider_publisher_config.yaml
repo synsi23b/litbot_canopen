@@ -9,25 +9,25 @@ left_forearm_position_controller/commands:
     max: 1
     to: data[1]
 
-left_forearm_finger_position_controller/commands:
+left_finger_position_controller/commands:
   type: std_msgs/msg/Float64MultiArray
-  L_Forearm_Thumb:
+  L_Thumb:
     min: -1
     max: 1
     to: data[0]
-  L_Forearm_Index:
+  L_Index:
     min: -1
     max: 1
     to: data[1]
-  L_Forearm_Middle:
+  L_Middle:
     min: -1
     max: 1
     to: data[2]
-  L_Forearm_Ring:
+  L_Ring:
     min: -1
     max: 1
     to: data[3]
-  L_Forearm_Pinky:
+  L_Pinky:
     min: -1
     max: 1
     to: data[4]

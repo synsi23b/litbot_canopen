@@ -390,87 +390,92 @@
   <origin xyz="0 0 0" rpy="0 0 0"/>
   <parent link="world"/>
   <child link="base_link"/>
-  <axis xyz="0.0 0.0 0.0"/>
 </joint>
 
-<joint name="Lower_Arm" type="continuous">
+<joint name="l_forearm_twist" type="continuous">
   <origin xyz="-8.7e-05 0.022927 0.057356" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="LowerForearm_1"/>
   <axis xyz="-0.0 0.0 1.0"/>
 </joint>
 
-<joint name="Handgelenk" type="continuous">
+<joint name="l_forearm_wrist" type="continuous">
   <origin xyz="0.006193 0.020802 0.229546" rpy="0 0 0"/>
   <parent link="LowerForearm_1"/>
   <child link="Palm_1"/>
   <axis xyz="0.0 -1.0 -0.0"/>
 </joint>
 
-<joint name="Thumb_Bot" type="continuous">
+<joint name="l_thumb" type="continuous">
   <origin xyz="0.001688 -0.007995 0.026841" rpy="0 0 0"/>
   <parent link="Palm_1"/>
   <child link="Thumb_Bot_1"/>
   <axis xyz="-9.5e-05 -0.173508 -0.984832"/>
 </joint>
 
-<joint name="Thumb_Mid" type="continuous">
+<joint name="l_thumb_mid" type="continuous">
   <origin xyz="-0.001101 0.052276 0.018259" rpy="0 0 0"/>
   <parent link="Thumb_Bot_1"/>
   <child link="Thumb_Mid_1"/>
   <axis xyz="-0.168691 0.566195 -0.806825"/>
+  <mimic joint="l_thumb" multiplier="1.0"/>
 </joint>
 
-<joint name="Thumb_Top" type="continuous">
+<joint name="l_thumb_top" type="continuous">
   <origin xyz="0.00974 0.031211 0.019924" rpy="0 0 0"/>
   <parent link="Thumb_Mid_1"/>
   <child link="Thumb_Top_1"/>
   <axis xyz="-0.16817 0.567859 -0.805764"/>
+  <mimic joint="l_thumb" multiplier="1.0"/>
 </joint>
 
-<joint name="Index_Bot" type="continuous">
+<joint name="l_index" type="continuous">
   <origin xyz="0.000462 0.012727 0.101113" rpy="0 0 0"/>
   <parent link="Palm_1"/>
   <child link="Index_Bot_1"/>
   <axis xyz="0.00055 0.999391 -0.034899"/>
 </joint>
 
-<joint name="Index_Mid" type="continuous">
+<joint name="l_index_mid" type="continuous">
   <origin xyz="0.002949 0.001377 0.039482" rpy="0 0 0"/>
   <parent link="Index_Bot_1"/>
   <child link="Index_Mid_1"/>
   <axis xyz="0.00055 0.999391 -0.034899"/>
+  <mimic joint="l_index" multiplier="1.0"/>
 </joint>
 
-<joint name="Index_Top" type="continuous">
+<joint name="l_index_top" type="continuous">
   <origin xyz="0.006057 0.000804 0.023111" rpy="0 0 0"/>
   <parent link="Index_Mid_1"/>
   <child link="Index_Top_1"/>
   <axis xyz="0.00055 0.999391 -0.034899"/>
+  <mimic joint="l_index" multiplier="1.0"/>
 </joint>
 
-<joint name="Middle_Bot" type="continuous">
+<joint name="l_middle" type="continuous">
   <origin xyz="0.000452 -0.005994 0.109322" rpy="0 0 0"/>
   <parent link="Palm_1"/>
   <child link="Middle_Bot_1"/>
   <axis xyz="0.00055 1.0 0.0"/>
 </joint>
 
-<joint name="Middle_Mid" type="continuous">
+<joint name="l_middle_mid" type="continuous">
   <origin xyz="0.002958 -1e-06 0.039506" rpy="0 0 0"/>
   <parent link="Middle_Bot_1"/>
   <child link="Middle_Mid_1"/>
   <axis xyz="0.00055 1.0 0.0"/>
+  <mimic joint="l_middle" multiplier="1.0"/>
 </joint>
 
-<joint name="Middle_Top" type="continuous">
+<joint name="l_middle_top" type="continuous">
   <origin xyz="0.006057 -4e-06 0.023125" rpy="0 0 0"/>
   <parent link="Middle_Mid_1"/>
   <child link="Middle_Top_1"/>
   <axis xyz="0.00055 1.0 0.0"/>
+  <mimic joint="l_middle" multiplier="1.0"/>
 </joint>
 
-<joint name="Ring_Bot" type="continuous">
+<joint name="l_ring" type="continuous">
   <origin xyz="0.000441 -0.024385 0.10154" rpy="0 0 0"/>
   <parent link="Palm_1"/>
   <child link="Ring_Bot_1"/>
@@ -482,6 +487,7 @@
   <parent link="Ring_Bot_1"/>
   <child link="Ring_Mid_1"/>
   <axis xyz="0.000549 0.998629 0.052336"/>
+  <mimic joint="l_ring" multiplier="1.0"/>
 </joint>
 
 <joint name="Ring_Top" type="continuous">
@@ -489,37 +495,40 @@
   <parent link="Ring_Mid_1"/>
   <child link="RIng_Top_1"/>
   <axis xyz="0.000549 0.998629 0.052336"/>
+  <mimic joint="l_ring" multiplier="1.0"/>
 </joint>
 
-<joint name="Pinky_Bot" type="continuous">
+<joint name="l_pinky" type="continuous">
   <origin xyz="-0.002356 -0.044766 0.092614" rpy="0 0 0"/>
   <parent link="Palm_1"/>
   <child link="Pinky_Bot_1"/>
   <axis xyz="0.000545 0.990268 0.139173"/>
 </joint>
 
-<joint name="Pinky_Mid" type="continuous">
+<joint name="l_pinky_mid" type="continuous">
   <origin xyz="0.002288 -0.004402 0.031314" rpy="0 0 0"/>
   <parent link="Pinky_Bot_1"/>
   <child link="Pinky_Mid_1"/>
   <axis xyz="0.000545 0.990268 0.139173"/>
+  <mimic joint="l_pinky" multiplier="1.0"/>
 </joint>
 
-<joint name="Pinky_Top" type="continuous">
+<joint name="l_pinky_top" type="continuous">
   <origin xyz="0.004942 -0.002575 0.018304" rpy="0 0 0"/>
   <parent link="Pinky_Mid_1"/>
   <child link="Pinky_Top_1"/>
   <axis xyz="0.000545 0.990268 0.139173"/>
+  <mimic joint="l_pinky" multiplier="1.0"/>
 </joint>
 
-<ros2_control name="left_forearm" type="system">
+<ros2_control name="left_forearm_test" type="system">
   <hardware>
       <plugin>mock_components/GenericSystem</plugin>
   </hardware>
-  <joint name="l_forearm_twist">
-    <command_interface>
+  <!-- <joint name="l_forearm_twist">
+    <command_interface name="position">
       <param name="min">-1</param>
-        <param name="max">1</param>
+      <param name="max">1</param>
     </command_interface>
     <state_interface name="position">
       <param name="initial_value">0.0</param>
@@ -533,7 +542,45 @@
     <state_interface name="position">
       <param name="initial_value">0.0</param>
     </state_interface>
-    </joint>
+  </joint> -->
+
+  <joint name="l_forearm_twist">
+		<state_interface name="position" />		
+		<command_interface name="position" />
+      <!-- <param name="min">-1</param>
+      <param name="max">1</param>
+    </command_interface> -->
+	</joint>
+
+  <joint name="l_forearm_wrist">
+		<state_interface name="position" />		
+		<command_interface name="position" />
+	</joint>
+
+  <joint name="l_thumb">
+		<state_interface name="position" />		
+		<command_interface name="position" />
+	</joint>
+
+  <joint name="l_index">
+		<state_interface name="position" />		
+		<command_interface name="position" />
+	</joint>
+
+  <joint name="l_middle">
+		<state_interface name="position" />		
+		<command_interface name="position" />
+	</joint>
+
+  <joint name="l_ring">
+		<state_interface name="position" />		
+		<command_interface name="position" />
+	</joint>
+
+  <joint name="l_pinky">
+		<state_interface name="position" />		
+		<command_interface name="position" />
+	</joint>
 
 </ros2_control>
 

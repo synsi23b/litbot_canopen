@@ -13,6 +13,7 @@
 #    limitations under the License.
 
 from launch import LaunchDescription
+from launch.actions import TimerAction
 #from launch.actions import DeclareLaunchArgument
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -54,12 +55,12 @@ def generate_launch_description():
     control_node = Node(
         package="controller_manager",
         executable="ros2_control_node",
-        parameters=[robot_description, robot_control_config],
-        # parameters=[robot_control_config],
+        # parameters=[robot_description, robot_control_config],
+        parameters=[robot_control_config],
         output="screen",
-        # remappings=[
-        #     ("~/robot_description", "/robot_description")
-        # ]
+        remappings=[
+            ("~/robot_description", "/robot_description")
+        ]
     )
 
     joint_state_broadcaster_spawner = Node(
@@ -94,16 +95,30 @@ def generate_launch_description():
         }]
     )
 
+    # robot_joint_left_forearm_position_controller = TimerAction(
+    #     period=3.0,
+    #     actions=[
+    #         Node(
+    #             package="controller_manager",
+    #             executable="spawner",
+    #             arguments=["left_forearm_position_controller", "--controller-manager", "/conroller_manager"],
+    #         )
+    #     ]
+    # )
+    
     robot_joint_left_forearm_position_controller = Node(
         package="controller_manager",
         executable="spawner",
-        arguments=["left_forearm_position_controller", "--controller-manager", "/conroller_manager"],
+        # arguments=["left_forearm_position_controller", "--controller-manager", "/conroller_manager"],
+        arguments=["left_forearm_position_controller", "--controller-manager-timeout", "50"],
+
     )
 
-    robot_joint_left_forearm_finger_position_controller = Node(
+    robot_joint_left_finger_position_controller = Node(
         package="controller_manager",
         executable="spawner",
-        arguments=["left_forearm_finger_position_controller", "--controller-manager", "/conroller_manager"],
+        # arguments=["left_finger_position_controller", "--controller-manager", "/conroller_manager"],
+        arguments=['left_finger_position_controller', '--controller-manager-timeout', '50'],
     )
 
     nodes_to_start = [
@@ -112,7 +127,7 @@ def generate_launch_description():
         robot_state_publisher_node,
         rviz_node,
         robot_joint_left_forearm_position_controller,
-        robot_joint_left_forearm_finger_position_controller,
+        robot_joint_left_finger_position_controller,
         slider_publisher_node
     ]
 
