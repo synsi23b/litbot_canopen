@@ -31,9 +31,12 @@ def generate_launch_description():
             " ",
             PathJoinSubstitution(
                 [
-                    FindPackageShare("litbot_canopen_launch"),
-                    "urdf/LeftForearm_description/urdf",
-                    "LeftForearm.urdf.xacro",
+                    # FindPackageShare("litbot_canopen_launch"),
+                    # "urdf/LeftForearm_description/urdf",
+                    # "LeftForearm.urdf.xacro",
+                    FindPackageShare("LeftForearm_description"),
+                    "urdf",
+                    "LeftForearm.xacro",
                 ]
             ),
         ]

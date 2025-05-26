@@ -1,0 +1,22 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/lit-louis/canopen_ws/install/lely_core_libraries/local/lib/python3.10/dist-packages",
+        "/home/lit-louis/canopen_ws/install/lely_core_libraries/lib/python3.10/site-packages",
+        "/home/lit-louis/canopen_ws/install/canopen_utils/lib/python3.10/site-packages",
+        "/home/lit-louis/canopen_ws/install/canopen_interfaces/local/lib/python3.10/dist-packages",
+        "/home/lit-louis/rosws/install/candle_ros2/local/lib/python3.10/dist-packages",
+        "/home/lit-louis/rosws/install/LeftForearm_description/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/lit-louis/canopen_ws/install/lely_core_libraries/local/lib/python3.10/dist-packages",
+        "/home/lit-louis/canopen_ws/install/lely_core_libraries/lib/python3.10/site-packages",
+        "/home/lit-louis/canopen_ws/install/canopen_utils/lib/python3.10/site-packages",
+        "/home/lit-louis/canopen_ws/install/canopen_interfaces/local/lib/python3.10/dist-packages",
+        "/home/lit-louis/rosws/install/candle_ros2/local/lib/python3.10/dist-packages",
+        "/home/lit-louis/rosws/install/LeftForearm_description/lib/python3.10/site-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ]
+}

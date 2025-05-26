@@ -105,7 +105,37 @@
                 <param name="initial_value">0.0</param>
             </state_interface>
         </joint>
-        <joint name="LHand_Turn_0">
+
+        <joint name="l_forearm_twist">
+		    <state_interface name="position" />		
+		    <command_interface name="position" />
+	    </joint>
+        <joint name="l_forearm_wrist">
+		    <state_interface name="position" />		
+		    <command_interface name="position" />
+	    </joint>
+        <joint name="l_thumb">
+		    <state_interface name="position" />		
+		    <command_interface name="position" />
+	    </joint>
+        <joint name="l_index">
+		    <state_interface name="position" />		
+		    <command_interface name="position" />
+	    </joint>
+        <joint name="l_middle">
+		    <state_interface name="position" />		
+		    <command_interface name="position" />
+	    </joint>
+        <joint name="l_ring">
+		    <state_interface name="position" />		
+		    <command_interface name="position" />
+	    </joint>
+        <joint name="l_pinky">
+		    <state_interface name="position" />		
+		    <command_interface name="position" />
+	    </joint>
+        
+        <!-- <joint name="LHand_Turn_0">
             <param name="node_id">24</param>
             <param name="motor_num">3</param>
            <command_interface name="position">
@@ -170,6 +200,6 @@
             <state_interface name="position">
                 <param name="initial_value">0.0</param>
             </state_interface>
-        </joint>
+        </joint> -->
     </ros2_control>
 </robot>

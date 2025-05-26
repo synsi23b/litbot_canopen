@@ -92,6 +92,20 @@ def generate_launch_description():
 		arguments=["lhand_position_controller", "--controller-manager", "/controller_manager"],
 	)
 
+    robot_joint_left_forearm_position_controller = Node(
+        package="controller_manager",
+        executable="spawner",
+        # arguments=["left_forearm_position_controller", "--controller-manager", "/conroller_manager"],
+        arguments=["left_forearm_position_controller", "--controller-manager-timeout", "50"],
+    )
+
+    robot_joint_left_finger_position_controller = Node(
+        package="controller_manager",
+        executable="spawner",
+        # arguments=["left_finger_position_controller", "--controller-manager", "/conroller_manager"],
+        arguments=['left_finger_position_controller', '--controller-manager-timeout', '50'],
+    )
+
     robot_state_publisher_node = Node(
         package="robot_state_publisher",
         executable="robot_state_publisher",
@@ -117,7 +131,6 @@ def generate_launch_description():
         }]
     )
 
-
     nodes_to_start = [
         robot_state_publisher_node,
         control_node,
@@ -126,7 +139,9 @@ def generate_launch_description():
         robot_joint_md80_larm_position_controller,
         robot_joint_md80_rarm_position_controller,
         robot_joint_md80_body_position_controller,
-        robot_joint_lhand_pos_controller,
+        # robot_joint_lhand_pos_controller,
+        robot_joint_left_forearm_position_controller,
+        robot_joint_left_finger_position_controller,
         slider_publisher_node
     ]
 
