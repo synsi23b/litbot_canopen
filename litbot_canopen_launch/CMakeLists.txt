@@ -18,11 +18,7 @@ find_package(lely_core_libraries REQUIRED)
 # cogen_dcf(cia402_diagnostics)
 # generate_dcf(simple_lifecycle)
 # cogen_dcf(simple_diagnostics)
-generate_dcf(bldc_test)
-generate_dcf(nacken_test)
-generate_dcf(one_bldc_test)
 generate_dcf(litbot_control)
-generate_dcf(left_forearm)
 
 install(DIRECTORY
   launch rviz urdf
