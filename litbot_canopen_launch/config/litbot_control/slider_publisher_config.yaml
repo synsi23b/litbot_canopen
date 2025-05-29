@@ -62,7 +62,7 @@ left_forearm_position_controller/commands:
         min: -1
         max: 1
         to: data[0]
-    L_Forearm_Wrist:
+    L_Wrist:
         min: -1
         max: 1
         to: data[1]

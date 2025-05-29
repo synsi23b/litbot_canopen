@@ -1,188 +1,188 @@
 <?xml version="1.0" ?>
 <robot name="LeftForearm" xmlns:xacro="http://www.ros.org/wiki/xacro" >
 
-<transmission name="Lower_Arm_tran">
+<transmission name="l_forearm_twist_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Lower_Arm">
+  <joint name="l_forearm_twist">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Lower_Arm_actr">
+  <actuator name="l_forearm_twist_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Handgelenk_tran">
+<transmission name="l_wrist_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Handgelenk">
+  <joint name="l_wrist">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Handgelenk_actr">
+  <actuator name="l_wrist_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Thumb_Bot_tran">
+<transmission name="l_thumb_bot_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Thumb_Bot">
+  <joint name="l_thumb_bot">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Thumb_Bot_actr">
+  <actuator name="l_thumb_bot_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Thumb_Mid_tran">
+<transmission name="l_thumb_mid_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Thumb_Mid">
+  <joint name="l_thumb_mid">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Thumb_Mid_actr">
+  <actuator name="l_thumb_mid_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Thumb_Top_tran">
+<transmission name="l_thumb_top_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Thumb_Top">
+  <joint name="l_thumb_top">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Thumb_Top_actr">
+  <actuator name="l_thumb_top_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Index_Bot_tran">
+<transmission name="l_index_bot_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Index_Bot">
+  <joint name="l_index_bot">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Index_Bot_actr">
+  <actuator name="l_index_bot_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Index_Mid_tran">
+<transmission name="l_index_mid_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Index_Mid">
+  <joint name="l_index_mid">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Index_Mid_actr">
+  <actuator name="l_index_mid_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Index_Top_tran">
+<transmission name="l_index_top_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Index_Top">
+  <joint name="l_index_top">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Index_Top_actr">
+  <actuator name="l_index_top_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Middle_Bot_tran">
+<transmission name="l_middle_bot_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Middle_Bot">
+  <joint name="l_middle_bot">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Middle_Bot_actr">
+  <actuator name="l_middle_bot_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Middle_Mid_tran">
+<transmission name="l_middle_mid_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Middle_Mid">
+  <joint name="l_middle_mid">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Middle_Mid_actr">
+  <actuator name="l_middle_mid_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Middle_Top_tran">
+<transmission name="l_middle_top_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Middle_Top">
+  <joint name="l_middle_top">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Middle_Top_actr">
+  <actuator name="l_middle_top_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Ring_Bot_tran">
+<transmission name="l_ring_bot_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Ring_Bot">
+  <joint name="l_ring_bot">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Ring_Bot_actr">
+  <actuator name="l_ring_bot_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Ring_Mid_tran">
+<transmission name="l_ring_mid_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Ring_Mid">
+  <joint name="l_ring_mid">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Ring_Mid_actr">
+  <actuator name="l_ring_mid_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Ring_Top_tran">
+<transmission name="l_ring_top_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Ring_Top">
+  <joint name="l_ring_top">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Ring_Top_actr">
+  <actuator name="l_ring_top_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Pinky_Bot_tran">
+<transmission name="l_pinky_bot_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Pinky_Bot">
+  <joint name="l_pinky_bot">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Pinky_Bot_actr">
+  <actuator name="l_pinky_bot_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Pinky_Mid_tran">
+<transmission name="l_pinky_mid_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Pinky_Mid">
+  <joint name="l_pinky_mid">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Pinky_Mid_actr">
+  <actuator name="l_pinky_mid_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>
 </transmission>
 
-<transmission name="Pinky_Top_tran">
+<transmission name="l_pinky_top_tran">
   <type>transmission_interface/SimpleTransmission</type>
-  <joint name="Pinky_Top">
+  <joint name="l_pinky_top">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
   </joint>
-  <actuator name="Pinky_Top_actr">
+  <actuator name="l_pinky_top_actr">
     <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
     <mechanicalReduction>1</mechanicalReduction>
   </actuator>

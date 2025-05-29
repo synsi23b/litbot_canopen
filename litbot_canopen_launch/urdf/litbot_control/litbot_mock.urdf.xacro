@@ -106,31 +106,32 @@
             </state_interface>
         </joint>
 
+        <!-- Left Forearm -->
         <joint name="l_forearm_twist">
 		    <state_interface name="position" />		
 		    <command_interface name="position" />
 	    </joint>
-        <joint name="l_forearm_wrist">
+        <joint name="l_wrist">
 		    <state_interface name="position" />		
 		    <command_interface name="position" />
 	    </joint>
-        <joint name="l_thumb">
+        <joint name="l_thumb_bot">
 		    <state_interface name="position" />		
 		    <command_interface name="position" />
 	    </joint>
-        <joint name="l_index">
+        <joint name="l_index_bot">
 		    <state_interface name="position" />		
 		    <command_interface name="position" />
 	    </joint>
-        <joint name="l_middle">
+        <joint name="l_middle_bot">
 		    <state_interface name="position" />		
 		    <command_interface name="position" />
 	    </joint>
-        <joint name="l_ring">
+        <joint name="l_ring_bot">
 		    <state_interface name="position" />		
 		    <command_interface name="position" />
 	    </joint>
-        <joint name="l_pinky">
+        <joint name="l_pinky_bot">
 		    <state_interface name="position" />		
 		    <command_interface name="position" />
 	    </joint>

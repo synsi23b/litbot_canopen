@@ -8,8 +8,8 @@
     <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/body.xacro"/>
     <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/rarm.xacro"/>
     <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/larm.xacro"/>
-    <!-- <xacro:include filename="$(find LeftForearm_description)/urdf/LeftForearm.xacro"/> -->
-    <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/LeftForearm.xacro"/>
+    <xacro:include filename="$(find LeftForearm_description)/urdf/LeftForearm.xacro"/>
+    <!-- <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/LeftForearm.xacro"/> -->
     <!-- <xacro:include filename="$(find litbot_canopen_launch)/urdf/litbot_control/lhand.xacro"/> -->
 
     <!-- Actual robot parts attached to the world-->

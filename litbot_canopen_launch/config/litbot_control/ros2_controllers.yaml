@@ -52,16 +52,16 @@ left_forearm_position_controller:
   ros__parameters:
     joints:
       - l_forearm_twist
-      - l_forearm_wrist
+      - l_wrist
 
 left_finger_position_controller:
   ros__parameters:
     joints:
-      - l_thumb
-      - l_index
-      - l_middle
-      - l_ring
-      - l_pinky
+      - l_thumb_bot
+      - l_index_bot
+      - l_middle_bot
+      - l_ring_bot
+      - l_pinky_bot
 
 # lhand_position_controller:
 #   ros__parameters:
