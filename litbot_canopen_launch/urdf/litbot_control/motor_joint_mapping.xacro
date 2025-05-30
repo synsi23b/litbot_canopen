@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <xacro:macro name="litstepper_mapping" params="
+    <xacro:macro name="litbldc_test_mapping" params="
       name
       prefix
       bus_config
@@ -10,35 +10,29 @@
 
         <ros2_control name="${name}" type="system">
             <hardware>
-              <plugin>litbot_ros2_control/StepperSystem</plugin>
+              <plugin>canopen_ros2_control/RobotSystem</plugin>
               <param name="bus_config">${bus_config}</param>
               <param name="master_config">${master_config}</param>
               <param name="can_interface_name">${can_interface_name}</param>
               <param name="master_bin">"${master_bin}"</param>
             </hardware>
-            <joint name="${prefix}LLower_turn0">
-                <param name="node_id">23</param>
-                <param name="motor_num">1</param>
+            <joint name="l_thumb_bot">
+                <param name="device_name">bldc_41</param>
             </joint>
-            <joint name="${prefix}LHand_LThumb0">
-                <param name="node_id">23</param>
-                <param name="motor_num">2</param>
+            <joint name="l_index_bot">
+                <param name="device_name">bldc_42</param>
             </joint>
-            <joint name="${prefix}LHand_LIndex0">
-                <param name="node_id">23</param>
-                <param name="motor_num">3</param>
+            <joint name="l_middle_bot">
+                <param name="device_name">bldc_43</param>
             </joint>
-            <joint name="${prefix}LHand_LMiddle0">
-                <param name="node_id">24</param>
-                <param name="motor_num">1</param>
+            <joint name="l_ring_bot">
+                <param name="device_name">bldc_44</param>
             </joint>
-            <joint name="${prefix}LHand_LRing0">
-                <param name="node_id">24</param>
-                <param name="motor_num">2</param>
+            <joint name="l_pinky_bot">
+                <param name="device_name">bldc_45</param>
             </joint>
-            <joint name="${prefix}LHand_LPinky0">
-                <param name="node_id">24</param>
-                <param name="motor_num">3</param>
+            <joint name="l_forearm_twist">
+                <param name="device_name">bldc_46</param>
             </joint>
         </ros2_control>
     </xacro:macro>

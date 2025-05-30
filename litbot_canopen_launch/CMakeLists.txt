@@ -19,6 +19,7 @@ find_package(lely_core_libraries REQUIRED)
 # generate_dcf(simple_lifecycle)
 # cogen_dcf(simple_diagnostics)
 generate_dcf(litbot_control)
+generate_dcf(one_bldc_test)
 
 install(DIRECTORY
   launch rviz urdf
