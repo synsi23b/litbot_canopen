@@ -22,16 +22,30 @@ bldc:
   scale_pos_to_dev: 1000.0 # scale of setpoint to the device, negativ to reverse operation
   scale_pos_from_dev: 0.001 # scale device to rad in ROS
   sdo:
-    - {index: 0x3000, sub_index: 0, value: 7} # Set pole count
-    #- {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction
-    #- {index: 0x3081, sub_index: 0, value: 1529474} # set motor electrical zero angle
+    #- {index: 0x3000, sub_index: 0, value: 7} # Set pole count, hand motors have 7
+    - {index: 0x3000, sub_index: 0, value: 11} # Set pole count, neck motors have 11
+    # set motor to sensor relation ship. if the values are not set, the motor will search.
+    # there is a config command to store the found values on the motor controller, so it has to be searched only once
+    # and also this file would need no editing. But that only works if you are sure, you wont move the controller in relation
+    # to the motor/magnet anymore. If the controller position changes in relation to the motor housing, or the magnet rotated
+    # in relation to the motor bell (moving part) than the stored values need to be reset.
+    # the scripts that do this are called "bldc_reset_motor_magnet.sh" and "bldc_store_motor_magnet.sh"
+    #- {index: 0x3080, sub_index: 0, value: -1} # Set motor-sensor direction, if not set, motor searches
+    #- {index: 0x3081, sub_index: 0, value: 1529474} # set motor electrical zero angle, if not set, motor searches
+    # Basic config values that control the max speed and power of the motor globally
     #- {index: 0x2000, sub_index: 0, value: 12000} # voltage powersupply millivolt default 12000
     #- {index: 0x2001, sub_index: 0, value: 12000} # voltage limit millivolt default 6000
     #- {index: 0x2002, sub_index: 0, value: 10000} # velocity limit millirad default 48000
+    # PID values are important, can only be tuned once the motor is inside the mechanism and expierences a load
+    # there are some tuning scripts to search for values that work, to try different PIDs without shutting down
+    # once good values are found, write them down in the bus.yml file to load on startup
     - {index: 0x2010, sub_index: 0, value: 200} # set velocity P
     - {index: 0x2011, sub_index: 0, value: 0} # set velocity I
     # - {index: 0x2012, sub_index: 0, value: 0} # set velocity D
-    - {index: 0x6098, sub_index: 0, value: 0} # homing method #1 or 0 (no homing)
+    # Set the homing direction speed etc. Since there are some challenges doing this in firmware
+    # We go to do it with a ros-controller instead.
+    # Currently in the firmware the default for homing is yes, so turn it off here writing 0 
+    - {index: 0x6098, sub_index: 0, value: 0} # homing method #1 (default) or 0 (no homing)
     #- {index: 0x607C, sub_index: 0, value: 0} # home offset in encoder clicks (when homed, the absolute position of the drive will be set to this value)
     #- {index: 0x2080, sub_index: 0, value: 1000} # home speed and direction
     #- {index: 0x2081, sub_index: 0, value: 1024} # home torque limit reached threshold
